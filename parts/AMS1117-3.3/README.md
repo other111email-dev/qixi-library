@@ -20,7 +20,7 @@ sourcing:
   mpn: AMS1117-3.3
   alternates: []
   distributors: {}
-revision: 2
+revision: 3
 revisions:
   - revision: 1
     at: 2026-12-23T16:37:15.893Z
@@ -29,6 +29,10 @@ revisions:
     at: 2026-12-23T16:48:44.000Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
     note: footprint compared with the drawing
+  - revision: 3
+    at: 2026-12-23T16:57:24.866Z
+    by: claude-opus-5-6 via anthropic (claude-opus-5-6)
+    note: "model: right when the ground pin isn't at 0 V"
 provenance:
   origin: ai
   createdBy:
