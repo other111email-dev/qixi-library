@@ -36,7 +36,7 @@
     "2Y",
     "3A",
     "3Y",
-    "GND",
+    "VSS",
     "4Y",
     "4A",
     "5Y",
@@ -52,7 +52,7 @@
     "4": "2Y",
     "5": "3A",
     "6": "3Y",
-    "7": "GND",
+    "7": "VSS",
     "8": "4Y",
     "9": "4A",
     "10": "5Y",
@@ -448,20 +448,32 @@
           "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
         }
       ]
+    },
+    {
+      "id": "ground-2v",
+      "quantity": "Low output voltage above the ground pin, with the ground pin at 2 V and VCC 4.5 V above it, 4 mA in",
+      "unit": "V",
+      "bench": "VSS vss 0 2\nVCC vcc 0 6.5\nVA a 0 6.5\nIL 0 y 4m\nXDUT a y vss y2 vss y3 vss y4 vss y5 vss y6 vss vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(y)-v(vss)"
+      },
+      "points": [
+        {
+          "expect": 0.17,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VOL; the ground pin at 2 V is our test"
+        }
+      ]
     }
   ],
-  "default": true,
-  "limits": "25 C, typical values, 2 V to 6 V supply. No input clamp diodes, no output clamps, no supply current except what the outputs deliver (and a short false pulse while an output switches). Outputs are plain resistances: no current limit. Transition times were set by hand and are not among the checks.",
-  "aliases": [
-    "SN74HC14DR",
-    "SN74HC14",
-    "74HC14"
-  ],
   "validation": {
-    "at": "2026-12-23T16:47:50.967Z",
+    "at": "2026-12-23T16:57:39.317Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-43 (shared library)",
-    "modelHash": "20765fb68f8730fc",
+    "modelHash": "888856946db55593",
     "pass": true,
     "checks": [
       {
@@ -598,9 +610,9 @@
         "points": [
           {
             "expect": 0.17,
-            "got": 0.1700643090057407,
-            "error": 0.00006430900574069809,
-            "relError": 0.00037828826906292993,
+            "got": 0.1700643090057408,
+            "error": 0.00006430900574078136,
+            "relError": 0.0003782882690634197,
             "allowed": 0.02,
             "pass": true,
             "from": "datasheet",
@@ -751,17 +763,42 @@
             "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
           }
         ]
+      },
+      {
+        "id": "ground-2v",
+        "quantity": "Low output voltage above the ground pin, with the ground pin at 2 V and VCC 4.5 V above it, 4 mA in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.17,
+            "got": 0.170064309005741,
+            "error": 0.00006430900574097564,
+            "relError": 0.0003782882690645626,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VOL; the ground pin at 2 V is our test"
+          }
+        ]
       }
     ],
-    "log": "vtp-2v: ok\nvtn-2v: ok\nvtp-4p5v: ok\nvtn-4p5v: ok\nvtp-6v: ok\nvtn-6v: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\ntplh-2v: ok\ntphl-2v: ok\ntplh-4p5v: ok\ntphl-4p5v: ok\ntplh-6v: ok\ntphl-6v: ok"
+    "log": "vtp-2v: ok\nvtn-2v: ok\nvtp-4p5v: ok\nvtn-4p5v: ok\nvtp-6v: ok\nvtn-6v: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\ntplh-2v: ok\ntphl-2v: ok\ntplh-4p5v: ok\ntphl-4p5v: ok\ntplh-6v: ok\ntphl-6v: ok\nground-2v: ok"
   },
+  "default": true,
+  "limits": "25 C, typical values, 2 V to 6 V supply. No input clamp diodes, no output clamps, no supply current except what the outputs deliver (and a short false pulse while an output switches). Outputs are plain resistances: no current limit. Transition times were set by hand and are not among the checks.",
+  "aliases": [
+    "SN74HC14DR",
+    "SN74HC14",
+    "74HC14"
+  ],
   "provenance": {
     "origin": "ai",
     "by": "claude-opus-5-6",
     "model": "claude-opus-5-6",
     "provider": "anthropic",
     "on_behalf_of": "Ben",
-    "date": "2026-12-23T16:47:50.978Z",
+    "date": "2026-12-23T16:57:39.323Z",
     "verification": {
       "level": "unverified"
     }

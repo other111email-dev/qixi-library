@@ -1,5 +1,5 @@
 * SN74HC14 hex Schmitt-trigger inverter, 25 C, typical values at VCC = 2, 4.5 and 6 V, straight lines between. Our own model, not the maker's.
-.subckt SN74HC14 1A 1Y 2A 2Y 3A 3Y GND 4Y 4A 5Y 5A 6Y 6A VCC
+.subckt SN74HC14 1A 1Y 2A 2Y 3A 3Y VSS 4Y 4A 5Y 5A 6Y 6A VCC
 .subckt hc14_gate a y v g
 CI a g 3p
 RI a g 1G
@@ -13,10 +13,10 @@ BH h g V = 0.5*(1+tanh(pwl(v(v,g),2,9,4.5,11,6,14)*(0.5-v(q,g))))
 BU v y I = v(h,g)*v(v,y)/pwl(v(v,g),2,100,4.5,50,6,38.46)
 BD y g I = (1-v(h,g))*v(y,g)/pwl(v(v,g),2,100,4.5,42.5,6,28.85)
 .ends hc14_gate
-X1 1A 1Y VCC GND hc14_gate
-X2 2A 2Y VCC GND hc14_gate
-X3 3A 3Y VCC GND hc14_gate
-X4 4A 4Y VCC GND hc14_gate
-X5 5A 5Y VCC GND hc14_gate
-X6 6A 6Y VCC GND hc14_gate
+X1 1A 1Y VCC VSS hc14_gate
+X2 2A 2Y VCC VSS hc14_gate
+X3 3A 3Y VCC VSS hc14_gate
+X4 4A 4Y VCC VSS hc14_gate
+X5 5A 5Y VCC VSS hc14_gate
+X6 6A 6Y VCC VSS hc14_gate
 .ends SN74HC14
