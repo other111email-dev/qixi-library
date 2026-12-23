@@ -1,0 +1,937 @@
+{
+  "aliases": [
+    "TPS-24-360W",
+    "TPS24360W"
+  ],
+  "cell": "parts-tps-24-360w",
+  "checks": [
+    {
+      "analysis": "op",
+      "bench": "V1 p 0 0\nXDUT p 0 {model}",
+      "id": "isc-stc",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "expect": 9.87,
+          "from": "datasheet",
+          "rel": 0.02,
+          "where": "p2 table, Isc"
+        }
+      ],
+      "quantity": "Isc at STC",
+      "unit": "A"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model}",
+      "id": "voc-stc",
+      "measure": {
+        "kind": "x_at_level",
+        "level": 0,
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "expect": 47.73,
+          "from": "datasheet",
+          "rel": 0.01,
+          "where": "p2 table, Voc"
+        }
+      ],
+      "quantity": "Voc at STC",
+      "unit": "V"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model}",
+      "id": "imp-stc",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "expect": 9.34,
+          "from": "datasheet",
+          "rel": 0.02,
+          "where": "p2 table, Imp at Vmp",
+          "x": 38.55
+        }
+      ],
+      "quantity": "I at Vmp",
+      "unit": "A"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model}",
+      "id": "pmax-stc",
+      "measure": {
+        "kind": "max",
+        "vector": "v(p)*i(v1)"
+      },
+      "points": [
+        {
+          "expect": 360,
+          "from": "datasheet",
+          "rel": 0.02,
+          "where": "p2 table, Pmax"
+        }
+      ],
+      "quantity": "Pmax at STC",
+      "unit": "W"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model}",
+      "id": "vmp-stc",
+      "measure": {
+        "kind": "x_at_max",
+        "vector": "v(p)*i(v1)"
+      },
+      "points": [
+        {
+          "expect": 38.55,
+          "from": "datasheet",
+          "rel": 0.02,
+          "where": "p2 table, Vmp"
+        }
+      ],
+      "quantity": "Vmp at STC",
+      "unit": "V"
+    },
+    {
+      "analysis": "op",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} TC=75",
+      "id": "isc-75c",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "expect": 10.062,
+          "from": "datasheet",
+          "rel": 0.01,
+          "where": "p2 table, 9.87 A x (1 + 0.00039 x 50)"
+        }
+      ],
+      "quantity": "Isc at 75 degC (coefficient +0.039 %/degC)",
+      "unit": "A"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} TC=75",
+      "id": "voc-75c",
+      "measure": {
+        "kind": "x_at_level",
+        "level": 0,
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "expect": 40.4,
+          "from": "datasheet",
+          "rel": 0.01,
+          "where": "p2 table, 47.73 V x (1 - 0.00307 x 50)"
+        }
+      ],
+      "quantity": "Voc at 75 degC (coefficient -0.307 %/degC)",
+      "unit": "V"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} TC=75",
+      "id": "pmax-75c",
+      "measure": {
+        "kind": "max",
+        "vector": "v(p)*i(v1)"
+      },
+      "points": [
+        {
+          "expect": 283.9,
+          "from": "datasheet",
+          "rel": 0.03,
+          "where": "p2 table, 360 W x (1 - 0.00423 x 50); also the Temperature Dependence figure"
+        }
+      ],
+      "quantity": "Pmax at 75 degC (coefficient -0.423 %/degC, not imposed by the fit)",
+      "unit": "W"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} G=1000",
+      "id": "iv-1000",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "abs": 0.4,
+          "expect": 9.9,
+          "from": "datasheet",
+          "where": "p2 Fig. I-V 1000 W/m2 (black), read by pixel trace",
+          "x": 0
+        },
+        {
+          "abs": 0.4,
+          "expect": 9.75,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 20
+        },
+        {
+          "abs": 0.4,
+          "expect": 9.5,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 30
+        },
+        {
+          "abs": 0.4,
+          "expect": 9.3,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 35
+        },
+        {
+          "abs": 0.4,
+          "expect": 8.85,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 40
+        },
+        {
+          "abs": 0.4,
+          "expect": 8.3,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 42
+        },
+        {
+          "abs": 0.4,
+          "expect": 7.07,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 44
+        },
+        {
+          "abs": 0.4,
+          "expect": 5.04,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 46
+        },
+        {
+          "abs": 0.4,
+          "expect": 1.85,
+          "from": "datasheet",
+          "where": "p2 Fig. 1000",
+          "x": 48
+        }
+      ],
+      "quantity": "I-V at 1000 W/m2, 25 degC",
+      "unit": "A"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} G=900",
+      "id": "iv-900",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "abs": 0.4,
+          "expect": 9,
+          "from": "datasheet",
+          "where": "p2 Fig. I-V 900 W/m2 (red)",
+          "x": 0
+        },
+        {
+          "abs": 0.4,
+          "expect": 8.85,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 20
+        },
+        {
+          "abs": 0.4,
+          "expect": 8.53,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 30
+        },
+        {
+          "abs": 0.4,
+          "expect": 8.24,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 34
+        },
+        {
+          "abs": 0.4,
+          "expect": 7.21,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 38
+        },
+        {
+          "abs": 0.4,
+          "expect": 6.17,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 40
+        },
+        {
+          "abs": 0.4,
+          "expect": 4.76,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 42
+        },
+        {
+          "abs": 0.4,
+          "expect": 2.94,
+          "from": "datasheet",
+          "where": "p2 Fig. 900",
+          "x": 44
+        }
+      ],
+      "quantity": "I-V at 900 W/m2, 25 degC",
+      "unit": "A"
+    },
+    {
+      "analysis": "dc V1 0 52 0.01",
+      "bench": "V1 p 0 0\nXDUT p 0 {model} G=800",
+      "id": "iv-800",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)"
+      },
+      "points": [
+        {
+          "abs": 0.4,
+          "expect": 7.9,
+          "from": "datasheet",
+          "where": "p2 Fig. I-V 800 W/m2 (blue)",
+          "x": 0
+        },
+        {
+          "abs": 0.4,
+          "expect": 7.78,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 15
+        },
+        {
+          "abs": 0.4,
+          "expect": 7.29,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 30
+        },
+        {
+          "abs": 0.4,
+          "expect": 6.81,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 34
+        },
+        {
+          "abs": 0.4,
+          "expect": 5.3,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 38
+        },
+        {
+          "abs": 0.4,
+          "expect": 4.04,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 40
+        },
+        {
+          "abs": 0.4,
+          "expect": 2.41,
+          "from": "datasheet",
+          "where": "p2 Fig. 800",
+          "x": 42
+        }
+      ],
+      "quantity": "I-V at 800 W/m2, 25 degC",
+      "unit": "A"
+    }
+  ],
+  "corners": [
+    "typ"
+  ],
+  "datasheet": {
+    "pages": "2",
+    "revision": "Rev 1 26-Jan-22",
+    "source": "TPS-24-360W Solar Panel Spec Sheet, Tycon Systems (https://tsi.tyconsystems.com/doc/SpecSheets/TPS-24-360W_Solar_Panels_Spec_Sheet.pdf)"
+  },
+  "default": false,
+  "entry": "fitted",
+  "file": "fitted.lib",
+  "form": "behavioural",
+  "id": "model:parts-tps-24-360w:fitted",
+  "kind": "sim-model",
+  "language": "spice",
+  "level": "electrical",
+  "limits": "No spectrum (AM1.5 only), no angle of incidence, no partial shading or bypass diodes (the junction box's diodes are not modelled), no reverse breakdown, no thermal model (cell temperature TC is a parameter, not computed from ambient and wind), no degradation, no capacitance. Irradiance below ~100 W/m^2 is extrapolated (Rsh is not from the sheet). The +3 % power tolerance is not modelled (typ only).",
+  "method": "Single-diode PV model for the whole module (72 cells in series), in Villalva's form: I0 tied to Isc and Voc so the model's Voc and Isc equal the table's at STC and follow the table's temperature coefficients; Iph scales linearly with irradiance G. The ideality a and Rs were fitted (numpy bisection, by the agent) so that I(Vmp) = Imp and dP/dV = 0 at Vmp (the table's MPP); Rsh was chosen as 2000 ohm (a sweep of 200/500/2000 ohm gave non-physical a for 200 ohm; 2000 ohm gives a = 1.04, typical of mono-Si). Then validated against the table, the temperature coefficients and points read from the three I-V curves on page 2. (First write had parameter names that clashed with element names in ngspice; renamed, same numbers.)",
+  "name": "TPS24360W",
+  "numbers": [
+    {
+      "from": "datasheet",
+      "name": "Isc",
+      "unit": "A",
+      "value": "9.87",
+      "where": "p2 Specifications table"
+    },
+    {
+      "from": "datasheet",
+      "name": "Voc",
+      "unit": "V",
+      "value": "47.73",
+      "where": "p2 Specifications table"
+    },
+    {
+      "from": "datasheet",
+      "name": "Vmp",
+      "unit": "V",
+      "value": "38.55",
+      "where": "p2 table (fit target)"
+    },
+    {
+      "from": "datasheet",
+      "name": "Imp",
+      "unit": "A",
+      "value": "9.34",
+      "where": "p2 table (fit target)"
+    },
+    {
+      "from": "datasheet",
+      "name": "Ki",
+      "value": "0.039 %/degC of Isc",
+      "where": "p2 table"
+    },
+    {
+      "from": "datasheet",
+      "name": "Kv",
+      "value": "-0.307 %/degC of Voc",
+      "where": "p2 table"
+    },
+    {
+      "from": "datasheet",
+      "name": "Ns",
+      "value": "72",
+      "where": "p1 description, 72 cell"
+    },
+    {
+      "from": "FITTED",
+      "name": "a (ideality)",
+      "value": "1.04",
+      "where": "fitted to Vmp/Imp with dP/dV = 0"
+    },
+    {
+      "from": "FITTED",
+      "name": "Rs",
+      "unit": "ohm",
+      "value": "0.373",
+      "where": "fitted to Vmp/Imp"
+    },
+    {
+      "from": "FITTED",
+      "name": "Rsh",
+      "unit": "ohm",
+      "value": "2000",
+      "where": "chosen (typical; the sheet gives no low-light curve to fit it)"
+    }
+  ],
+  "part": {
+    "aliases": [
+      "TPS24360W"
+    ],
+    "manufacturer": "Tycon Systems",
+    "mpn": "TPS-24-360W"
+  },
+  "pins": {
+    "1": "p",
+    "2": "n"
+  },
+  "ports": [
+    "p",
+    "n"
+  ],
+  "provenance": {
+    "by": "claude-code 2.1.325, model not reported",
+    "date": "2026-12-11T20:28:47.518Z",
+    "model": "claude-code 2.1.325, model not reported",
+    "on_behalf_of": "Ben",
+    "origin": "ai",
+    "provider": "claude-code 2.1.325 (model not reported)",
+    "verification": {
+      "level": "unverified"
+    }
+  },
+  "simModelSchemaVersion": 2,
+  "sims": [
+    "ngspice"
+  ],
+  "source": {
+    "datasheet": "TPS-24-360W Solar Panel Spec Sheet, Tycon Systems (https://tsi.tyconsystems.com/doc/SpecSheets/TPS-24-360W_Solar_Panels_Spec_Sheet.pdf)",
+    "kind": "fitted",
+    "revision": "Rev 1 26-Jan-22"
+  },
+  "title": "Simulation model: TPS-24-360W",
+  "validation": {
+    "at": "2026-12-11T20:28:47.509Z",
+    "by": "claude-code 2.1.325, model not reported via claude-code 2.1.325 (model not reported)",
+    "checks": [
+      {
+        "id": "isc-stc",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.1974,
+            "error": -9.579590454222853e-10,
+            "expect": 9.87,
+            "from": "datasheet",
+            "got": 9.86999999904204,
+            "pass": true,
+            "relError": -9.705765404481108e-11,
+            "where": "p2 table, Isc"
+          }
+        ],
+        "quantity": "Isc at STC",
+        "unit": "A"
+      },
+      {
+        "id": "voc-stc",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.4773,
+            "error": -0.004295025164836375,
+            "expect": 47.73,
+            "from": "datasheet",
+            "got": 47.72570497483516,
+            "pass": true,
+            "relError": -8.998586140449141e-05,
+            "where": "p2 table, Voc"
+          }
+        ],
+        "quantity": "Voc at STC",
+        "unit": "V"
+      },
+      {
+        "id": "imp-stc",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.1868,
+            "error": -0.00019132163820323456,
+            "expect": 9.34,
+            "from": "datasheet",
+            "got": 9.339808678361797,
+            "pass": true,
+            "relError": -2.0484115439318477e-05,
+            "where": "p2 table, Imp at Vmp",
+            "x": 38.55
+          }
+        ],
+        "quantity": "I at Vmp",
+        "unit": "A"
+      },
+      {
+        "id": "pmax-stc",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 7.2,
+            "error": 0.049624550847227056,
+            "expect": 360,
+            "from": "datasheet",
+            "got": 360.0496245508472,
+            "pass": true,
+            "relError": 0.00013784597457563072,
+            "where": "p2 table, Pmax"
+          }
+        ],
+        "quantity": "Pmax at STC",
+        "unit": "W"
+      },
+      {
+        "id": "vmp-stc",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.7709999999999999,
+            "error": 0.0016079789164464842,
+            "expect": 38.55,
+            "from": "datasheet",
+            "got": 38.551607978916444,
+            "pass": true,
+            "relError": 4.1711515342321254e-05,
+            "where": "p2 table, Vmp"
+          }
+        ],
+        "quantity": "Vmp at STC",
+        "unit": "V"
+      },
+      {
+        "id": "isc-75c",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.10062,
+            "error": 0.00042844073854020337,
+            "expect": 10.062,
+            "from": "datasheet",
+            "got": 10.06242844073854,
+            "pass": true,
+            "relError": 4.2580077374299685e-05,
+            "where": "p2 table, 9.87 A x (1 + 0.00039 x 50)"
+          }
+        ],
+        "quantity": "Isc at 75 degC (coefficient +0.039 %/degC)",
+        "unit": "A"
+      },
+      {
+        "id": "voc-75c",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.40399999999999997,
+            "error": -0.0006574452882119886,
+            "expect": 40.4,
+            "from": "datasheet",
+            "got": 40.39934255471179,
+            "pass": true,
+            "relError": -1.6273398223069024e-05,
+            "where": "p2 table, 47.73 V x (1 - 0.00307 x 50)"
+          }
+        ],
+        "quantity": "Voc at 75 degC (coefficient -0.307 %/degC)",
+        "unit": "V"
+      },
+      {
+        "id": "pmax-75c",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 8.517,
+            "error": 5.26244241705615,
+            "expect": 283.9,
+            "from": "datasheet",
+            "got": 289.1624424170561,
+            "pass": true,
+            "relError": 0.018536253670504228,
+            "where": "p2 table, 360 W x (1 - 0.00423 x 50); also the Temperature Dependence figure"
+          }
+        ],
+        "quantity": "Pmax at 75 degC (coefficient -0.423 %/degC, not imposed by the fit)",
+        "unit": "W"
+      },
+      {
+        "id": "iv-1000",
+        "pass": false,
+        "points": [
+          {
+            "allowed": 0.4,
+            "error": -0.030000000957960182,
+            "expect": 9.9,
+            "from": "datasheet",
+            "got": 9.86999999904204,
+            "pass": true,
+            "relError": -0.003030303127066685,
+            "where": "p2 Fig. I-V 1000 W/m2 (black), read by pixel trace",
+            "x": 0
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.10996516609766616,
+            "expect": 9.75,
+            "from": "datasheet",
+            "got": 9.859965166097666,
+            "pass": true,
+            "relError": 0.011278478574119606,
+            "where": "p2 Fig. 1000",
+            "x": 20
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.34837930287144303,
+            "expect": 9.5,
+            "from": "datasheet",
+            "got": 9.848379302871443,
+            "pass": true,
+            "relError": 0.036671505565415055,
+            "where": "p2 Fig. 1000",
+            "x": 30
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.4648516169588799,
+            "expect": 9.3,
+            "from": "datasheet",
+            "got": 9.76485161695888,
+            "pass": false,
+            "relError": 0.04998404483428816,
+            "where": "p2 Fig. 1000",
+            "x": 35
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.010686686364481446,
+            "expect": 8.85,
+            "from": "datasheet",
+            "got": 8.860686686364481,
+            "pass": true,
+            "relError": 0.001207535182427282,
+            "where": "p2 Fig. 1000",
+            "x": 40
+          },
+          {
+            "allowed": 0.4,
+            "error": -0.6594267264821836,
+            "expect": 8.3,
+            "from": "datasheet",
+            "got": 7.640573273517817,
+            "pass": false,
+            "relError": -0.07944900319062452,
+            "where": "p2 Fig. 1000",
+            "x": 42
+          },
+          {
+            "allowed": 0.4,
+            "error": -1.446237821492284,
+            "expect": 7.07,
+            "from": "datasheet",
+            "got": 5.623762178507716,
+            "pass": false,
+            "relError": -0.20455980502012502,
+            "where": "p2 Fig. 1000",
+            "x": 44
+          },
+          {
+            "allowed": 0.4,
+            "error": -2.1815581161304305,
+            "expect": 5.04,
+            "from": "datasheet",
+            "got": 2.8584418838695695,
+            "pass": false,
+            "relError": -0.4328488325655616,
+            "where": "p2 Fig. 1000",
+            "x": 46
+          },
+          {
+            "allowed": 0.4,
+            "error": -2.3366269086835962,
+            "expect": 1.85,
+            "from": "datasheet",
+            "got": -0.48662690868359615,
+            "pass": false,
+            "relError": -1.2630415722614032,
+            "where": "p2 Fig. 1000",
+            "x": 48
+          }
+        ],
+        "quantity": "I-V at 1000 W/m2, 25 degC",
+        "unit": "A"
+      },
+      {
+        "id": "iv-900",
+        "pass": false,
+        "points": [
+          {
+            "allowed": 0.4,
+            "error": -0.1170000007622427,
+            "expect": 9,
+            "from": "datasheet",
+            "got": 8.882999999237757,
+            "pass": true,
+            "relError": -0.013000000084693633,
+            "where": "p2 Fig. I-V 900 W/m2 (red)",
+            "x": 0
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.02297155770148329,
+            "expect": 8.85,
+            "from": "datasheet",
+            "got": 8.872971557701483,
+            "pass": true,
+            "relError": 0.002595656237455739,
+            "where": "p2 Fig. 900",
+            "x": 20
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.3325316631320536,
+            "expect": 8.53,
+            "from": "datasheet",
+            "got": 8.862531663132053,
+            "pass": true,
+            "relError": 0.038983782313253654,
+            "where": "p2 Fig. 900",
+            "x": 30
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.5825842996238961,
+            "expect": 8.24,
+            "from": "datasheet",
+            "got": 8.822584299623896,
+            "pass": false,
+            "relError": 0.07070197810969613,
+            "where": "p2 Fig. 900",
+            "x": 34
+          },
+          {
+            "allowed": 0.4,
+            "error": 1.325549180247548,
+            "expect": 7.21,
+            "from": "datasheet",
+            "got": 8.535549180247548,
+            "pass": false,
+            "relError": 0.1838487073852355,
+            "where": "p2 Fig. 900",
+            "x": 38
+          },
+          {
+            "allowed": 0.4,
+            "error": 1.8521353208108913,
+            "expect": 6.17,
+            "from": "datasheet",
+            "got": 8.022135320810891,
+            "pass": false,
+            "relError": 0.30018400661440703,
+            "where": "p2 Fig. 900",
+            "x": 40
+          },
+          {
+            "allowed": 0.4,
+            "error": 2.175676212314234,
+            "expect": 4.76,
+            "from": "datasheet",
+            "got": 6.935676212314234,
+            "pass": false,
+            "relError": 0.4570748345197971,
+            "where": "p2 Fig. 900",
+            "x": 42
+          },
+          {
+            "allowed": 0.4,
+            "error": 2.128154457181433,
+            "expect": 2.94,
+            "from": "datasheet",
+            "got": 5.068154457181433,
+            "pass": false,
+            "relError": 0.7238620602657936,
+            "where": "p2 Fig. 900",
+            "x": 44
+          }
+        ],
+        "quantity": "I-V at 900 W/m2, 25 degC",
+        "unit": "A"
+      },
+      {
+        "id": "iv-800",
+        "pass": false,
+        "points": [
+          {
+            "allowed": 0.4,
+            "error": -0.004000000600606235,
+            "expect": 7.9,
+            "from": "datasheet",
+            "got": 7.895999999399394,
+            "pass": true,
+            "relError": -0.0005063291899501563,
+            "where": "p2 Fig. I-V 800 W/m2 (blue)",
+            "x": 0
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.10849953680472968,
+            "expect": 7.78,
+            "from": "datasheet",
+            "got": 7.88849953680473,
+            "pass": true,
+            "relError": 0.013945955887497388,
+            "where": "p2 Fig. 800",
+            "x": 15
+          },
+          {
+            "allowed": 0.4,
+            "error": 0.586483710438114,
+            "expect": 7.29,
+            "from": "datasheet",
+            "got": 7.876483710438114,
+            "pass": false,
+            "relError": 0.08045044038931605,
+            "where": "p2 Fig. 800",
+            "x": 30
+          },
+          {
+            "allowed": 0.4,
+            "error": 1.0330941129850908,
+            "expect": 6.81,
+            "from": "datasheet",
+            "got": 7.84309411298509,
+            "pass": false,
+            "relError": 0.15170251291998396,
+            "where": "p2 Fig. 800",
+            "x": 34
+          },
+          {
+            "allowed": 0.4,
+            "error": 2.3028821042672893,
+            "expect": 5.3,
+            "from": "datasheet",
+            "got": 7.602882104267289,
+            "pass": false,
+            "relError": 0.4345060574089225,
+            "where": "p2 Fig. 800",
+            "x": 38
+          },
+          {
+            "allowed": 0.4,
+            "error": 3.1240153705035345,
+            "expect": 4.04,
+            "from": "datasheet",
+            "got": 7.1640153705035345,
+            "pass": false,
+            "relError": 0.773271131312756,
+            "where": "p2 Fig. 800",
+            "x": 40
+          },
+          {
+            "allowed": 0.4,
+            "error": 3.793580716329509,
+            "expect": 2.41,
+            "from": "datasheet",
+            "got": 6.203580716329509,
+            "pass": false,
+            "relError": 1.574099882294402,
+            "where": "p2 Fig. 800",
+            "x": 42
+          }
+        ],
+        "quantity": "I-V at 800 W/m2, 25 degC",
+        "unit": "A"
+      }
+    ],
+    "log": "isc-stc: ok\nvoc-stc: ok\nimp-stc: ok\npmax-stc: ok\nvmp-stc: ok\nisc-75c: ok\nvoc-75c: ok\npmax-75c: ok\niv-1000: ok\niv-900: ok\niv-800: ok",
+    "modelHash": "0d7fb6180d0d7744",
+    "pass": false,
+    "simulator": "ngspice-43 (shared library)"
+  }
+}

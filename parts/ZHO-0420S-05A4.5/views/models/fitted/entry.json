@@ -1,0 +1,252 @@
+{
+  "aliases": [
+    "ZHO-0420S-05A4.5",
+    "ROB-11015",
+    "ZHO0420S"
+  ],
+  "cell": "parts-zho-0420s-05a4.5",
+  "checks": [
+    {
+      "analysis": "op",
+      "bench": "V1 a 0 5\nXDUT a 0 {model}",
+      "id": "i-5v",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 1.1,
+          "from": "datasheet",
+          "rel": 0.05,
+          "where": "p1, 4-2 current 1.1 A at DC 5 V 20 degC"
+        }
+      ],
+      "quantity": "Current at 5 V, 20 degC",
+      "unit": "A"
+    },
+    {
+      "analysis": "op",
+      "bench": "V1 a 0 5\nXDUT a 0 {model}",
+      "id": "p-5v",
+      "measure": {
+        "kind": "at",
+        "vector": "-5*i(v1)"
+      },
+      "points": [
+        {
+          "expect": 5.5,
+          "from": "datasheet",
+          "rel": 0.05,
+          "where": "p1, 4-3 wattage 5.5 W"
+        }
+      ],
+      "quantity": "Power at 5 V, 20 degC",
+      "unit": "W"
+    },
+    {
+      "analysis": "op",
+      "bench": "V1 a 0 5\nXDUT a 0 {model}",
+      "id": "r-20c",
+      "measure": {
+        "kind": "at",
+        "vector": "-5/i(v1)"
+      },
+      "points": [
+        {
+          "expect": 4.5,
+          "from": "datasheet",
+          "rel": 0.05,
+          "where": "p1, 4-5 DC resistance 4.5 +-5 % at 20 degC"
+        }
+      ],
+      "quantity": "DC resistance at 20 degC",
+      "unit": "ohm"
+    },
+    {
+      "analysis": "op",
+      "bench": "V1 a 0 4.75\nXDUT a 0 {model}",
+      "id": "i-4v75",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 1.045,
+          "from": "datasheet",
+          "rel": 0.05,
+          "where": "p1, 4-4 DC 5 V +-5 % with 4.5 ohm (derived)"
+        }
+      ],
+      "quantity": "Current at the low end of the supply range (4.75 V)",
+      "unit": "A"
+    }
+  ],
+  "corners": [
+    "typ"
+  ],
+  "datasheet": {
+    "pages": "1, 2, 4",
+    "revision": "B",
+    "source": "ZHO-0420S-05A4.5 SPECIFICATION, Shenzhen Zonhen Electric Appliances, rev B (scanned, 4 pages; from cdn.sparkfun.com)"
+  },
+  "default": true,
+  "entry": "fitted",
+  "file": "fitted.lib",
+  "form": "subckt",
+  "id": "model:parts-zho-0420s-05a4.5:fitted",
+  "kind": "sim-model",
+  "language": "spice",
+  "level": "electrical",
+  "limits": "Coil only: no position-dependent L, no back-EMF from plunger motion, no force, no saturation, no eddy currents in the frame, no thermal model (tcoil is a parameter; the sheet allows 65 K rise at 1 s on / 3 s off), no mechanics (80 gf at 3 mm, residual 4 g, stroke 4.5 mm are recorded as facts only). L is an estimate (+-50 % or worse): the turn-off spike and decay time depend on it.",
+  "method": "Coil = series R and L. R is the sheet's 4.5 ohm +-5 % at 20 degC (p1, 4-5), with copper's temperature coefficient. The sheet gives no inductance, so L is estimated two ways (claude-opus-5-5): (1) geometry: coil window from the p4 drawing (frame 12 x 11 x 20, plunger Ø4: bobbin about Ø5-Ø9.5 x 17 mm), wire sized to give 4.5 ohm (about 0.22 mm, AWG 32-33, about 445 turns at fill 0.7), gap-dominated L = mu0 N^2 A_plunger / g: 0.7 mH at the 4.5 mm stroke; (2) force: the p2 point (80 gf min at 3 mm, 5 V, 1.1 A) with F = 1/2 I^2 dL/dx and L proportional to 1/g gives L(3 mm) >= 3.9 mH, so L(4.5 mm) >= 2.6 mH. The two disagree by about 4x (leakage, frame, saturation); 1.5 mH (geometric middle) is used, +-50 % or worse. Measure it before relying on it.",
+  "name": "ZHO0420S",
+  "numbers": [
+    {
+      "from": "datasheet",
+      "name": "R at 20 degC",
+      "unit": "ohm",
+      "value": "4.5 +-5 %",
+      "where": "p1, 4-5 DC resistance"
+    },
+    {
+      "from": "FITTED",
+      "name": "copper tempco",
+      "value": "0.393 %/K",
+      "where": "copper, not on the sheet"
+    },
+    {
+      "from": "FITTED",
+      "name": "L (plunger out)",
+      "unit": "H",
+      "value": "1.5m (0.7m - 3m)",
+      "where": "estimated from the p4 geometry and the p2 force point; not on the sheet"
+    },
+    {
+      "from": "FITTED",
+      "name": "turns, wire",
+      "value": "about 445 turns of 0.22 mm",
+      "where": "geometry estimate"
+    }
+  ],
+  "part": {
+    "aliases": [
+      "ROB-11015",
+      "ZHO0420S"
+    ],
+    "manufacturer": "Shenzhen Zonhen Electric Appliances",
+    "mpn": "ZHO-0420S-05A4.5"
+  },
+  "pins": {
+    "1": "p",
+    "2": "n"
+  },
+  "ports": [
+    "p",
+    "n"
+  ],
+  "provenance": {
+    "by": "claude-code 2.1.325, model not reported",
+    "date": "2026-12-11T21:47:01.758Z",
+    "model": "claude-code 2.1.325, model not reported",
+    "on_behalf_of": "Ben",
+    "origin": "ai",
+    "provider": "claude-code 2.1.325 (model not reported)",
+    "verification": {
+      "level": "unverified"
+    }
+  },
+  "simModelSchemaVersion": 2,
+  "sims": [
+    "ngspice"
+  ],
+  "source": {
+    "datasheet": "ZHO-0420S-05A4.5 SPECIFICATION, Shenzhen Zonhen Electric Appliances, rev B (scanned, 4 pages; from cdn.sparkfun.com)",
+    "kind": "fitted",
+    "revision": "B"
+  },
+  "title": "Simulation model: ZHO-0420S-05A4.5",
+  "validation": {
+    "at": "2026-12-11T21:47:01.750Z",
+    "by": "claude-code 2.1.325, model not reported via claude-code 2.1.325 (model not reported)",
+    "checks": [
+      {
+        "id": "i-5v",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.05500000000000001,
+            "error": 0.01111111111111085,
+            "expect": 1.1,
+            "from": "datasheet",
+            "got": 1.111111111111111,
+            "pass": true,
+            "relError": 0.010101010101009862,
+            "where": "p1, 4-2 current 1.1 A at DC 5 V 20 degC"
+          }
+        ],
+        "quantity": "Current at 5 V, 20 degC",
+        "unit": "A"
+      },
+      {
+        "id": "p-5v",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.275,
+            "error": 0.05555555555555536,
+            "expect": 5.5,
+            "from": "datasheet",
+            "got": 5.555555555555555,
+            "pass": true,
+            "relError": 0.010101010101010065,
+            "where": "p1, 4-3 wattage 5.5 W"
+          }
+        ],
+        "quantity": "Power at 5 V, 20 degC",
+        "unit": "W"
+      },
+      {
+        "id": "r-20c",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.225,
+            "error": 0,
+            "expect": 4.5,
+            "from": "datasheet",
+            "got": 4.5,
+            "pass": true,
+            "relError": 0,
+            "where": "p1, 4-5 DC resistance 4.5 +-5 % at 20 degC"
+          }
+        ],
+        "quantity": "DC resistance at 20 degC",
+        "unit": "ohm"
+      },
+      {
+        "id": "i-4v75",
+        "pass": true,
+        "points": [
+          {
+            "allowed": 0.05225,
+            "error": 0.010555555555556095,
+            "expect": 1.045,
+            "from": "datasheet",
+            "got": 1.055555555555556,
+            "pass": true,
+            "relError": 0.010101010101010619,
+            "where": "p1, 4-4 DC 5 V +-5 % with 4.5 ohm (derived)"
+          }
+        ],
+        "quantity": "Current at the low end of the supply range (4.75 V)",
+        "unit": "A"
+      }
+    ],
+    "log": "i-5v: ok\np-5v: ok\nr-20c: ok\ni-4v75: ok",
+    "modelHash": "b061fa230599dab6",
+    "pass": true,
+    "simulator": "ngspice-43 (shared library)"
+  }
+}

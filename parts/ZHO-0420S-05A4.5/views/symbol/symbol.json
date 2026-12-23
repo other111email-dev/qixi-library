@@ -1,0 +1,150 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://cdn.sparkfun.com/datasheets/Robotics/ZHO-0420S-05A4.5%20SPECIFICATION.pdf",
+      "Description": "5 V 1.1 A push solenoid, 4.5 ohm, 4.5 mm stroke, open frame 12 x 11 x 20 mm, PH2.0 lead (SparkFun ROB-11015)",
+      "Footprint": "",
+      "Reference": "L",
+      "Value": "ZHO-0420S-05A4.5"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "start": {
+          "x": 0,
+          "y": 2.54
+        },
+        "mid": {
+          "x": 0.8467,
+          "y": 1.6933
+        },
+        "end": {
+          "x": 0,
+          "y": 0.8467
+        },
+        "fill": "none",
+        "kind": "arc",
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "start": {
+          "x": 0,
+          "y": 0.8467
+        },
+        "mid": {
+          "x": 0.8467,
+          "y": 0.0
+        },
+        "end": {
+          "x": 0,
+          "y": -0.8467
+        },
+        "fill": "none",
+        "kind": "arc",
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "start": {
+          "x": 0,
+          "y": -0.8467
+        },
+        "mid": {
+          "x": 0.8467,
+          "y": -1.6933
+        },
+        "end": {
+          "x": 0,
+          "y": -2.54
+        },
+        "fill": "none",
+        "kind": "arc",
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.778,
+            "y": 2.286
+          },
+          {
+            "x": 1.778,
+            "y": -2.286
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -1.524
+          },
+          {
+            "x": 1.778,
+            "y": -2.286
+          },
+          {
+            "x": 2.286,
+            "y": -1.524
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "parts:ZHO-0420S-05A4.5",
+    "pinNames": {
+      "hidden": true,
+      "offset": 1.016
+    },
+    "pinNumbersHidden": true,
+    "pins": [
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 3.81
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 1.27,
+        "name": "1",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -3.81
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 1.27,
+        "name": "2",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

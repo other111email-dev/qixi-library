@@ -1,0 +1,7 @@
+* Zonhen ZHO-0420S-05A4.5 push solenoid (SparkFun ROB-11015): coil only, R + L
+* tcoil = coil temperature, degC (R = 4.5 ohm at 20 degC, copper +0.393 %/K)
+* pind  = coil inductance, H: FITTED ESTIMATE 1.5 mH with the plunger out (rest), about 0.7 - 3 mH; plunger pushed in about 5 mH (not modelled as a function of position)
+.subckt ZHO0420S p n params: tcoil=20 pind=1.5m
+R1 p m {4.5*(1+0.00393*(tcoil-20))}
+L1 m n {pind}
+.ends ZHO0420S

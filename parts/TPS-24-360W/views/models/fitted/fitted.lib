@@ -1,0 +1,15 @@
+* TPS-24-360W PV module, single-diode equivalent of 72 series cells (Villalva 2009 form)
+* G  = irradiance on the module, W/m^2 (AM1.5 sunlight; Qixi light convention: 1 W/m^2 ~ 120 lux of daylight)
+* TC = cell temperature, degC
+.subckt TPS24360W p n params: G=1000 TC=25
+.param pns=72 pa=1.04 prser=0.373 prpar=2000
+.param pisc=9.87 pvoc=47.73 pki={0.00039*9.87} pkv={-0.00307*47.73}
+.param pvt={8.617333e-5*(TC+273.15)}
+.param pnvt={pa*pns*pvt}
+.param pi0={(pisc+pki*(TC-25))/(exp((pvoc+pkv*(TC-25))/pnvt)-1)}
+.param piph={(pisc*(prpar+prser)/prpar+pki*(TC-25))*G/1000}
+B1 n x I={piph}
+B2 x n I={pi0}*(exp(min(V(x,n),70)/{pnvt})-1)
+R1 x n {prpar}
+R2 x p {prser}
+.ends TPS24360W

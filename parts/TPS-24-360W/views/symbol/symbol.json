@@ -1,0 +1,233 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://tsi.tyconsystems.com/doc/SpecSheets/TPS-24-360W_Solar_Panels_Spec_Sheet.pdf",
+      "Description": "24 V 360 W 72-cell monocrystalline solar panel, 1956 x 990 x 40 mm, MC-4 leads",
+      "Footprint": "",
+      "Reference": "SC",
+      "Value": "TPS-24-360W"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": 2.54
+          },
+          {
+            "x": 0,
+            "y": 0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -1.905,
+            "y": 0.381
+          },
+          {
+            "x": 1.905,
+            "y": 0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -0.889,
+            "y": -0.381
+          },
+          {
+            "x": 0.889,
+            "y": -0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": -0.381
+          },
+          {
+            "x": 0,
+            "y": -2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.016,
+            "y": 1.524
+          },
+          {
+            "x": 2.032,
+            "y": 1.524
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.524,
+            "y": 2.032
+          },
+          {
+            "x": 1.524,
+            "y": 1.016
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": 2.794
+          },
+          {
+            "x": -1.143,
+            "y": 0.889
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -1.905,
+            "y": 1.016
+          },
+          {
+            "x": -1.143,
+            "y": 0.889
+          },
+          {
+            "x": -1.27,
+            "y": 1.651
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -4.318,
+            "y": 2.4130000000000003
+          },
+          {
+            "x": -2.413,
+            "y": 0.508
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.175,
+            "y": 0.635
+          },
+          {
+            "x": -2.413,
+            "y": 0.508
+          },
+          {
+            "x": -2.54,
+            "y": 1.27
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "parts:TPS-24-360W",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0
+    },
+    "pinNumbersHidden": true,
+    "pins": [
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "+",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "-",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}
