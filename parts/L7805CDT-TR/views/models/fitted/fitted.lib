@@ -1,12 +1,12 @@
 * L7805C 5 V regulator at TJ = 25 degC, behavioural, from ST's datasheet DS0422 Rev 38
 * The output follows the lower of regulation (rout) and dropout (vd0 + rdo*I). Past the current limit, which falls as
 * V(in,out) grows, 1 kOhm in series takes over; the same 1 kOhm keeps the part from sinking current.
-.subckt L7805C in gnd out
+.subckt L7805C in vss out
 .param vset=5.0085 kline=0.1667m rout=17m vd0=1.48 rdo=0.52
 .param ipk=2.2 kfold=0.058 isc=0.75 iq=4.2m
 B1 lim 0 V = max(isc, ipk - kfold*max(V(in,out)-5, 0))
-B2 x gnd V = min(vset + kline*(V(in,gnd)-10) - rout*I(V1), V(in,gnd) - vd0 - rdo*I(V1)) - 1k*max(I(V1)-V(lim), 0) + 1k*max(-I(V1), 0)
+B2 x vss V = min(vset + kline*(V(in,vss)-10) - rout*I(V1), V(in,vss) - vd0 - rdo*I(V1)) - 1k*max(I(V1)-V(lim), 0) + 1k*max(-I(V1), 0)
 V1 x out 0
-B4 in gnd I = max(I(V1), 0)
-B3 in gnd I = iq*tanh(max(V(in,gnd), 0)/3)
+B4 in vss I = max(I(V1), 0)
+B3 in vss I = iq*tanh(max(V(in,vss), 0)/3)
 .ends L7805C
