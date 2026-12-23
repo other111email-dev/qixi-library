@@ -1,0 +1,444 @@
+{
+  "id": "model:shared-lm339dr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: LM339DR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-lm339dr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+    "revision": "SLCS006Z"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "LM339DR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "LM339_TI",
+  "ports": [
+    "out1",
+    "inm1",
+    "inp1",
+    "out2",
+    "inm2",
+    "inp2",
+    "out3",
+    "inm3",
+    "inp3",
+    "out4",
+    "inm4",
+    "inp4",
+    "vcc",
+    "vee"
+  ],
+  "pins": {
+    "1": "out1",
+    "2": "out2",
+    "3": "vcc",
+    "4": "inm2",
+    "5": "inp2",
+    "6": "inm1",
+    "7": "inp1",
+    "8": "inm3",
+    "9": "inp3",
+    "10": "inm4",
+    "11": "inp4",
+    "12": "vee",
+    "13": "out4",
+    "14": "out3"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+    "revision": "SLCS006Z",
+    "pages": "10, 12, 16"
+  },
+  "method": "Behavioural, written by claude-opus-5-6 from the datasheet's typical values at 25 °C; no maker's model was read. An inner node runs at a speed set by the overdrive, so that the response time is the table's 1.3 µs at 5 mV and 0.3 µs for a large step. The open-collector output is a resistance that limits at 24 mA, set by the table's typical numbers and compared with the sinking curve (p16 fig. 6-20 and 6-22, read by eye).",
+  "numbers": [
+    {
+      "name": "Input bias current",
+      "value": "-25n (out of the pin)",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p10 IIB"
+    },
+    {
+      "name": "Output low voltage",
+      "value": "150m at 4 mA",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p10 VOL"
+    },
+    {
+      "name": "Output sinking current",
+      "value": "16m at 1.5 V",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p10 IOL"
+    },
+    {
+      "name": "Off-state output current",
+      "value": "0.1n at 5 V",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p10 IOH; taken as a 50 Gohm resistance"
+    },
+    {
+      "name": "Supply current, four comparators",
+      "value": "0.8m",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p10 ICC, 5 V"
+    },
+    {
+      "name": "Response time",
+      "value": "1.3u at 5 mV overdrive, 0.3u for a TTL step",
+      "unit": "s",
+      "from": "datasheet",
+      "where": "p12 section 6.14"
+    },
+    {
+      "name": "Speed of the inner node and overdrive scale",
+      "value": "3.533 V/us and 22.09m",
+      "unit": "V/us, V",
+      "from": "FITTED",
+      "where": "adjusted until the simulated response times met the table's 1.3 us at 5 mV and 0.3 us for a TTL step"
+    },
+    {
+      "name": "Output resistance and limit",
+      "value": "31.25 ohm, limiting at 24m",
+      "unit": "ohm, A",
+      "from": "FITTED",
+      "where": "solved from the table's 150 mV at 4 mA and 16 mA at 1.5 V (p10); fig. 6-20, 25 °C, p16 limits at about the same current"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vol",
+      "quantity": "Output low voltage, 4 mA, -1 V in",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 0\nVN inm 0 1\nIL 0 out 4m\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 0.15,
+          "from": "datasheet",
+          "where": "p10 VOL 150 mV"
+        }
+      ]
+    },
+    {
+      "id": "iol",
+      "quantity": "Output sinking current at 1.5 V, -1 V in",
+      "unit": "A",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 0\nVN inm 0 1\nVO out 0 1.5\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.016,
+          "from": "datasheet",
+          "where": "p10 IOL 16 mA"
+        }
+      ]
+    },
+    {
+      "id": "ioh",
+      "quantity": "Output current when off, output at 5 V, 1 V in",
+      "unit": "A",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1\nVN inm 0 0\nVO out 0 5\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vo)"
+      },
+      "points": [
+        {
+          "expect": 1e-10,
+          "from": "datasheet",
+          "where": "p10 IOH 0.1 nA"
+        }
+      ]
+    },
+    {
+      "id": "ib",
+      "quantity": "Input bias current, out of the pin",
+      "unit": "A",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1\nVN inm 0 0\nVO out 0 1.4\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vn)"
+      },
+      "points": [
+        {
+          "expect": 2.5e-8,
+          "from": "datasheet",
+          "where": "p10 IIB -25 nA"
+        }
+      ]
+    },
+    {
+      "id": "t-5mv-fall",
+      "quantity": "Response time, output falling to 1.4 V, 100 mV step with 5 mV overdrive",
+      "unit": "s",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1\nVN inm 0 PULSE(0.905 1.005 0 1n 1n 1 2)\nRL vcc out 5.1k\nCL out 0 15p\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "tran 1n 4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 1.4
+      },
+      "points": [
+        {
+          "expect": 0.0000013,
+          "from": "datasheet",
+          "where": "p12 response time 1.3 µs"
+        }
+      ]
+    },
+    {
+      "id": "t-5mv-rise",
+      "quantity": "Response time, output rising to 1.4 V, 100 mV step with 5 mV overdrive",
+      "unit": "s",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1\nVN inm 0 PULSE(1.095 0.995 0 1n 1n 1 2)\nRL vcc out 5.1k\nCL out 0 15p\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "tran 1n 4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 1.4
+      },
+      "points": [
+        {
+          "expect": 0.0000013,
+          "from": "datasheet",
+          "where": "p12 response time 1.3 µs"
+        }
+      ]
+    },
+    {
+      "id": "t-ttl",
+      "quantity": "Response time, output falling to 1.4 V, input step 0 to 3 V through 1.4 V",
+      "unit": "s",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1.4\nVN inm 0 PULSE(0 3 0 1n 1n 1 2)\nRL vcc out 5.1k\nCL out 0 15p\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "tran 1n 2u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 1.4
+      },
+      "points": [
+        {
+          "expect": 3e-7,
+          "from": "datasheet",
+          "where": "p12 response time 0.3 µs"
+        }
+      ]
+    },
+    {
+      "id": "icc-5v",
+      "quantity": "Supply current of all 4 comparators, VCC 5 V",
+      "unit": "A",
+      "bench": "VCC vcc 0 5\nVH h 0 0\nVP inp 0 1\nVN inm 0 0\nRO out 0 1meg\nXDUT out inm inp o2 0 h o3 0 h o4 0 h vcc 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vcc)"
+      },
+      "points": [
+        {
+          "expect": 0.0008,
+          "from": "datasheet",
+          "where": "p10 ICC 0.8 mA"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical part at 25 °C: no temperature or spread. Offset voltage and offset current are left out because their sign varies from part to part (worst case: add a source in series with an input). Not modelled: the common-mode input range (the real part misbehaves above VCC - 1.5 V, the model doesn't), the finite gain (the model switches within microvolts), and input protection. Between 5 mV and a large step the response time comes from a formula, not from the datasheet's curves. The 1 nF, 1 MΩ and 5 pF inside are free choices for the simulator, not datasheet numbers. The supply current is the 5 V number at every supply voltage: the table gives no other.",
+  "aliases": [
+    "LM339DR"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:57:17.647Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-47 (program)",
+    "modelHash": "5f245bccb2019e75",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vol",
+        "quantity": "Output low voltage, 4 mA, -1 V in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.15,
+            "got": 0.1500000031589962,
+            "error": 3.158996203511677e-9,
+            "relError": 2.1059974690077848e-8,
+            "allowed": 0.0075,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 VOL 150 mV"
+          }
+        ]
+      },
+      {
+        "id": "iol",
+        "quantity": "Output sinking current at 1.5 V, -1 V in",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.016,
+            "got": 0.01599999991288013,
+            "error": -8.711987034559776e-11,
+            "relError": -5.44499189659986e-9,
+            "allowed": 0.0008,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 IOL 16 mA"
+          }
+        ]
+      },
+      {
+        "id": "ioh",
+        "quantity": "Output current when off, output at 5 V, 1 V in",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1e-10,
+            "got": 1.003106936929913e-10,
+            "error": 3.106936929912921e-13,
+            "relError": 0.003106936929912921,
+            "allowed": 5.0000000000000005e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 IOH 0.1 nA"
+          }
+        ]
+      },
+      {
+        "id": "ib",
+        "quantity": "Input bias current, out of the pin",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.5e-8,
+            "got": 2.5e-8,
+            "error": 0,
+            "relError": 0,
+            "allowed": 1.25e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 IIB -25 nA"
+          }
+        ]
+      },
+      {
+        "id": "t-5mv-fall",
+        "quantity": "Response time, output falling to 1.4 V, 100 mV step with 5 mV overdrive",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0000013,
+            "got": 0.0000013368044493616217,
+            "error": 3.680444936162161e-8,
+            "relError": 0.028311114893555082,
+            "allowed": 6.5e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 response time 1.3 µs"
+          }
+        ]
+      },
+      {
+        "id": "t-5mv-rise",
+        "quantity": "Response time, output rising to 1.4 V, 100 mV step with 5 mV overdrive",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0000013,
+            "got": 0.00000126851249167592,
+            "error": -3.148750832408014e-8,
+            "relError": -0.02422116024929241,
+            "allowed": 6.5e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 response time 1.3 µs"
+          }
+        ]
+      },
+      {
+        "id": "t-ttl",
+        "quantity": "Response time, output falling to 1.4 V, input step 0 to 3 V through 1.4 V",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3e-7,
+            "got": 3.125532813930792e-7,
+            "error": 1.2553281393079225e-8,
+            "relError": 0.04184427131026409,
+            "allowed": 1.5e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 response time 0.3 µs"
+          }
+        ]
+      },
+      {
+        "id": "icc-5v",
+        "quantity": "Supply current of all 4 comparators, VCC 5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0008,
+            "got": 0.0008001999999999997,
+            "error": 1.999999999996796e-7,
+            "relError": 0.0002499999999995995,
+            "allowed": 0.00004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 ICC 0.8 mA"
+          }
+        ]
+      }
+    ],
+    "log": "vol: ok\niol: ok\nioh: ok\nib: ok\nt-5mv-fall: ok\nt-5mv-rise: ok\nt-ttl: ok\nicc-5v: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:57:17.650Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
