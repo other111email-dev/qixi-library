@@ -1,0 +1,118 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+      "Description": "Step-down switching regulator, adjustable output, 3 A, 150 kHz, 4.5 V to 40 V in, TO-263-5",
+      "Footprint": "",
+      "Reference": "U",
+      "Value": "LM2596S-ADJ/NOPB"
+    },
+    "graphics": [
+      {
+        "a": {
+          "x": -7.62,
+          "y": 5.08
+        },
+        "b": {
+          "x": 7.62,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:LM2596S-ADJ",
+    "pinNames": {
+      "hidden": false,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -10.16,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VIN",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -10.16,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "~{ON}/OFF",
+        "nameSize": 1.27,
+        "number": "5",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 10.16,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "output",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 10.16,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "FB",
+        "nameSize": 1.27,
+        "number": "4",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}
