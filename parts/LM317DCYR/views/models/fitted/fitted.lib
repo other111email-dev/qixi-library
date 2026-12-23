@@ -1,0 +1,15 @@
+* TI LM317 adjustable regulator (new chip), behavioural and static, typical values at 25 degC from TI's datasheet SLVS044Z (April 2025)
+.subckt LM317_TI adj out in
+* reference between OUT and ADJ: 1.25 V at 5 V across the part, changing 0.01 % per volt
+Bref ref adj V=1.25*(1+1e-4*(V(in,out)-5))
+* the most it can pass: dropout curve, then the current limit with safe-area protection
+Blim lim out V=pwl(V(in,out), 0,0, 1.45,0, 1.52,20m, 1.68,0.2, 1.8,0.5, 2.02,1, 2.25,1.5, 3.2,2.2, 15,2.2, 20,1.4, 25,1.05, 30,0.75, 35,0.55, 40,0.4, 60,0.4)
+* output resistance 0.84 mohm: 0.1 % of 1.25 V over 10 mA to 1.5 A; past the limit the inner node x is held back (1 kohm, free choice)
+Rref ref x 1k
+Bout in out I=max(V(x,out)/0.84m,0)
+Bcl x out I=max(V(x,out)/0.84m-max(V(lim,out),0),0)
+* its own current flows out of OUT and has to be taken by the load
+Biq in out I=max(pwl(V(in,out), 0,0, 1,0.5m, 1.5,1.2m, 5,1.35m, 10,1.5m, 13,1.55m, 20,2.07m, 30,2.8m, 40,3.5m),0)
+* ADJ current, out of the pin
+Badj in adj I=50u*min(max(V(in,adj)/2,0),1)
+.ends LM317_TI

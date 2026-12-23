@@ -1,0 +1,1008 @@
+{
+  "id": "model:shared-ne555dr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: NE555DR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-ne555dr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+    "revision": "SLFS022K"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "NE555DR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "NE555_TI",
+  "ports": [
+    "vss",
+    "trig",
+    "out",
+    "reset",
+    "cont",
+    "thres",
+    "disch",
+    "vcc"
+  ],
+  "pins": {
+    "1": "vss",
+    "2": "trig",
+    "3": "out",
+    "4": "reset",
+    "5": "cont",
+    "6": "thres",
+    "7": "disch",
+    "8": "vcc"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+    "revision": "SLFS022K",
+    "pages": "5, 6, 7, 8, 11, 12, 13"
+  },
+  "method": "Behavioural, written by claude-opus-5-6 from the datasheet's typical values at 25 °C; no maker's model was read. One latch with the function table's priorities. Every number is a typical value of the tables on p5 to p7, except the output voltage below 100 mA high and above 8 mA low at 5 V, read by eye from the 25 °C curves on p8. Between two given points the model goes in straight lines.",
+  "numbers": [
+    {
+      "name": "CONT and THRES level",
+      "value": "2/3 of VCC (10 V at 15 V, 3.3 V at 5 V)",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5 THRES voltage level, p6 CONT voltage; p3 table 4-1"
+    },
+    {
+      "name": "TRIG level",
+      "value": "1/3 of VCC (5 V at 15 V, 1.67 V at 5 V)",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5 TRIG voltage level"
+    },
+    {
+      "name": "RESET level",
+      "value": "0.7",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5 RESET voltage level"
+    },
+    {
+      "name": "THRES current",
+      "value": "30n",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p5"
+    },
+    {
+      "name": "TRIG current at 0 V",
+      "value": "0.5u",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p5; its direction (out of the pin) is not said there: a pin at 0 V can't take current in"
+    },
+    {
+      "name": "RESET current",
+      "value": "0.1m at VCC, -0.4m at 0 V",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p5; a straight line between the two"
+    },
+    {
+      "name": "DISCH on",
+      "value": "0.15 V at 8 mA",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5"
+    },
+    {
+      "name": "DISCH off",
+      "value": "20n",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p5"
+    },
+    {
+      "name": "Output low, 15 V",
+      "value": "0.1 / 0.4 / 2 / 2.5 V at 10 / 50 / 100 / 200 mA",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p6"
+    },
+    {
+      "name": "Output low, 5 V",
+      "value": "0.1 / 0.15 V at 5 / 8 mA",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p6"
+    },
+    {
+      "name": "Output low, 5 V, more than 8 mA",
+      "value": "0.27 / 0.9 / 1.5 / 1.6 V at 40 / 60 / 70 / 100 mA",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "read by eye from fig. 5-1, 25 °C, p8"
+    },
+    {
+      "name": "Output high",
+      "value": "1.7 V below VCC at 100 mA, 2.5 V at 200 mA",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p6 (13.3 V and 12.5 V at 15 V; 3.3 V at 5 V)"
+    },
+    {
+      "name": "Output high, less than 100 mA",
+      "value": "1.3 V below VCC at 1 mA and less, 1.4 V at 10 mA",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "read by eye from fig. 5-4, 25 °C, p8"
+    },
+    {
+      "name": "Supply current",
+      "value": "10m / 9m at 15 V, 3m / 2m at 5 V (output low / high)",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p6"
+    },
+    {
+      "name": "Rise and fall time",
+      "value": "100n (20 % to 80 %)",
+      "unit": "s",
+      "from": "datasheet",
+      "where": "p7"
+    }
+  ],
+  "checks": [
+    {
+      "id": "cont-15v",
+      "quantity": "CONT voltage, open, VCC 15 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 15\nVT trig 0 15\nVH thres 0 15\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(cont)"
+      },
+      "points": [
+        {
+          "expect": 10,
+          "from": "datasheet",
+          "where": "p6 CONT voltage, 9 to 11 V"
+        }
+      ]
+    },
+    {
+      "id": "cont-5v",
+      "quantity": "CONT voltage, open, VCC 5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 5\nVH thres 0 5\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(cont)"
+      },
+      "points": [
+        {
+          "expect": 3.3,
+          "from": "datasheet",
+          "where": "p6 CONT voltage, 2.6 to 4 V"
+        }
+      ]
+    },
+    {
+      "id": "trig-15v",
+      "quantity": "TRIG level that turns the output on, VCC 15 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 15\nVT trig 0 15\nVH thres 0 15\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "dc VT 15 0 -0.02",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 7
+      },
+      "points": [
+        {
+          "expect": 5,
+          "from": "datasheet",
+          "where": "p5 TRIG voltage level, 4.5 to 5.6 V"
+        }
+      ]
+    },
+    {
+      "id": "trig-5v",
+      "quantity": "TRIG level that turns the output on, VCC 5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 5\nVH thres 0 5\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "dc VT 5 0 -0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 2
+      },
+      "points": [
+        {
+          "expect": 1.67,
+          "from": "datasheet",
+          "where": "p5 TRIG voltage level, 1.1 to 2.2 V"
+        }
+      ]
+    },
+    {
+      "id": "thres-15v",
+      "quantity": "THRES level that ends the output pulse, VCC 15 V (highest capacitor voltage, astable)",
+      "unit": "V",
+      "bench": "VCC vcc 0 15\nRA vcc disch 5k\nRB disch c 3k\nC1 c 0 0.15u\n.ic v(c)=4.9\nXDUT 0 c out vcc cont c disch vcc {model}",
+      "analysis": "tran 1u 3m",
+      "measure": {
+        "kind": "max",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 10,
+          "from": "datasheet",
+          "where": "p5 THRES voltage level, 8.8 to 11.2 V"
+        }
+      ]
+    },
+    {
+      "id": "reset-level",
+      "quantity": "RESET level that lets the output go high, VCC 5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 0\nVH thres 0 0\nVR rst 0 0\nXDUT 0 trig out rst cont thres disch vcc {model}",
+      "analysis": "dc VR 0 5 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 2
+      },
+      "points": [
+        {
+          "expect": 0.7,
+          "from": "datasheet",
+          "where": "p5 RESET voltage level, 0.3 to 1 V"
+        }
+      ]
+    },
+    {
+      "id": "vol-15v",
+      "quantity": "Low-level output voltage, VCC 15 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 15\nVT trig 0 15\nVH thres 0 15\nIL 0 out 0\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "dc IL 0 0.2 0.001",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "x": "10m",
+          "expect": 0.1,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 10 mA"
+        },
+        {
+          "x": "50m",
+          "expect": 0.4,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 50 mA"
+        },
+        {
+          "x": "100m",
+          "expect": 2,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 100 mA"
+        },
+        {
+          "x": "200m",
+          "expect": 2.5,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 200 mA"
+        }
+      ]
+    },
+    {
+      "id": "vol-5v",
+      "quantity": "Low-level output voltage, VCC 5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 5\nVH thres 0 5\nIL 0 out 0\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "dc IL 0 0.008 0.0005",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "x": "5m",
+          "expect": 0.1,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 5 mA"
+        },
+        {
+          "x": "8m",
+          "expect": 0.15,
+          "from": "datasheet",
+          "where": "p6 low-level output voltage, IOL = 8 mA"
+        }
+      ]
+    },
+    {
+      "id": "voh-15v",
+      "quantity": "High-level output voltage, VCC 15 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 15\nVT trig 0 0\nVH thres 0 0\nIL out 0 0\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "dc IL 0 0.2 0.001",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "x": "100m",
+          "expect": 13.3,
+          "from": "datasheet",
+          "where": "p6 high-level output voltage, IOH = -100 mA"
+        },
+        {
+          "x": "200m",
+          "expect": 12.5,
+          "from": "datasheet",
+          "where": "p6 high-level output voltage, IOH = -200 mA"
+        }
+      ]
+    },
+    {
+      "id": "voh-5v",
+      "quantity": "High-level output voltage, VCC 5 V, 100 mA",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 0\nVH thres 0 0\nIL out 0 0.1\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 3.3,
+          "from": "datasheet",
+          "where": "p6 high-level output voltage, 2.75 V minimum"
+        }
+      ]
+    },
+    {
+      "id": "icc-low-15v",
+      "quantity": "Supply current, output low, VCC 15 V",
+      "unit": "A",
+      "bench": "VCC vcc 0 15\nVRS rst 0 15\nVT trig 0 15\nVH thres 0 15\nXDUT 0 trig out rst cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vcc)"
+      },
+      "points": [
+        {
+          "expect": 0.01,
+          "from": "datasheet",
+          "where": "p6 supply current, 15 mA maximum"
+        }
+      ]
+    },
+    {
+      "id": "icc-high-5v",
+      "quantity": "Supply current, output high, VCC 5 V",
+      "unit": "A",
+      "bench": "VCC vcc 0 5\nVRS rst 0 5\nVT trig 0 0\nVH thres 0 0\nXDUT 0 trig out rst cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vcc)"
+      },
+      "points": [
+        {
+          "expect": 0.002,
+          "from": "datasheet",
+          "where": "p6 supply current, 5 mA maximum"
+        }
+      ]
+    },
+    {
+      "id": "disch-on",
+      "quantity": "DISCH on-state voltage, VCC 5 V, 8 mA",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nVT trig 0 5\nVH thres 0 5\nID 0 disch 8m\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(disch)"
+      },
+      "points": [
+        {
+          "expect": 0.15,
+          "from": "datasheet",
+          "where": "p5 DISCH switch on-state voltage, 0.4 V maximum"
+        }
+      ]
+    },
+    {
+      "id": "disch-off",
+      "quantity": "DISCH off-state current",
+      "unit": "A",
+      "bench": "VCC vcc 0 15\nVT trig 0 0\nVH thres 0 0\nVD disch 0 15\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "expect": 2e-8,
+          "from": "datasheet",
+          "where": "p5 DISCH switch off-state current, 100 nA maximum"
+        }
+      ]
+    },
+    {
+      "id": "monostable",
+      "quantity": "Monostable pulse, RA 9.1 kΩ, C 0.01 µF, VCC 15 V",
+      "unit": "s",
+      "bench": "VCC vcc 0 15\nVT trig 0 PULSE(0 15 1u 0.1u 0.1u 1 2)\nRA vcc c 9.1k\nC1 c 0 0.01u\n.ic v(c)=0\nXDUT 0 trig out vcc cont c c vcc {model}",
+      "analysis": "tran 0.1u 200u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 7
+      },
+      "points": [
+        {
+          "expect": 0.0001001,
+          "from": "datasheet",
+          "where": "p11 tw = 1.1 RA C"
+        }
+      ]
+    },
+    {
+      "id": "astable-high",
+      "quantity": "Astable high time, RA 5 kΩ, RB 3 kΩ, C 0.15 µF, VCC 5 V",
+      "unit": "s",
+      "bench": "VCC vcc 0 5\nRA vcc disch 5k\nRB disch c 3k\nC1 c 0 0.15u\n.ic v(c)=1.664\nXDUT 0 c out vcc cont c disch vcc {model}",
+      "analysis": "tran 1u 1.1m",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 2
+      },
+      "points": [
+        {
+          "expect": 0.0008316,
+          "from": "datasheet",
+          "where": "p12 eq. 1, tH = 0.693 (RA + RB) C, with fig. 6-6's parts"
+        }
+      ]
+    },
+    {
+      "id": "astable-low",
+      "quantity": "Astable low time, RA 5 kΩ, RB 3 kΩ, C 0.15 µF, VCC 5 V",
+      "unit": "s",
+      "bench": "VCC vcc 0 5\nRA vcc disch 5k\nRB disch c 3k\nC1 c 0 0.15u\n.ic v(c)=3.336\nXDUT 0 c out vcc cont c disch vcc {model}",
+      "analysis": "tran 1u 1.1m",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 2
+      },
+      "points": [
+        {
+          "expect": 0.0003119,
+          "from": "datasheet",
+          "where": "p12 eq. 2, tL = 0.693 RB C, with fig. 6-6's parts"
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "quantity": "Output 20 % to 80 % rise slope, VCC 15 V, 15 pF",
+      "unit": "V/s",
+      "bench": "VCC vcc 0 15\nVT trig 0 PULSE(15 0 1u 1n 1n 1 2)\nVH thres 0 15\nCL out 0 15p\nXDUT 0 trig out vcc cont thres disch vcc {model}",
+      "analysis": "tran 1n 3u",
+      "measure": {
+        "kind": "max",
+        "vector": "deriv(v(out))"
+      },
+      "points": [
+        {
+          "expect": 190000000,
+          "rel": 0.1,
+          "from": "FITTED",
+          "where": "p7 tr = 100 ns (20 % to 80 %): the steepest slope of a first-order edge of 13.7 V with that rise time"
+        }
+      ]
+    },
+    {
+      "id": "astable-starts",
+      "quantity": "Lowest capacitor voltage of an astable circuit at 5 V with no start condition",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nRA vcc disch 5k\nRB disch c 3k\nC1 c 0 0.15u\nCC cont 0 10n\nXDUT 0 c out vcc cont c disch vcc {model}",
+      "analysis": "tran 10u 5m",
+      "measure": {
+        "kind": "min",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 1.67,
+          "from": "datasheet",
+          "where": "p5 TRIG voltage level, 1.1 to 2.2 V; the circuit is p12 fig. 6-5 with fig. 6-6's parts"
+        }
+      ]
+    },
+    {
+      "id": "astable-top",
+      "quantity": "Highest output voltage of the same circuit, no load, 1 µs steps",
+      "unit": "V",
+      "bench": "VCC vcc 0 5\nRA vcc disch 5k\nRB disch c 3k\nC1 c 0 0.15u\nCC cont 0 10n\nXDUT 0 c out vcc cont c disch vcc {model}",
+      "analysis": "tran 1u 5m",
+      "measure": {
+        "kind": "max",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 3.7,
+          "from": "FITTED",
+          "where": "p8 fig. 5-4: 1.3 V below VCC at 1 mA, 25 °C, read by eye"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical part at 25 °C: no temperature, tolerance or spread, and no supply-voltage error of the timing. CONT is an ideal source at 2/3 of VCC, because the datasheet gives no resistance for it: a bypass capacitor is fine, but don't drive CONT from outside (pulse-width or pulse-position modulation won't work, and a voltage source there stops the simulation). The latch's own 5 ns is a simulator aid, not a datasheet number. No comparator storage time or propagation delay (fig. 5-8) and no 10 µs minimum pulse. The discharge switch is a plain 18.75 ohm with no current limit at every supply voltage. Between 4.5 and 5 V and from 15 to 16 V the output's numbers are those of 5 and 15 V. No supply current spike when switching. Input currents return to ground, not to their real place. A 20 mV nudge inside the latch in the first 0.1 µs of a transient is a simulator aid: without it an astable circuit rests at a threshold and never starts.",
+  "aliases": [
+    "NE555DR"
+  ],
+  "validation": {
+    "at": "2026-12-23T17:13:55.846Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-47 (program)",
+    "modelHash": "90dbae5180add7b6",
+    "pass": true,
+    "checks": [
+      {
+        "id": "cont-15v",
+        "quantity": "CONT voltage, open, VCC 15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 10,
+            "got": 10,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 CONT voltage, 9 to 11 V"
+          }
+        ]
+      },
+      {
+        "id": "cont-5v",
+        "quantity": "CONT voltage, open, VCC 5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.3,
+            "got": 3.333333333333333,
+            "error": 0.033333333333333215,
+            "relError": 0.010101010101010065,
+            "allowed": 0.165,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 CONT voltage, 2.6 to 4 V"
+          }
+        ]
+      },
+      {
+        "id": "trig-15v",
+        "quantity": "TRIG level that turns the output on, VCC 15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 5,
+            "got": 4.999562043379511,
+            "error": -0.0004379566204892882,
+            "relError": -0.00008759132409785764,
+            "allowed": 0.25,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 TRIG voltage level, 4.5 to 5.6 V"
+          }
+        ]
+      },
+      {
+        "id": "trig-5v",
+        "quantity": "TRIG level that turns the output on, VCC 5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.67,
+            "got": 1.6645945945946587,
+            "error": -0.005405405405341179,
+            "relError": -0.0032367697037971135,
+            "allowed": 0.0835,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 TRIG voltage level, 1.1 to 2.2 V"
+          }
+        ]
+      },
+      {
+        "id": "thres-15v",
+        "quantity": "THRES level that ends the output pulse, VCC 15 V (highest capacitor voltage, astable)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 10,
+            "got": 9.999608565073355,
+            "error": -0.0003914349266445072,
+            "relError": -0.00003914349266445072,
+            "allowed": 0.5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 THRES voltage level, 8.8 to 11.2 V"
+          }
+        ]
+      },
+      {
+        "id": "reset-level",
+        "quantity": "RESET level that lets the output go high, VCC 5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.7,
+            "got": 0.700810810810602,
+            "error": 0.0008108108106020806,
+            "relError": 0.0011583011580029723,
+            "allowed": 0.034999999999999996,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 RESET voltage level, 0.3 to 1 V"
+          }
+        ]
+      },
+      {
+        "id": "vol-15v",
+        "quantity": "Low-level output voltage, VCC 15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.01,
+            "expect": 0.1,
+            "got": 0.1,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.005000000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 10 mA"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.4,
+            "got": 0.4,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.020000000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 50 mA"
+          },
+          {
+            "x": 0.1,
+            "expect": 2,
+            "got": 2,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 100 mA"
+          },
+          {
+            "x": 0.2,
+            "expect": 2.5,
+            "got": 2.5000000000000004,
+            "error": 4.440892098500626e-16,
+            "relError": 1.7763568394002506e-16,
+            "allowed": 0.125,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 200 mA"
+          }
+        ]
+      },
+      {
+        "id": "vol-5v",
+        "quantity": "Low-level output voltage, VCC 5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.005,
+            "expect": 0.1,
+            "got": 0.09999999999999999,
+            "error": -1.3877787807814457e-17,
+            "relError": -1.3877787807814457e-16,
+            "allowed": 0.005000000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 5 mA"
+          },
+          {
+            "x": 0.008,
+            "expect": 0.15,
+            "got": 0.15000000000000005,
+            "error": 5.551115123125783e-17,
+            "relError": 3.7007434154171886e-16,
+            "allowed": 0.0075,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 low-level output voltage, IOL = 8 mA"
+          }
+        ]
+      },
+      {
+        "id": "voh-15v",
+        "quantity": "High-level output voltage, VCC 15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 13.3,
+            "got": 13.3,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.665,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 high-level output voltage, IOH = -100 mA"
+          },
+          {
+            "x": 0.2,
+            "expect": 12.5,
+            "got": 12.5,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.625,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 high-level output voltage, IOH = -200 mA"
+          }
+        ]
+      },
+      {
+        "id": "voh-5v",
+        "quantity": "High-level output voltage, VCC 5 V, 100 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.3,
+            "got": 3.299999999999999,
+            "error": -8.881784197001252e-16,
+            "relError": -2.691449756667046e-16,
+            "allowed": 0.165,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 high-level output voltage, 2.75 V minimum"
+          }
+        ]
+      },
+      {
+        "id": "icc-low-15v",
+        "quantity": "Supply current, output low, VCC 15 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.01,
+            "got": 0.01,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.0005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 supply current, 15 mA maximum"
+          }
+        ]
+      },
+      {
+        "id": "icc-high-5v",
+        "quantity": "Supply current, output high, VCC 5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.002,
+            "got": 0.002,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.0001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 supply current, 5 mA maximum"
+          }
+        ]
+      },
+      {
+        "id": "disch-on",
+        "quantity": "DISCH on-state voltage, VCC 5 V, 8 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.15,
+            "got": 0.15,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.0075,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 DISCH switch on-state voltage, 0.4 V maximum"
+          }
+        ]
+      },
+      {
+        "id": "disch-off",
+        "quantity": "DISCH off-state current",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2e-8,
+            "got": 2.000000007829073e-8,
+            "error": 7.82907292278454e-17,
+            "relError": 3.91453646139227e-9,
+            "allowed": 1e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 DISCH switch off-state current, 100 nA maximum"
+          }
+        ]
+      },
+      {
+        "id": "monostable",
+        "quantity": "Monostable pulse, RA 9.1 kΩ, C 0.01 µF, VCC 15 V",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0001001,
+            "got": 0.00010001707450971748,
+            "error": -8.292549028251811e-8,
+            "relError": -0.0008284264763488324,
+            "allowed": 0.000005005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 tw = 1.1 RA C"
+          }
+        ]
+      },
+      {
+        "id": "astable-high",
+        "quantity": "Astable high time, RA 5 kΩ, RB 3 kΩ, C 0.15 µF, VCC 5 V",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0008316,
+            "got": 0.0008317745235135272,
+            "error": 1.7452351352715417e-7,
+            "relError": 0.00020986473488113775,
+            "allowed": 0.000041580000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 eq. 1, tH = 0.693 (RA + RB) C, with fig. 6-6's parts"
+          }
+        ]
+      },
+      {
+        "id": "astable-low",
+        "quantity": "Astable low time, RA 5 kΩ, RB 3 kΩ, C 0.15 µF, VCC 5 V",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0003119,
+            "got": 0.0003172635756902221,
+            "error": 0.000005363575690222092,
+            "relError": 0.017196459410779394,
+            "allowed": 0.000015595,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 eq. 2, tL = 0.693 RB C, with fig. 6-6's parts"
+          }
+        ]
+      },
+      {
+        "id": "rise",
+        "quantity": "Output 20 % to 80 % rise slope, VCC 15 V, 15 pF",
+        "unit": "V/s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 190000000,
+            "got": 184934650.8353252,
+            "error": -5065349.164674789,
+            "relError": -0.026659732445656784,
+            "allowed": 19000000,
+            "pass": true,
+            "from": "FITTED",
+            "where": "p7 tr = 100 ns (20 % to 80 %): the steepest slope of a first-order edge of 13.7 V with that rise time"
+          }
+        ]
+      },
+      {
+        "id": "astable-starts",
+        "quantity": "Lowest capacitor voltage of an astable circuit at 5 V with no start condition",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.67,
+            "got": 1.667330568370728,
+            "error": -0.0026694316292719122,
+            "relError": -0.001598462053456235,
+            "allowed": 0.0835,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 TRIG voltage level, 1.1 to 2.2 V; the circuit is p12 fig. 6-5 with fig. 6-6's parts"
+          }
+        ]
+      },
+      {
+        "id": "astable-top",
+        "quantity": "Highest output voltage of the same circuit, no load, 1 µs steps",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.7,
+            "got": 3.703130891209311,
+            "error": 0.003130891209310871,
+            "relError": 0.0008461868133272624,
+            "allowed": 0.18500000000000003,
+            "pass": true,
+            "from": "FITTED",
+            "where": "p8 fig. 5-4: 1.3 V below VCC at 1 mA, 25 °C, read by eye"
+          }
+        ]
+      }
+    ],
+    "log": "cont-15v: ok\ncont-5v: ok\ntrig-15v: ok\ntrig-5v: ok\nthres-15v: ok\nreset-level: ok\nvol-15v: ok\nvol-5v: ok\nvoh-15v: ok\nvoh-5v: ok\nicc-low-15v: ok\nicc-high-5v: ok\ndisch-on: ok\ndisch-off: ok\nmonostable: ok\nastable-high: ok\nastable-low: ok\nrise: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T17:00:35.347Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

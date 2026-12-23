@@ -1,0 +1,166 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "Description": "NE555 precision timer, 4.5 V to 16 V, 200 mA output, 0 to 70 °C, SOIC-8 (TI package D)",
+      "Footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "Reference": "U",
+      "Value": "NE555DR"
+    },
+    "graphics": [
+      {
+        "a": {
+          "x": -10.16,
+          "y": 10.16
+        },
+        "b": {
+          "x": 10.16,
+          "y": -10.16
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:NE555DR",
+    "pinNames": {
+      "hidden": false,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": 3.81
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "TRIG",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": 1.27
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "THRES",
+        "nameSize": 1.27,
+        "number": "6",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": -1.27
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "RESET",
+        "nameSize": 1.27,
+        "number": "4",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": -3.81
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "CONT",
+        "nameSize": 1.27,
+        "number": "5",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 12.7,
+          "y": 1.27
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "output",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 12.7,
+          "y": -1.27
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "DISCH",
+        "nameSize": 1.27,
+        "number": "7",
+        "numberSize": 1.27,
+        "type": "open_collector",
+        "unit": 1
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 12.7
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VCC",
+        "nameSize": 1.27,
+        "number": "8",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -12.7
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+      "Description": "LM339 quad comparator, open-collector outputs, 2 V to 30 V, 0 to 70 °C, SOIC-14 (TI package D)",
+      "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+      "Reference": "U",
+      "Value": "LM339DR"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.81,
+            "y": 5.08
+          },
+          {
+            "x": 5.08,
+            "y": 0
+          },
+          {
+            "x": -3.81,
+            "y": -5.08
+          },
+          {
+            "x": -3.81,
+            "y": 5.08
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": 2.54
+          },
+          {
+            "x": -1.778,
+            "y": 2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.413,
+            "y": 3.175
+          },
+          {
+            "x": -2.413,
+            "y": 1.905
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": -2.54
+          },
+          {
+            "x": -1.778,
+            "y": -2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": 0.635
+          },
+          {
+            "x": 2.54,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": -0.635
+          },
+          {
+            "x": 1.27,
+            "y": 0
+          }
+        ],
+        "unit": 1,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -0.889
+          },
+          {
+            "x": 2.54,
+            "y": -0.889
+          }
+        ],
+        "unit": 1,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.81,
+            "y": 5.08
+          },
+          {
+            "x": 5.08,
+            "y": 0
+          },
+          {
+            "x": -3.81,
+            "y": -5.08
+          },
+          {
+            "x": -3.81,
+            "y": 5.08
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": 2.54
+          },
+          {
+            "x": -1.778,
+            "y": 2.54
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.413,
+            "y": 3.175
+          },
+          {
+            "x": -2.413,
+            "y": 1.905
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": -2.54
+          },
+          {
+            "x": -1.778,
+            "y": -2.54
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": 0.635
+          },
+          {
+            "x": 2.54,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": -0.635
+          },
+          {
+            "x": 1.27,
+            "y": 0
+          }
+        ],
+        "unit": 2,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -0.889
+          },
+          {
+            "x": 2.54,
+            "y": -0.889
+          }
+        ],
+        "unit": 2,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.81,
+            "y": 5.08
+          },
+          {
+            "x": 5.08,
+            "y": 0
+          },
+          {
+            "x": -3.81,
+            "y": -5.08
+          },
+          {
+            "x": -3.81,
+            "y": 5.08
+          }
+        ],
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": 2.54
+          },
+          {
+            "x": -1.778,
+            "y": 2.54
+          }
+        ],
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.413,
+            "y": 3.175
+          },
+          {
+            "x": -2.413,
+            "y": 1.905
+          }
+        ],
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": -2.54
+          },
+          {
+            "x": -1.778,
+            "y": -2.54
+          }
+        ],
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": 0.635
+          },
+          {
+            "x": 2.54,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": -0.635
+          },
+          {
+            "x": 1.27,
+            "y": 0
+          }
+        ],
+        "unit": 3,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -0.889
+          },
+          {
+            "x": 2.54,
+            "y": -0.889
+          }
+        ],
+        "unit": 3,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.81,
+            "y": 5.08
+          },
+          {
+            "x": 5.08,
+            "y": 0
+          },
+          {
+            "x": -3.81,
+            "y": -5.08
+          },
+          {
+            "x": -3.81,
+            "y": 5.08
+          }
+        ],
+        "unit": 4,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": 2.54
+          },
+          {
+            "x": -1.778,
+            "y": 2.54
+          }
+        ],
+        "unit": 4,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.413,
+            "y": 3.175
+          },
+          {
+            "x": -2.413,
+            "y": 1.905
+          }
+        ],
+        "unit": 4,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.048,
+            "y": -2.54
+          },
+          {
+            "x": -1.778,
+            "y": -2.54
+          }
+        ],
+        "unit": 4,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": 0.635
+          },
+          {
+            "x": 2.54,
+            "y": 0
+          },
+          {
+            "x": 1.905,
+            "y": -0.635
+          },
+          {
+            "x": 1.27,
+            "y": 0
+          }
+        ],
+        "unit": 4,
+        "width": 0.1524
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -0.889
+          },
+          {
+            "x": 2.54,
+            "y": -0.889
+          }
+        ],
+        "unit": 4,
+        "width": 0.1524
+      },
+      {
+        "a": {
+          "x": -2.54,
+          "y": 5.08
+        },
+        "b": {
+          "x": 2.54,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 5,
+        "width": 0.254
+      },
+      {
+        "at": {
+          "x": 0,
+          "y": 3.556
+        },
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "text",
+        "style": {
+          "angle": 0,
+          "bold": false,
+          "h": "center",
+          "hidden": false,
+          "italic": false,
+          "size": 1.27,
+          "v": "center"
+        },
+        "text": "VCC",
+        "unit": 5,
+        "width": 0
+      },
+      {
+        "at": {
+          "x": 0,
+          "y": -3.556
+        },
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "text",
+        "style": {
+          "angle": 0,
+          "bold": false,
+          "h": "center",
+          "hidden": false,
+          "italic": false,
+          "size": 1.27,
+          "v": "center"
+        },
+        "text": "GND",
+        "unit": 5,
+        "width": 0
+      }
+    ],
+    "libId": "shared:LM339DR",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN1+",
+        "nameSize": 1.27,
+        "number": "7",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN1-",
+        "nameSize": 1.27,
+        "number": "6",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 7.62,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT1",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "open_collector",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN2+",
+        "nameSize": 1.27,
+        "number": "5",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 2
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN2-",
+        "nameSize": 1.27,
+        "number": "4",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 2
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 7.62,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT2",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "open_collector",
+        "unit": 2
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN3+",
+        "nameSize": 1.27,
+        "number": "9",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 3
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN3-",
+        "nameSize": 1.27,
+        "number": "8",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 3
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 7.62,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT3",
+        "nameSize": 1.27,
+        "number": "14",
+        "numberSize": 1.27,
+        "type": "open_collector",
+        "unit": 3
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN4+",
+        "nameSize": 1.27,
+        "number": "11",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 4
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "IN4-",
+        "nameSize": 1.27,
+        "number": "10",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 4
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 7.62,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUT4",
+        "nameSize": 1.27,
+        "number": "13",
+        "numberSize": 1.27,
+        "type": "open_collector",
+        "unit": 4
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VCC",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 5
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "12",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 5
+      }
+    ],
+    "power": "none",
+    "unitCount": 5
+  }
+}

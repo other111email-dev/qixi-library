@@ -1,0 +1,27 @@
+* TI LM339 quad comparator, behavioural, typical values at 25 degC from TI's datasheet SLCS006Z (May 2025)
+.subckt LM339_TI out1 inm1 inp1 out2 inm2 inp2 out3 inm3 inp3 out4 inm4 inp4 vcc vee
+.subckt lm339_ti_ch out inm inp vcc vee
+* input bias current flows out of both pins
+Ibp vcc inp 25n
+Ibm vcc inm 25n
+* response time: x runs between -1 and +1 V and the output switches as it crosses 0; its speed grows with the overdrive
+* set so that the output takes 0.3 us at a large overdrive and 1.3 us at 5 mV; 1 nF and 1 Mohm are free choices
+Bg vee x I=3.533m*tanh(V(inp,inm)/22.09m)
+Cx x vee 1n
+Rx x vee 1meg
+Bcl x vee I=max(V(x,vee)-1,0)+min(V(x,vee)+1,0)
+* open-collector output: a resistance that limits at 24 mA, on when x is below 0
+* the switch point is moved by 0.21 V so that rising and falling take equally long; 5 pF is a free choice
+Bon on vee V=0.5-0.5*tanh((V(x,vee)+0.21)/0.09)
+Bout out vee I=V(on,vee)*V(out,vee)/(31.25+V(on,vee)*abs(V(out,vee))/24m)
+Co out vee 5p
+* leakage when off: 0.1 nA at 5 V
+Rlk out vee 50g
+.ends lm339_ti_ch
+* supply current of all 4 comparators
+Bicc vcc vee I=(0.8m)*min(max(V(vcc,vee)/2,0),1)
+X1 out1 inm1 inp1 vcc vee lm339_ti_ch
+X2 out2 inm2 inp2 vcc vee lm339_ti_ch
+X3 out3 inm3 inp3 vcc vee lm339_ti_ch
+X4 out4 inm4 inp4 vcc vee lm339_ti_ch
+.ends LM339_TI

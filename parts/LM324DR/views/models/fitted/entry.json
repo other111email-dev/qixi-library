@@ -1,0 +1,599 @@
+{
+  "id": "model:shared-lm324dr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: LM324DR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-lm324dr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/lm324.pdf",
+    "revision": "SLOS066AE"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "LM324DR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "LM324_TI",
+  "ports": [
+    "out1",
+    "inm1",
+    "inp1",
+    "out2",
+    "inm2",
+    "inp2",
+    "out3",
+    "inm3",
+    "inp3",
+    "out4",
+    "inm4",
+    "inp4",
+    "vp",
+    "vm"
+  ],
+  "pins": {
+    "1": "out1",
+    "2": "inm1",
+    "3": "inp1",
+    "4": "vp",
+    "5": "inp2",
+    "6": "inm2",
+    "7": "out2",
+    "8": "out3",
+    "9": "inm3",
+    "10": "inp3",
+    "11": "vm",
+    "12": "inp4",
+    "13": "inm4",
+    "14": "out4"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/lm324.pdf",
+    "revision": "SLOS066AE",
+    "pages": "11, 13, 20"
+  },
+  "method": "Behavioural, written by claude-opus-5-6 from the datasheet's typical values at 25 °C; no maker's model was read. Each amplifier is one pole set by the open-loop gain and the bandwidth, its current limited by the slew rate, then 10 Ω to the output, whose current is limited by the output's sourcing and sinking curves (p20 fig. 6-36 and 6-35, read by eye). The output's distance from the supply grows above 15 V so that it meets both the curve and the table's 2 V at 30 V.",
+  "numbers": [
+    {
+      "name": "Open-loop gain",
+      "value": "100 V/mV",
+      "unit": "V/V",
+      "from": "datasheet",
+      "where": "p11 AVD"
+    },
+    {
+      "name": "Unity-gain bandwidth",
+      "value": "1.2M",
+      "unit": "Hz",
+      "from": "datasheet",
+      "where": "p13 B1, at ±15 V"
+    },
+    {
+      "name": "Slew rate",
+      "value": "0.5 V/us",
+      "unit": "V/s",
+      "from": "datasheet",
+      "where": "p13 SR, at ±15 V"
+    },
+    {
+      "name": "Input bias current",
+      "value": "-20n (out of the pin)",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p11 IIB"
+    },
+    {
+      "name": "Output current limits",
+      "value": "30m sourcing, 20m sinking at 15 V, 30u sinking at 200 mV",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p11 IO"
+    },
+    {
+      "name": "Supply current, four amplifiers",
+      "value": "0.7m at 5 V, 1.4m at 30 V",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p11 ICC; shared equally, a straight line between the two"
+    },
+    {
+      "name": "Output distance from VCC+",
+      "value": "1.2 / 1.3 / 1.6 / 2.1 V at about 0 / 1 / 10 / 30 mA",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "read by eye from fig. 6-36, p20"
+    },
+    {
+      "name": "Added distance from VCC+ above 15 V",
+      "value": "0.041 V per volt",
+      "unit": "V/V",
+      "from": "FITTED",
+      "where": "chosen so that 30 V and 10 kohm give the table's 28 V (p11); the curve alone gives about 28.6 V"
+    },
+    {
+      "name": "Output sinking curve",
+      "value": "2u / 20u / 35u / 0.1m / 0.6m / 2m / 7m / 15m at 0.01 / 0.1 / 0.5 / 0.6 / 0.7 / 0.8 / 1 / 2 V",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "read by eye from fig. 6-35, 15 V, p20"
+    }
+  ],
+  "checks": [
+    {
+      "id": "aol",
+      "quantity": "Open-loop gain, VS 15 V, RL 2 kΩ, output near 6 V (servo at DC)",
+      "unit": "V/V",
+      "bench": "VCC vp 0 15\nVM h 0 7.5\nVI in 0 DC 6 AC 1\nLF out inm 1e9\nCF inm 0 1e3\nRL out 0 2k\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "ac dec 10 0.001 1",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "x": "0.01",
+          "expect": 100000,
+          "from": "datasheet",
+          "where": "p11 AVD 100 V/mV"
+        }
+      ]
+    },
+    {
+      "id": "gbw",
+      "quantity": "Frequency where the open-loop gain is 1, VS 30 V",
+      "unit": "Hz",
+      "bench": "VCC vp 0 30\nVM h 0 15\nVI in 0 DC 6 AC 1\nLF out inm 1e9\nCF inm 0 1e3\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "ac dec 50 1k 10meg",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 1200000,
+          "from": "datasheet",
+          "where": "p13 B1 1.2 MHz at ±15 V"
+        }
+      ]
+    },
+    {
+      "id": "slew",
+      "quantity": "Slew rate, gain 1, VS 30 V, 1 V to 11 V step",
+      "unit": "V/s",
+      "bench": "VCC vp 0 30\nVM h 0 15\nVI in 0 PULSE(1 11 2u 10n 10n 1 2)\nXDUT out out in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "tran 50n 60u",
+      "measure": {
+        "kind": "max",
+        "vector": "deriv(v(out))"
+      },
+      "points": [
+        {
+          "expect": 500000,
+          "from": "datasheet",
+          "where": "p13 SR 0.5 V/µs at ±15 V"
+        }
+      ]
+    },
+    {
+      "id": "ib",
+      "quantity": "Input bias current, out of the pin",
+      "unit": "A",
+      "bench": "VCC vp 0 5\nVM h 0 2.5\nVI in 0 1.4\nXDUT out out in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vi)"
+      },
+      "points": [
+        {
+          "expect": 2e-8,
+          "from": "datasheet",
+          "where": "p11 IIB -20 nA"
+        }
+      ]
+    },
+    {
+      "id": "voh-30v",
+      "quantity": "Output high voltage, VS 30 V, RL 10 kΩ",
+      "unit": "V",
+      "bench": "VCC vp 0 30\nVM h 0 15\nVI in 0 1\nVG inm 0 0\nRL out 0 10k\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 28,
+          "from": "datasheet",
+          "where": "p11 VOH 28 V"
+        }
+      ]
+    },
+    {
+      "id": "voh-5v",
+      "quantity": "Output high voltage, VS 5 V, RL 2 kΩ",
+      "unit": "V",
+      "bench": "VCC vp 0 5\nVM h 0 2.5\nVI in 0 1\nVG inm 0 0\nRL out 0 2k\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 3.5,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p11 VOH, at least VCC - 1.5 V"
+        }
+      ]
+    },
+    {
+      "id": "vol-5v",
+      "quantity": "Output low voltage, VS 5 V, RL 10 kΩ to ground",
+      "unit": "V",
+      "bench": "VCC vp 0 5\nVM h 0 2.5\nVI in 0 0\nVG inm 0 1\nRL out 0 10k\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 0.02,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p11 VOL, at most 20 mV (5 mV typical)"
+        }
+      ]
+    },
+    {
+      "id": "isource",
+      "quantity": "Output current, sourcing, VS 15 V, output at 0 V, 1 V in",
+      "unit": "A",
+      "bench": "VCC vp 0 15\nVM h 0 7.5\nVI in 0 1\nVG inm 0 0\nVO out 0 0\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.03,
+          "from": "datasheet",
+          "where": "p11 IO source -30 mA"
+        }
+      ]
+    },
+    {
+      "id": "isink",
+      "quantity": "Output current, sinking, VS 15 V, output at 15 V, -1 V in",
+      "unit": "A",
+      "bench": "VCC vp 0 15\nVM h 0 7.5\nVI in 0 0\nVG inm 0 1\nVO out 0 15\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.02,
+          "from": "datasheet",
+          "where": "p11 IO sink 20 mA"
+        }
+      ]
+    },
+    {
+      "id": "isink-200mv",
+      "quantity": "Output current, sinking, output at 200 mV, -1 V in",
+      "unit": "A",
+      "bench": "VCC vp 0 15\nVM h 0 7.5\nVI in 0 0\nVG inm 0 1\nVO out 0 0.2\nXDUT out inm in o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.00003,
+          "from": "datasheet",
+          "where": "p11 IO 30 µA at 200 mV"
+        }
+      ]
+    },
+    {
+      "id": "iq-5v",
+      "quantity": "Supply current of all 4 amplifiers, no load, VS 5 V",
+      "unit": "A",
+      "bench": "VCC vp 0 5\nVM h 0 2.5\nXDUT out out h o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vcc)"
+      },
+      "points": [
+        {
+          "expect": 0.0007,
+          "from": "datasheet",
+          "where": "p11 ICC 0.7 mA"
+        }
+      ]
+    },
+    {
+      "id": "iq-30v",
+      "quantity": "Supply current of all 4 amplifiers, no load, VS 30 V",
+      "unit": "A",
+      "bench": "VCC vp 0 30\nVM h 0 15\nXDUT out out h o2 o2 h o3 o3 h o4 o4 h vp 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vcc)"
+      },
+      "points": [
+        {
+          "expect": 0.0014,
+          "from": "datasheet",
+          "where": "p11 ICC 1.4 mA"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical part at 25 °C: no temperature or spread. Offset voltage and offset current are left out because their sign varies from part to part (worst case: add a source in series with an input). Not modelled: the common-mode input range (the real part misbehaves above V+ - 1.5 V, the model doesn't), common-mode and supply rejection, noise, crosstalk, phase margin with a capacitive load (the model is a single pole, so it looks more stable than the real part), and input protection. The 10 Ω, the 1 nF, the 1 GΩ and the limiter's gain inside are free choices for the simulator, not datasheet numbers.",
+  "aliases": [
+    "LM324DR"
+  ],
+  "validation": {
+    "at": "2026-12-23T17:13:56.479Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-47 (program)",
+    "modelHash": "46b74de9cf81ed8d",
+    "pass": true,
+    "checks": [
+      {
+        "id": "aol",
+        "quantity": "Open-loop gain, VS 15 V, RL 2 kΩ, output near 6 V (servo at DC)",
+        "unit": "V/V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.01,
+            "expect": 100000,
+            "got": 99498.67868039157,
+            "error": -501.32131960842526,
+            "relError": -0.005013213196084253,
+            "allowed": 5000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 AVD 100 V/mV"
+          }
+        ]
+      },
+      {
+        "id": "gbw",
+        "quantity": "Frequency where the open-loop gain is 1, VS 30 V",
+        "unit": "Hz",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1200000,
+            "got": 1200093.481202551,
+            "error": 93.4812025509309,
+            "relError": 0.00007790100212577575,
+            "allowed": 60000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13 B1 1.2 MHz at ±15 V"
+          }
+        ]
+      },
+      {
+        "id": "slew",
+        "quantity": "Slew rate, gain 1, VS 30 V, 1 V to 11 V step",
+        "unit": "V/s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 500000,
+            "got": 499924.5527893912,
+            "error": -75.44721060880693,
+            "relError": -0.00015089442121761384,
+            "allowed": 25000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13 SR 0.5 V/µs at ±15 V"
+          }
+        ]
+      },
+      {
+        "id": "ib",
+        "quantity": "Input bias current, out of the pin",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2e-8,
+            "got": 2e-8,
+            "error": 0,
+            "relError": 0,
+            "allowed": 1e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 IIB -20 nA"
+          }
+        ]
+      },
+      {
+        "id": "voh-30v",
+        "quantity": "Output high voltage, VS 30 V, RL 10 kΩ",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 28,
+            "got": 28.02493348547736,
+            "error": 0.02493348547735863,
+            "relError": 0.0008904816241913796,
+            "allowed": 1.4000000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 VOH 28 V"
+          }
+        ]
+      },
+      {
+        "id": "voh-5v",
+        "quantity": "Output high voltage, VS 5 V, RL 2 kΩ",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.5,
+            "got": 3.672147532461853,
+            "error": 0.1721475324618531,
+            "relError": 0.04918500927481517,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 VOH, at least VCC - 1.5 V"
+          }
+        ]
+      },
+      {
+        "id": "vol-5v",
+        "quantity": "Output low voltage, VS 5 V, RL 10 kΩ to ground",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.02,
+            "got": -0.001666666252921464,
+            "error": -0.021666666252921463,
+            "relError": -1.0833333126460731,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 VOL, at most 20 mV (5 mV typical)"
+          }
+        ]
+      },
+      {
+        "id": "isource",
+        "quantity": "Output current, sourcing, VS 15 V, output at 0 V, 1 V in",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.03,
+            "got": 0.03000050027708531,
+            "error": 5.00277085310058e-7,
+            "relError": 0.0000166759028436686,
+            "allowed": 0.0015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 IO source -30 mA"
+          }
+        ]
+      },
+      {
+        "id": "isink",
+        "quantity": "Output current, sinking, VS 15 V, output at 15 V, -1 V in",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.02,
+            "got": 0.02000050131569076,
+            "error": 5.013156907582306e-7,
+            "relError": 0.00002506578453791153,
+            "allowed": 0.001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 IO sink 20 mA"
+          }
+        ]
+      },
+      {
+        "id": "isink-200mv",
+        "quantity": "Output current, sinking, output at 200 mV, -1 V in",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00003,
+            "got": 0.00003050001536124627,
+            "error": 5.000153612462702e-7,
+            "relError": 0.016667178708209007,
+            "allowed": 0.0000015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 IO 30 µA at 200 mV"
+          }
+        ]
+      },
+      {
+        "id": "iq-5v",
+        "quantity": "Supply current of all 4 amplifiers, no load, VS 5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0007,
+            "got": 0.00070016,
+            "error": 1.6000000000002557e-7,
+            "relError": 0.0002285714285714651,
+            "allowed": 0.000035000000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 ICC 0.7 mA"
+          }
+        ]
+      },
+      {
+        "id": "iq-30v",
+        "quantity": "Supply current of all 4 amplifiers, no load, VS 30 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0014,
+            "got": 0.00140016,
+            "error": 1.5999999999991715e-7,
+            "relError": 0.00011428571428565511,
+            "allowed": 0.00007000000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p11 ICC 1.4 mA"
+          }
+        ]
+      }
+    ],
+    "log": "aol: Warning: singular matrix:  check node probe_int_o4_xdut_10\ngbw: Warning: singular matrix:  check node probe_int_o2_xdut_4\nslew: Warning: singular matrix:  check node probe_int_o2_xdut_4\nib: Warning: singular matrix:  check node probe_int_o2_xdut_4\nvoh-30v: Warning: singular matrix:  check node probe_int_o4_xdut_10\nvoh-5v: Warning: singular matrix:  check node probe_int_o4_xdut_10\nvol-5v: Warning: singular matrix:  check node probe_int_o4_xdut_10\nisource: Warning: singular matrix:  check node probe_int_o4_xdut_10\nisink: Warning: singular matrix:  check node probe_int_o4_xdut_10\nisink-200mv: Warning: singular matrix:  check node probe_int_o4_xdut_10\niq-5v: Warning: singular matrix:  check node probe_int_o3_xdut_7\niq-30v: Warning: singular matrix:  check node probe_int_o3_xdut_7"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:47:24.658Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
