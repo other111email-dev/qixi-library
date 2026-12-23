@@ -57,7 +57,7 @@ General-purpose rectifier, 1000 V, 1 A, DO-41 (Vishay 1N4007-E3/54)
 ## Known gaps
 
 - Nobody has checked this part or measured one. An AI read the numbers from the maker's datasheet and the curves by code from its drawings.
-- The order code 1N4007-E3/54 follows the datasheet's example for its sister part (1N4004-E3/54, 13 inch reel); the page doesn't print it for the 1N4007.
+- The datasheet prints order codes only for a sister part (1N4004-E3/54, 13 inch reel, and 1N4004-E3/73, ammo pack). Vishay's own quality page for this document (vishay.com/en/product/88503/tab/quality) lists 1N4007-E3/54 and 1N4007-E3/73.
 - The datasheet doesn't number the leads. 1 = cathode (the banded end) and 2 = anode is our choice.
 - The model has no reverse recovery: the datasheet gives no recovery time. In a switching circuit the real diode is much slower than the model.
 - The model is for 25 °C only: the datasheet has no forward curve at other temperatures.
