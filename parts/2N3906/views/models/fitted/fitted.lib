@@ -1,0 +1,7 @@
+* 2N3906 PNP transistor, fitted to the typical curves of onsemi's 2N3906 / MMBT / PZT datasheet, Rev. 1.2.2, April 2014
+.subckt Q2N3906 c b e
+Q1 c b e qmod
+.model qmod pnp(IS=16.5f NF=1.037 BF=171.6 ISE=26.3f NE=1.42 IKF=0.1367 VAF=33
++ RB=4.87 RE=0.18 RC=0.868 BR=25.3 EG=1.13 XTB=1.4
++ CJE=7.95p VJE=0.812 MJE=0.384 CJC=9.78p VJC=0.496 MJC=0.483 TF=0.55n TR=7.2n TNOM=25)
+.ends Q2N3906
