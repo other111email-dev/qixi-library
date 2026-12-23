@@ -68,5 +68,5 @@ NPN general-purpose transistor, 40 V, 200 mA, TO-92 (onsemi 2N3904BU)
 - The storage time follows a curve whose temperature labels may be swapped (Fig. 13). If they are, the typical value is nearer 115 ns than 159 ns.
 - The model's collector-emitter saturation voltage is up to 26 mV too low below 1 mA, which no check covers. At -40 and 125 °C the saturation voltages are off by up to 42 mV, also not checked.
 - The model has no breakdown and no cut-off leakage from the datasheet, and its noise wasn't fitted.
-- The footprint is a name in KiCad's own library (`Package_TO_SOT_THT:TO-92_Inline`), not a file here. It fits the straight leads of the bulk part (BU), not the formed leads of the taped ones.
+- The footprint is a name in KiCad's own library (`Package_TO_SOT_THT:TO-92_Inline`), not a file here. It fits the straight leads of the bulk part (BU), not the formed leads of the taped ones. Its holes are 0.75 mm; a lead at its largest (0.56 x 0.52 mm, page 11) is 0.76 mm corner to corner, so the thickest leads may be tight.
 - No 3D model.
