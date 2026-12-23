@@ -1,0 +1,7 @@
+* AO3400A N-channel MOSFET, 25 C, typical values only. Our own model from the datasheet's table, not the maker's.
+.subckt AO3400A D G S
+M1 D G S MOD
+.model MOD vdmosn (vto=1.447 kp=140.4 rd=0.0132 rs=0.003768 rg=3
++ cgs=5.801e-10 cgdmin=3.772e-11 cgdmax=5.121e-10 a=1
++ cjo=1.146e-10 vj=0.75 m=0.5 is=1.764e-12 n=1)
+.ends AO3400A
