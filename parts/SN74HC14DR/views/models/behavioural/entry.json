@@ -1,0 +1,769 @@
+{
+  "id": "model:shared-sn74hc14dr:behavioural",
+  "kind": "sim-model",
+  "title": "Simulation model: SN74HC14DR",
+  "simModelSchemaVersion": 2,
+  "entry": "behavioural",
+  "cell": "shared-sn74hc14dr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "datasheet",
+    "datasheet": "SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs, https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+    "revision": "SCLS085L (February 2025)"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "SN74HC14DR",
+    "manufacturer": "Texas Instruments",
+    "aliases": [
+      "SN74HC14",
+      "74HC14"
+    ]
+  },
+  "form": "behavioural",
+  "file": "behavioural.lib",
+  "name": "SN74HC14",
+  "ports": [
+    "1A",
+    "1Y",
+    "2A",
+    "2Y",
+    "3A",
+    "3Y",
+    "GND",
+    "4Y",
+    "4A",
+    "5Y",
+    "5A",
+    "6Y",
+    "6A",
+    "VCC"
+  ],
+  "pins": {
+    "1": "1A",
+    "2": "1Y",
+    "3": "2A",
+    "4": "2Y",
+    "5": "3A",
+    "6": "3Y",
+    "7": "GND",
+    "8": "4Y",
+    "9": "4A",
+    "10": "5Y",
+    "11": "5A",
+    "12": "6Y",
+    "13": "6A",
+    "14": "VCC"
+  },
+  "datasheet": {
+    "source": "SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs, https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+    "revision": "SCLS085L (February 2025)",
+    "pages": "5, 6, 8"
+  },
+  "method": "Six equal gates. Each compares its input with the typical positive or negative threshold, chosen by its own state, then delays and drives the output through a resistance. Tables hold the values at 2, 4.5 and 6 V, with straight lines between.",
+  "whyThisForm": "A Schmitt trigger needs a threshold that depends on its own output; plain primitives don't give that.",
+  "numbers": [
+    {
+      "name": "VT+ at 2, 4.5, 6 V",
+      "value": "1.2, 2.5, 3.3",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5 table 5.5, 25 C, typ"
+    },
+    {
+      "name": "VT- at 2, 4.5, 6 V",
+      "value": "0.6, 1.6, 2",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p5 table 5.5, 25 C, typ"
+    },
+    {
+      "name": "input capacitance",
+      "value": "3p",
+      "unit": "F",
+      "from": "datasheet",
+      "where": "p5 table 5.5, Ci, typ"
+    },
+    {
+      "name": "output resistance, high",
+      "value": "100, 50, 38.46",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "computed from p5 table 5.5: (VCC - typical VOH) / IOH at 2 V 20 uA, 4.5 V 4 mA, 6 V 5.2 mA"
+    },
+    {
+      "name": "output resistance, low",
+      "value": "100, 42.5, 28.85",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "computed from p5 table 5.5: typical VOL / IOL at the same points"
+    },
+    {
+      "name": "delay time constants",
+      "value": "68n, 14n, 13n",
+      "unit": "s",
+      "from": "FITTED",
+      "where": "set so that tpd with 50 pF is near the typical 55, 12, 11 ns (p6 table 5.7)"
+    },
+    {
+      "name": "output edge steepness",
+      "value": "9, 11, 14",
+      "from": "FITTED",
+      "where": "estimated from the typical transition times (p6 table 5.7); not checked"
+    },
+    {
+      "name": "input resistance",
+      "value": "1G",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "only so an open input has a voltage; not from the datasheet"
+    },
+    {
+      "name": "threshold width",
+      "value": "5m",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "numerical smoothing; moves the thresholds by about 18 mV"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vtp-2v",
+      "quantity": "Positive-going input threshold at VCC = 2 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 2\nVA a 0 0\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 0 2 0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 1.2,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+        }
+      ]
+    },
+    {
+      "id": "vtn-2v",
+      "quantity": "Negative-going input threshold at VCC = 2 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 2\nVA a 0 2\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 2 0 -0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.6,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+        }
+      ]
+    },
+    {
+      "id": "vtp-4p5v",
+      "quantity": "Positive-going input threshold at VCC = 4.5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVA a 0 0\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 0 4.5 0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 2.5,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+        }
+      ]
+    },
+    {
+      "id": "vtn-4p5v",
+      "quantity": "Negative-going input threshold at VCC = 4.5 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVA a 0 4.5\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 4.5 0 -0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 1.6,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+        }
+      ]
+    },
+    {
+      "id": "vtp-6v",
+      "quantity": "Positive-going input threshold at VCC = 6 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVA a 0 0\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 0 6 0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 3.3,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+        }
+      ]
+    },
+    {
+      "id": "vtn-6v",
+      "quantity": "Negative-going input threshold at VCC = 6 V",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVA a 0 6\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "dc VA 6 0 -0.005",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 2,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+        }
+      ]
+    },
+    {
+      "id": "voh-4p5v",
+      "quantity": "High output voltage at VCC = 4.5 V, 4 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVA a 0 0\nIL y 0 0.004\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(y)"
+      },
+      "points": [
+        {
+          "expect": 4.3,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VOH"
+        }
+      ]
+    },
+    {
+      "id": "vol-4p5v",
+      "quantity": "Low output voltage at VCC = 4.5 V, 4 mA in",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVA a 0 4.5\nIL 0 y 0.004\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(y)"
+      },
+      "points": [
+        {
+          "expect": 0.17,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VOL"
+        }
+      ]
+    },
+    {
+      "id": "voh-6v",
+      "quantity": "High output voltage at VCC = 6 V, 5.2 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVA a 0 0\nIL y 0 0.0052\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(y)"
+      },
+      "points": [
+        {
+          "expect": 5.8,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VOH"
+        }
+      ]
+    },
+    {
+      "id": "vol-6v",
+      "quantity": "Low output voltage at VCC = 6 V, 5.2 mA in",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVA a 0 6\nIL 0 y 0.0052\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(y)"
+      },
+      "points": [
+        {
+          "expect": 0.15,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 5.5 (74), 25 C, typ, VOL"
+        }
+      ]
+    },
+    {
+      "id": "tplh-2v",
+      "quantity": "Output rising past VCC/2 at VCC = 2 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 2\nVA a 0 PWL(0 2 0.997u 2 1.003u 0)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.000001055,
+          "abs": 5.5e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    },
+    {
+      "id": "tphl-2v",
+      "quantity": "Output falling past VCC/2 at VCC = 2 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 2\nVA a 0 PWL(0 0 0.997u 0 1.003u 2)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.000001055,
+          "abs": 5.5e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    },
+    {
+      "id": "tplh-4p5v",
+      "quantity": "Output rising past VCC/2 at VCC = 4.5 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 4.5\nVA a 0 PWL(0 4.5 0.997u 4.5 1.003u 0)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 0.000001012,
+          "abs": 1.2e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    },
+    {
+      "id": "tphl-4p5v",
+      "quantity": "Output falling past VCC/2 at VCC = 4.5 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 4.5\nVA a 0 PWL(0 0 0.997u 0 1.003u 4.5)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 0.000001012,
+          "abs": 1.2e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    },
+    {
+      "id": "tplh-6v",
+      "quantity": "Output rising past VCC/2 at VCC = 6 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 6\nVA a 0 PWL(0 6 0.997u 6 1.003u 0)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 0.000001011,
+          "abs": 1.1e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    },
+    {
+      "id": "tphl-6v",
+      "quantity": "Output falling past VCC/2 at VCC = 6 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 6\nVA a 0 PWL(0 0 0.997u 0 1.003u 6)\nCL y 0 50p\nXDUT a y 0 y2 0 y3 0 y4 0 y5 0 y6 0 vcc {model}",
+      "analysis": "tran 0.2n 1.4u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(y)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 0.000001011,
+          "abs": 1.1e-9,
+          "from": "datasheet",
+          "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "25 C, typical values, 2 V to 6 V supply. No input clamp diodes, no output clamps, no supply current except what the outputs deliver (and a short false pulse while an output switches). Outputs are plain resistances: no current limit. Transition times were set by hand and are not among the checks.",
+  "aliases": [
+    "SN74HC14DR",
+    "SN74HC14",
+    "74HC14"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:47:50.967Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "20765fb68f8730fc",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vtp-2v",
+        "quantity": "Positive-going input threshold at VCC = 2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.2,
+            "got": 1.1824999979661026,
+            "error": -0.017500002033897344,
+            "relError": -0.014583335028247787,
+            "allowed": 0.06,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+          }
+        ]
+      },
+      {
+        "id": "vtn-2v",
+        "quantity": "Negative-going input threshold at VCC = 2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.6,
+            "got": 0.6175000007676006,
+            "error": 0.01750000076760061,
+            "relError": 0.029166667946001017,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+          }
+        ]
+      },
+      {
+        "id": "vtp-4p5v",
+        "quantity": "Positive-going input threshold at VCC = 4.5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.5,
+            "got": 2.482499985950374,
+            "error": -0.017500014049625978,
+            "relError": -0.007000005619850392,
+            "allowed": 0.125,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+          }
+        ]
+      },
+      {
+        "id": "vtn-4p5v",
+        "quantity": "Negative-going input threshold at VCC = 4.5 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.6,
+            "got": 1.617499986477175,
+            "error": 0.01749998647717499,
+            "relError": 0.010937491548234368,
+            "allowed": 0.08000000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+          }
+        ]
+      },
+      {
+        "id": "vtp-6v",
+        "quantity": "Positive-going input threshold at VCC = 6 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.3,
+            "got": 3.2824999987555583,
+            "error": -0.01750000124444151,
+            "relError": -0.0053030306801337915,
+            "allowed": 0.165,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT+"
+          }
+        ]
+      },
+      {
+        "id": "vtn-6v",
+        "quantity": "Negative-going input threshold at VCC = 6 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2,
+            "got": 2.0174999987943236,
+            "error": 0.017499998794323623,
+            "relError": 0.008749999397161812,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VT-"
+          }
+        ]
+      },
+      {
+        "id": "voh-4p5v",
+        "quantity": "High output voltage at VCC = 4.5 V, 4 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 4.3,
+            "got": 4.299912170428669,
+            "error": -0.00008782957133046665,
+            "relError": -0.000020425481704759687,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VOH"
+          }
+        ]
+      },
+      {
+        "id": "vol-4p5v",
+        "quantity": "Low output voltage at VCC = 4.5 V, 4 mA in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.17,
+            "got": 0.1700643090057407,
+            "error": 0.00006430900574069809,
+            "relError": 0.00037828826906292993,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VOL"
+          }
+        ]
+      },
+      {
+        "id": "voh-6v",
+        "quantity": "High output voltage at VCC = 6 V, 5.2 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 5.8,
+            "got": 5.800001404325057,
+            "error": 0.0000014043250571305066,
+            "relError": 2.4212500985008736e-7,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VOH"
+          }
+        ]
+      },
+      {
+        "id": "vol-6v",
+        "quantity": "Low output voltage at VCC = 6 V, 5.2 mA in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.15,
+            "got": 0.1500237736971412,
+            "error": 0.00002377369714121058,
+            "relError": 0.00015849131427473723,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 5.5 (74), 25 C, typ, VOL"
+          }
+        ]
+      },
+      {
+        "id": "tplh-2v",
+        "quantity": "Output rising past VCC/2 at VCC = 2 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001055,
+            "got": 0.0000010532230258615197,
+            "error": -1.776974138480399e-9,
+            "relError": -0.0016843356762847384,
+            "allowed": 5.5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      },
+      {
+        "id": "tphl-2v",
+        "quantity": "Output falling past VCC/2 at VCC = 2 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001055,
+            "got": 0.0000010526146894625557,
+            "error": -2.3853105374443546e-9,
+            "relError": -0.0022609578553974925,
+            "allowed": 5.5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      },
+      {
+        "id": "tplh-4p5v",
+        "quantity": "Output rising past VCC/2 at VCC = 4.5 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001012,
+            "got": 0.0000010127948010031496,
+            "error": 7.948010031496334e-10,
+            "relError": 0.0007853764853257247,
+            "allowed": 1.2e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      },
+      {
+        "id": "tphl-4p5v",
+        "quantity": "Output falling past VCC/2 at VCC = 4.5 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001012,
+            "got": 0.0000010118952089818882,
+            "error": -1.0479101811181053e-10,
+            "relError": -0.000103548436869378,
+            "allowed": 1.2e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      },
+      {
+        "id": "tplh-6v",
+        "quantity": "Output rising past VCC/2 at VCC = 6 V, 50 pF; the input falls past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001011,
+            "got": 0.0000010118059714217845,
+            "error": 8.059714217845177e-10,
+            "relError": 0.0007972021976107989,
+            "allowed": 1.1e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      },
+      {
+        "id": "tphl-6v",
+        "quantity": "Output falling past VCC/2 at VCC = 6 V, 50 pF; the input rises past VCC/2 at 1 us, so this is 1 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001011,
+            "got": 0.0000010105610958488597,
+            "error": -4.3890415114023527e-10,
+            "relError": -0.00043412873505463434,
+            "allowed": 1.1e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 table 5.7 (74), 25 C, typ, CL = 50 pF, tpd"
+          }
+        ]
+      }
+    ],
+    "log": "vtp-2v: ok\nvtn-2v: ok\nvtp-4p5v: ok\nvtn-4p5v: ok\nvtp-6v: ok\nvtn-6v: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\ntplh-2v: ok\ntphl-2v: ok\ntplh-4p5v: ok\ntphl-4p5v: ok\ntplh-6v: ok\ntphl-6v: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:47:50.978Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
