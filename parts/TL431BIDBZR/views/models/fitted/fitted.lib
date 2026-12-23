@@ -1,0 +1,14 @@
+* TL431 (0.5 % B grade typical) at TA = 25 degC, behavioural, from TI's datasheet SLVS543S
+* The cathode current is a transconductance times how far REF is above the threshold, with one pole, plus the small
+* current drawn below regulation. The threshold falls slightly as the cathode voltage rises.
+.subckt TL431 cathode ref anode
+.param v0=2.49308 k1=1.4m k2=1m gm=5 fp=3.2k imin=0.4m gsat=1 vsat=1.95
+B1 d anode V = min(max(gm*(V(ref,anode) - v0 + k1*(min(V(cathode,anode),10)-2.495) + k2*max(V(cathode,anode)-10,0)), 0), 0.2)
+R1 d f 1k
+C1 f anode {1/(6.283185*fp*1k)}
+B2 cathode anode I = min(V(f,anode) + imin*(min(max(V(ref,anode)-1,0)/1.495, 1))^2, max(gsat*(V(cathode,anode)-vsat), 0) + imin*max(V(cathode,anode),0)/2.495)
+R2 cathode anode 360Meg
+D1 anode cathode dsub
+.model dsub d(is=1e-14 rs=8.5)
+B3 ref anode I = 2u*tanh(max(V(ref,anode),0)/0.5)
+.ends TL431

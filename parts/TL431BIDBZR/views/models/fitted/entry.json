@@ -1,0 +1,560 @@
+{
+  "id": "model:shared-tl431bidbzr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: TL431BIDBZR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-tl431bidbzr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+    "revision": "SLVS543S"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "TL431BIDBZR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "TL431",
+  "ports": [
+    "cathode",
+    "ref",
+    "anode"
+  ],
+  "pins": {
+    "1": "cathode",
+    "2": "ref",
+    "3": "anode"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+    "revision": "SLVS543S",
+    "pages": "13, 15, 16, 25"
+  },
+  "method": "Behavioural: a transconductance stage around the reference, with the typical values of the table on page 13. The pole was fitted to the gain curve in Fig. 6-10, the current below regulation to Fig. 6-4, and the lowest cathode voltage to the text about comparators.",
+  "numbers": [
+    {
+      "name": "v0",
+      "value": "2.49308",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): Vref 2495 mV typical at 10 mA, less (10 mA - imin)/gm"
+    },
+    {
+      "name": "k1",
+      "value": "1.4",
+      "unit": "mV/V",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): change of Vref with VKA up to 10 V, typical"
+    },
+    {
+      "name": "k2",
+      "value": "1",
+      "unit": "mV/V",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): change of Vref with VKA, 10 to 36 V, typical"
+    },
+    {
+      "name": "gm",
+      "value": "5",
+      "unit": "A/V",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): 1/|ZKA|, 0.2 Ohm typical"
+    },
+    {
+      "name": "imin",
+      "value": "0.4",
+      "unit": "mA",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): minimum cathode current, typical"
+    },
+    {
+      "name": "off-state resistance",
+      "value": "360",
+      "unit": "MOhm",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): Ioff 0.1 uA typical at 36 V"
+    },
+    {
+      "name": "Iref",
+      "value": "2",
+      "unit": "uA",
+      "from": "datasheet",
+      "where": "p13, Table 6.12 (TL431BI): typical; its fall to zero at zero volts (tanh) is a guess"
+    },
+    {
+      "name": "reverse diode",
+      "value": "is 1e-14 A, rs 8.5 Ohm",
+      "from": "FITTED",
+      "where": "rs so that -100 mA flows at about -1.65 V, p15, Fig. 6-3; is is ngspice's default"
+    },
+    {
+      "name": "fp",
+      "value": "3.2",
+      "unit": "kHz",
+      "from": "FITTED",
+      "where": "fitted to p16, Fig. 6-10"
+    },
+    {
+      "name": "current below regulation",
+      "value": "imin*((Vref-1)/1.495)^2",
+      "from": "FITTED",
+      "where": "shape fitted by eye to p15, Fig. 6-4"
+    },
+    {
+      "name": "vsat",
+      "value": "1.95",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "p25, section 9.2.1 (comparator): output low level about 2 V; with gsat = 1 A/V this gives about 2 V"
+    },
+    {
+      "name": "gsat",
+      "value": "1",
+      "unit": "A/V",
+      "from": "FITTED",
+      "where": "chosen; the datasheet gives no curve"
+    },
+    {
+      "name": "highest current",
+      "value": "0.2",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "a stop above the 150 mA absolute maximum so that the simulation solves; not a datasheet value"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vref",
+      "quantity": "Vref at IKA = 10 mA, VKA = Vref",
+      "unit": "V",
+      "bench": "I1 0 k 10m\nXDUT k k 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(k)"
+      },
+      "points": [
+        {
+          "expect": 2.495,
+          "rel": 0.0005,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI), typical"
+        }
+      ]
+    },
+    {
+      "id": "zka",
+      "quantity": "Change of VKA from 1 mA to 100 mA, VKA = Vref",
+      "unit": "V",
+      "bench": "I1 0 a 100m\nI2 0 b 1m\nXDUT a a 0 {model}\nX2 b b 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)-v(b)"
+      },
+      "points": [
+        {
+          "expect": 0.0198,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI): |ZKA| 0.2 Ohm typical x 99 mA"
+        }
+      ]
+    },
+    {
+      "id": "vref-vka10",
+      "quantity": "Vref at VKA = 10 V, IKA = 10 mA",
+      "unit": "V",
+      "bench": "V1 k 0 10\nV2 r 0 2.45\nXDUT k r 0 {model}",
+      "analysis": "dc V2 2.45 2.5 0.0002",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v1)",
+        "level": 0.01
+      },
+      "points": [
+        {
+          "expect": 2.4845,
+          "abs": 0.001,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI): 2495 mV typical less 1.4 mV/V x 7.505 V"
+        }
+      ]
+    },
+    {
+      "id": "vref-vka36",
+      "quantity": "Vref at VKA = 36 V, IKA = 10 mA",
+      "unit": "V",
+      "bench": "V1 k 0 36\nV2 r 0 2.4\nXDUT k r 0 {model}",
+      "analysis": "dc V2 2.4 2.5 0.0002",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v1)",
+        "level": 0.01
+      },
+      "points": [
+        {
+          "expect": 2.4585,
+          "abs": 0.001,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI): as above, less another 1 mV/V x 26 V"
+        }
+      ]
+    },
+    {
+      "id": "imin",
+      "quantity": "Cathode current as regulation starts, VKA = Vref",
+      "unit": "A",
+      "bench": "V1 k 0 2\nXDUT k k 0 {model}",
+      "analysis": "dc V1 2 2.5 0.001",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "x": 2.492,
+          "expect": 0.0004,
+          "abs": 0.00005,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI), Imin typical"
+        }
+      ]
+    },
+    {
+      "id": "ioff",
+      "quantity": "Off-state cathode current, VKA = 36 V, REF at anode",
+      "unit": "A",
+      "bench": "V1 k 0 36\nXDUT k 0 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 1e-7,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p13, Table 6.12 (TL431BI), typical"
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "quantity": "Lowest cathode voltage as a comparator, 5 V through 1 kOhm",
+      "unit": "V",
+      "bench": "V1 s 0 5\nR1 s k 1k\nV2 r 0 2.7\nXDUT k r 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(k)"
+      },
+      "points": [
+        {
+          "expect": 2,
+          "abs": 0.1,
+          "from": "datasheet",
+          "where": "p25, section 9.2.1: output low level about 2 V"
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "quantity": "Cathode voltage at IKA = -100 mA, VKA = Vref",
+      "unit": "V",
+      "bench": "I1 k 0 100m\nXDUT k k 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(k)"
+      },
+      "points": [
+        {
+          "expect": -1.65,
+          "abs": 0.1,
+          "from": "datasheet",
+          "where": "p15, Fig. 6-3, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "gain-1khz",
+      "quantity": "Voltage gain in the test circuit of Fig. 6-11, IKA = 10 mA",
+      "unit": "dB",
+      "bench": "V1 in 0 AC 1\nC1 in r 9u\nR1 k r 15k\nR2 r 0 8.25k\nR3 s k 232\nV2 s 0 9.42\nXDUT k r 0 {model}",
+      "analysis": "ac dec 20 1k 10Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "db(v(k))"
+      },
+      "points": [
+        {
+          "x": 1000,
+          "expect": 55.7,
+          "abs": 3,
+          "from": "datasheet",
+          "where": "p16, Fig. 6-10, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "gain-high",
+      "quantity": "Voltage gain in the test circuit of Fig. 6-11, IKA = 10 mA",
+      "unit": "dB",
+      "bench": "V1 in 0 AC 1\nC1 in r 9u\nR1 k r 15k\nR2 r 0 8.25k\nR3 s k 232\nV2 s 0 9.42\nXDUT k r 0 {model}",
+      "analysis": "ac dec 20 1k 10Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "db(v(k))"
+      },
+      "points": [
+        {
+          "x": 10000,
+          "expect": 50.3,
+          "abs": 3,
+          "from": "datasheet",
+          "where": "p16, Fig. 6-10, read by eye"
+        },
+        {
+          "x": 100000,
+          "expect": 30.3,
+          "abs": 3,
+          "from": "datasheet",
+          "where": "p16, Fig. 6-10, read by eye"
+        }
+      ]
+    }
+  ],
+  "default": false,
+  "limits": "TA = 25 degC only: no drift with temperature. One pole: gain above 100 kHz falls more slowly than the real part's, so don't use it to judge stability with a capacitor on the cathode (Fig. 6-16). At 1 kHz the gain is about 3.5 dB below Fig. 6-10. No noise. Nothing breaks down above 36 V.",
+  "aliases": [
+    "TL431BIDBZR"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:39:41.078Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "606d0553d5c2ccae",
+    "pass": false,
+    "checks": [
+      {
+        "id": "vref",
+        "quantity": "Vref at IKA = 10 mA, VKA = Vref",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.495,
+            "got": 2.494999599254374,
+            "error": -4.007456260168851e-7,
+            "relError": -1.606194893855251e-7,
+            "allowed": 0.0012475000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI), typical"
+          }
+        ]
+      },
+      {
+        "id": "zka",
+        "quantity": "Change of VKA from 1 mA to 100 mA, VKA = Vref",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0198,
+            "got": 0.01977212217519897,
+            "error": -0.000027877824801032097,
+            "relError": -0.0014079709495470754,
+            "allowed": 0.0009900000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI): |ZKA| 0.2 Ohm typical x 99 mA"
+          }
+        ]
+      },
+      {
+        "id": "vref-vka10",
+        "quantity": "Vref at VKA = 10 V, IKA = 10 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.4845,
+            "got": 2.484494114868494,
+            "error": -0.000005885131506122576,
+            "relError": -0.000002368738782903029,
+            "allowed": 0.001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI): 2495 mV typical less 1.4 mV/V x 7.505 V"
+          }
+        ]
+      },
+      {
+        "id": "vref-vka36",
+        "quantity": "Vref at VKA = 36 V, IKA = 10 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.4585,
+            "got": 2.458496838992162,
+            "error": -0.0000031610078377042328,
+            "relError": -0.0000012857465274371498,
+            "allowed": 0.001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI): as above, less another 1 mV/V x 26 V"
+          }
+        ]
+      },
+      {
+        "id": "imin",
+        "quantity": "Cathode current as regulation starts, VKA = Vref",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 2.492,
+            "expect": 0.0004,
+            "got": 0.00040040281781038024,
+            "error": 4.02817810380221e-7,
+            "relError": 0.0010070445259505525,
+            "allowed": 0.00005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI), Imin typical"
+          }
+        ]
+      },
+      {
+        "id": "ioff",
+        "quantity": "Off-state cathode current, VKA = 36 V, REF at anode",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1e-7,
+            "got": 1.000360099999997e-7,
+            "error": 3.600999999970652e-11,
+            "relError": 0.0003600999999970652,
+            "allowed": 5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 6.12 (TL431BI), typical"
+          }
+        ]
+      },
+      {
+        "id": "low",
+        "quantity": "Lowest cathode voltage as a comparator, 5 V through 1 kOhm",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2,
+            "got": 1.952734196778316,
+            "error": -0.047265803221683944,
+            "relError": -0.023632901610841972,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p25, section 9.2.1: output low level about 2 V"
+          }
+        ]
+      },
+      {
+        "id": "reverse",
+        "quantity": "Cathode voltage at IKA = -100 mA, VKA = Vref",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": -1.65,
+            "got": -1.624230612946683,
+            "error": 0.025769387053316883,
+            "relError": 0.015617810335343566,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Fig. 6-3, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "gain-1khz",
+        "quantity": "Voltage gain in the test circuit of Fig. 6-11, IKA = 10 mA",
+        "unit": "dB",
+        "pass": false,
+        "points": [
+          {
+            "x": 1000,
+            "expect": 55.7,
+            "got": 52.2081799516046,
+            "error": -3.491820048395404,
+            "relError": -0.0626897674756805,
+            "allowed": 3,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p16, Fig. 6-10, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "gain-high",
+        "quantity": "Voltage gain in the test circuit of Fig. 6-11, IKA = 10 mA",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "x": 10000,
+            "expect": 50.3,
+            "got": 49.19804296160815,
+            "error": -1.101957038391845,
+            "relError": -0.021907694600235485,
+            "allowed": 3,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p16, Fig. 6-10, read by eye"
+          },
+          {
+            "x": 100000,
+            "expect": 30.3,
+            "got": 31.233461885082104,
+            "error": 0.933461885082103,
+            "relError": 0.0308073229400034,
+            "allowed": 3,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p16, Fig. 6-10, read by eye"
+          }
+        ]
+      }
+    ],
+    "log": "vref: ok\nzka: ok\nvref-vka10: ok\nvref-vka36: ok\nimin: ok\nioff: ok\nlow: ok\nreverse: ok\ngain-1khz: ok\ngain-high: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:39:41.081Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
