@@ -221,6 +221,8 @@ export function spiceProblem(text, { model = false } = {}) {
   for (const { text: l, at } of logical) {
     if (/^\.subckt\b/i.test(l)) {
       if (!depth && ++subckts > 1 && model) return `${at}: a second .subckt; put a helper inside the model's own, so it can't replace someone else's`;
+      // ngspice ties a port called gnd to the circuit's node 0, whatever is wired to it: wrong as soon as that pin isn't at 0 V.
+      if (model && l.split(/\s+/).slice(2).some((t) => /^gnd$/i.test(t))) return `${at}: a port called gnd: ngspice ties it to node 0 whatever it's wired to; call it vss or com`;
       depth++;
     } else if (model && !depth) return `${at}: "${l.slice(0, 40)}" is outside the .subckt, so it would change the circuit of whoever uses the model`;
     else if (model && /^\.options?\b/i.test(l)) return `${at}: no .options in a model: they change the whole simulation of whoever uses it`;
@@ -442,7 +444,7 @@ function* bodyProblems(body) {
  * which may be simulated only when there are no problems.
  */
 export function checkLibrary(entries, opts = {}) {
-  const problems = [], notes = [], parts = new Map();
+  const problems = [], notes = [], parts = new Map(), subcircuits = new Map();
   const bad = (path, rule, message) => problems.push({ path, rule, message });
 
   // 1. Names, kinds and sizes, before anything is read.
@@ -710,6 +712,13 @@ export function checkLibrary(entries, opts = {}) {
     const why = spiceProblem(model.text, { model: true });
     if (why) bad(model.path, "simulation", why);
     if (!/^[A-Za-z_][\w.$-]{0,60}$/.test(d.name ?? "") || !Array.isArray(d.ports) || !d.ports.length || !d.ports.every((x) => /^[\w.+-]{1,30}$/.test(x))) return bad(f.path, "format", "name and ports are plain names");
+    // ngspice mixes up two models' helpers of the same name when they take parameters, and then runs neither (seen with ngspice-47).
+    for (const [, n] of model.text.matchAll(/^[ \t]*\.subckt[ \t]+(\S+)/gim)) {
+      const low = n.toLowerCase(), own = d.name.toLowerCase();
+      if (low !== own && !low.startsWith(`${own}_`)) bad(model.path, "simulation", `the helper ${n} needs a name of its own, ${d.name}_${n}: another model's helper of the same name would break both`);
+      if (low === own && subcircuits.has(low)) bad(model.path, "simulation", `${n} is also the model of ${subcircuits.get(low)}`);
+      if (low === own) subcircuits.set(low, p.name);
+    }
     const sub = model.text.split(/\r?\n/).map((l) => l.trim().split(/\s+/)).find((l) => /^\.subckt$/i.test(l[0]) && l[1]?.toLowerCase() === d.name.toLowerCase());
     if (!sub) return bad(model.path, "format", `no .subckt ${d.name}`);
     const ports = sub.slice(2, sub.findIndex((t, i) => i > 1 && (/^params:$/i.test(t) || t.includes("="))) >>> 0);

@@ -65,6 +65,8 @@ export const BAD_SAMPLES = [
   ["a variable for someone else's circuit", "simulation", edit(LIB, (t) => `.param vcc=1\n${t}`)],
   ["settings for the whole simulation", "simulation", model(".options reltol=1")],
   ["a second .subckt that could replace another model", "simulation", edit(LIB, (t) => `${t}.subckt NE555 a b\nR1 a b 1\n.ends\n`)],
+  ["a port that ngspice ties to node 0", "simulation", edit(LIB, (t) => t.replace(/^(\.subckt\s+\S+\s+)\S+/im, "$1GND"))],
+  ["a helper another model could also have", "simulation", model(".subckt amp a b\nR1 a b 1\n.ends")],
   // Paths, links, programs, sizes
   ["a path that leaves the folder", "path", add("../evil.json")],
   ["an absolute path", "path", add("/tmp/evil.json")],
