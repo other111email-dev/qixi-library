@@ -1,0 +1,10 @@
+* AMS1117-3.3 regulator at TJ = 25 degC, behavioural, from the maker's datasheet
+* The output follows the lower of regulation (rout) and dropout (vd0 + rdo*I). Past the current limit 1 kOhm in series
+* takes over; the same 1 kOhm keeps the part from sinking current.
+.subckt AMS1117_3V3 gnd out in
+.param vset=3.3 kline=0.0476m rout=3.75m vd0=1.0 rdo=0.125 ilim=1.1 iq=5m
+B1 x gnd V = min(vset + kline*(V(in,gnd)-4.8) - rout*I(V1), V(in,gnd) - vd0 - rdo*I(V1)) - 1k*max(I(V1)-ilim, 0) + 1k*max(-I(V1), 0)
+V1 x out 0
+B2 in gnd I = max(I(V1), 0)
+B3 in gnd I = iq*tanh(max(V(in,gnd), 0)/1.5)
+.ends AMS1117_3V3
