@@ -1,0 +1,457 @@
+{
+  "id": "model:shared-lm317dcyr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: LM317DCYR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-lm317dcyr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+    "revision": "SLVS044Z"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "LM317DCYR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "LM317_TI",
+  "ports": [
+    "adj",
+    "out",
+    "in"
+  ],
+  "pins": {
+    "1": "adj",
+    "2": "out",
+    "3": "in",
+    "4": "out"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+    "revision": "SLVS044Z",
+    "pages": "8, 10, 11, 12"
+  },
+  "method": "Behavioural, written by claude-opus-5-6 from the datasheet's typical values at 25 °C for the new chip; no maker's model was read. A 1.25 V reference between OUT and ADJ with line and load regulation from the table, a limit on the current made of the dropout and current-limit curves (p11 fig. 6-18 and 6-16, read by eye), and the part's own current (p12 fig. 6-20).",
+  "numbers": [
+    {
+      "name": "Reference voltage",
+      "value": "1.25",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p8"
+    },
+    {
+      "name": "Line regulation",
+      "value": "0.01 %/V",
+      "unit": "%/V",
+      "from": "datasheet",
+      "where": "p8, 25 °C"
+    },
+    {
+      "name": "Load regulation",
+      "value": "0.1 % from 10 mA to 1.5 A, as 0.84 mohm",
+      "unit": "%VO",
+      "from": "datasheet",
+      "where": "p8, new chip, 25 °C"
+    },
+    {
+      "name": "ADJ current",
+      "value": "50u",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p8; it flows out of the pin"
+    },
+    {
+      "name": "Current limit",
+      "value": "2.2 up to 15 V, 0.4 at 40 V",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p8"
+    },
+    {
+      "name": "Current limit between 15 V and 40 V",
+      "value": "1.4 / 1.05 / 0.75 / 0.55 at 20 / 25 / 30 / 35 V",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "read by eye from fig. 6-16, upper 25 °C curve, p11"
+    },
+    {
+      "name": "Dropout",
+      "value": "1.52 / 1.68 / 1.8 / 2.02 / 2.25 V at 0.02 / 0.2 / 0.5 / 1 / 1.5 A",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "read by eye from fig. 6-18, 25 °C, p11"
+    },
+    {
+      "name": "Own current (minimum load)",
+      "value": "1.2m / 1.35m / 1.5m / 1.55m / 2.07m / 2.8m / 3.5m at 1.5 / 5 / 10 / 13 / 20 / 30 / 40 V",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "read by eye from fig. 6-20, 25 °C, p12; 3.5 mA at 40 V is also in the table, p8"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vref",
+      "quantity": "Reference voltage, VIN - VOUT = 5 V, 10 mA",
+      "unit": "V",
+      "bench": "VIN in 0 6.25\nIL out 0 10m\nXDUT 0 out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 1.25,
+          "from": "datasheet",
+          "where": "p8 reference voltage 1.25 V"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "quantity": "Line regulation: change of the output from 3 V to 40 V across the part, 10 mA",
+      "unit": "V",
+      "bench": "VA in 0 4.25\nVB in2 0 41.25\nIL out 0 10m\nIL2 out2 0 10m\nXDUT 0 out in {model}\nXD2 0 out2 in2 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out2)-v(out)"
+      },
+      "points": [
+        {
+          "expect": 0.004625,
+          "from": "datasheet",
+          "where": "p8 line regulation 0.01 %/V, times 37 V and 1.25 V"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "quantity": "Load regulation: change of the output from 10 mA to 1.5 A (0.8325 Ω), 5 V across the part",
+      "unit": "V",
+      "bench": "VA in 0 6.25\nIL out 0 10m\nRL2 out2 0 0.8325\nXDUT 0 out in {model}\nXD2 0 out2 in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)-v(out2)"
+      },
+      "points": [
+        {
+          "expect": 0.00125,
+          "from": "datasheet",
+          "where": "p8 load regulation 0.1 % of 1.25 V"
+        }
+      ]
+    },
+    {
+      "id": "iadj",
+      "quantity": "ADJ pin current, out of the pin",
+      "unit": "A",
+      "bench": "VIN in 0 6.25\nVA adj 0 0\nIL out 0 10m\nXDUT adj out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(va)"
+      },
+      "points": [
+        {
+          "expect": 0.00005,
+          "from": "datasheet",
+          "where": "p8 adjustment pin current 50 µA"
+        }
+      ]
+    },
+    {
+      "id": "imin",
+      "quantity": "Minimum load current, VIN - VOUT = 40 V (output held just above its set voltage)",
+      "unit": "A",
+      "bench": "VIN in 0 41.3\nVO out 0 1.3\nXDUT 0 out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.0035,
+          "from": "datasheet",
+          "where": "p8 minimum load current 3.5 mA"
+        }
+      ]
+    },
+    {
+      "id": "ilim-15v",
+      "quantity": "Current limit, VIN - VOUT = 15 V",
+      "unit": "A",
+      "bench": "VIN in 0 16\nVO out 0 1\nXDUT 0 out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vo)"
+      },
+      "points": [
+        {
+          "expect": 2.2,
+          "from": "datasheet",
+          "where": "p8 current limit 2.2 A"
+        }
+      ]
+    },
+    {
+      "id": "ilim-40v",
+      "quantity": "Current limit, VIN - VOUT = 40 V",
+      "unit": "A",
+      "bench": "VIN in 0 41\nVO out 0 1\nXDUT 0 out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vo)"
+      },
+      "points": [
+        {
+          "expect": 0.4,
+          "from": "datasheet",
+          "where": "p8 current limit 0.4 A"
+        }
+      ]
+    },
+    {
+      "id": "dropout-1a",
+      "quantity": "Input voltage where a 1.2 Ω load just gets 1.2 V",
+      "unit": "V",
+      "bench": "VIN in 0 5\nRL out 0 1.2\nXDUT 0 out in {model}",
+      "analysis": "dc VIN 0 5 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 1.2
+      },
+      "points": [
+        {
+          "expect": 3.35,
+          "from": "datasheet",
+          "where": "p10 fig. 6-8, ROUT = 1.2 Ω, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "vout-5v",
+      "quantity": "Output voltage with 243 Ω and 715 Ω, 10 V in",
+      "unit": "V",
+      "bench": "VIN in 0 10\nR1 out adj 243\nR2 adj 0 715\nRL out 0 1k\nXDUT adj out in {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 5,
+          "from": "datasheet",
+          "where": "p10 fig. 6-9, VOUT = 5 V with R1 = 243 Ω, R2 = 715 Ω"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Static and typical at 25 °C: no temperature, spread, self-heating or thermal shutdown. Not modelled: anything that depends on frequency (ripple rejection, output impedance, line and load transients, stability with an output capacitor), noise, and current flowing backwards from OUT to IN. The model answers instantly, so it looks better than the real part in every transient. It stands for the new chip; the legacy chip's curves differ a little.",
+  "aliases": [
+    "LM317DCYR"
+  ],
+  "validation": {
+    "at": "2026-12-23T17:00:17.512Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-47 (program)",
+    "modelHash": "6161a19da5dccfc4",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vref",
+        "quantity": "Reference voltage, VIN - VOUT = 5 V, 10 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.25,
+            "got": 1.24999273490832,
+            "error": -0.000007265091680030977,
+            "relError": -0.000005812073344024782,
+            "allowed": 0.0625,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 reference voltage 1.25 V"
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "quantity": "Line regulation: change of the output from 3 V to 40 V across the part, 10 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.004625,
+            "got": 0.004626299446409687,
+            "error": 0.000001299446409687606,
+            "relError": 0.0002809613858784013,
+            "allowed": 0.00023125,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 line regulation 0.01 %/V, times 37 V and 1.25 V"
+          }
+        ]
+      },
+      {
+        "id": "load",
+        "quantity": "Load regulation: change of the output from 10 mA to 1.5 A (0.8325 Ω), 5 V across the part",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00125,
+            "got": 0.001251434760888959,
+            "error": 0.0000014347608889590715,
+            "relError": 0.0011478087111672572,
+            "allowed": 0.0000625,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 load regulation 0.1 % of 1.25 V"
+          }
+        ]
+      },
+      {
+        "id": "iadj",
+        "quantity": "ADJ pin current, out of the pin",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00005,
+            "got": 0.00005,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.0000025,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 adjustment pin current 50 µA"
+          }
+        ]
+      },
+      {
+        "id": "imin",
+        "quantity": "Minimum load current, VIN - VOUT = 40 V (output held just above its set voltage)",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0035,
+            "got": 0.003500000000000001,
+            "error": 8.673617379884035e-19,
+            "relError": 2.4781763942525816e-16,
+            "allowed": 0.00017500000000000003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 minimum load current 3.5 mA"
+          }
+        ]
+      },
+      {
+        "id": "ilim-15v",
+        "quantity": "Current limit, VIN - VOUT = 15 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.2,
+            "got": 2.202197375009746,
+            "error": 0.0021973750097457057,
+            "relError": 0.0009988068226116844,
+            "allowed": 0.11000000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 current limit 2.2 A"
+          }
+        ]
+      },
+      {
+        "id": "ilim-40v",
+        "quantity": "Current limit, VIN - VOUT = 40 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.4,
+            "got": 0.404008077573053,
+            "error": 0.004008077573052993,
+            "relError": 0.010020193932632482,
+            "allowed": 0.020000000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 current limit 0.4 A"
+          }
+        ]
+      },
+      {
+        "id": "dropout-1a",
+        "quantity": "Input voltage where a 1.2 Ω load just gets 1.2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.35,
+            "got": 3.219419271364039,
+            "error": -0.13058072863596104,
+            "relError": -0.03897932198088389,
+            "allowed": 0.1675,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 fig. 6-8, ROUT = 1.2 Ω, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "vout-5v",
+        "quantity": "Output voltage with 243 Ω and 715 Ω, 10 V in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 5,
+            "got": 4.963722418044037,
+            "error": -0.036277581955962646,
+            "relError": -0.007255516391192529,
+            "allowed": 0.25,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p10 fig. 6-9, VOUT = 5 V with R1 = 243 Ω, R2 = 715 Ω"
+          }
+        ]
+      }
+    ],
+    "log": "vref: Warning: singular matrix:  check node probe_int_out_xdut_2\nline: Warning: singular matrix:  check node probe_int_out2_xd2_2\nload: Warning: singular matrix:  check node probe_int_out_xdut_2\niadj: Warning: singular matrix:  check node probe_int_out_xdut_2\nimin: ok\nilim-15v: ok\nilim-40v: ok\ndropout-1a: Warning: Dynamic gmin stepping failed · Warning: True gmin stepping failed\nvout-5v: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T17:00:17.516Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
