@@ -561,7 +561,7 @@
     "at": "2026-12-23T17:03:09.387Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-43 (shared library)",
-    "modelHash": "779d7bb888dd0622",
+    "modelHash": "bdafa513c07e32b2",
     "pass": true,
     "checks": [
       {
