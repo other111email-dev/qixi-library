@@ -1,0 +1,6 @@
+reverse_voltage [%],reverse_current [mA]
+11,1.62
+25,2.02
+50,2.86
+75,4.1
+95,6.12

@@ -1,0 +1,6 @@
+* SS14 Schottky rectifier, fitted to the typical curves of Vishay document 88746, 23-Apr-2020
+.subckt QSS14 a k
+D1 a k dmod
+R1 a k 3.5Meg
+.model dmod d(IS=1.284u N=1.0985 RS=48.7m EG=0.681 XTI=2 CJO=288p VJ=0.745 M=0.502 TNOM=25)
+.ends QSS14
