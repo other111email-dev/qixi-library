@@ -1,0 +1,294 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+      "Description": "8-bit shift register with output register and 3-state outputs, 2 V to 6 V, SOIC-16",
+      "Footprint": "",
+      "Reference": "U",
+      "Value": "SN74HC595DR"
+    },
+    "graphics": [
+      {
+        "a": {
+          "x": -6.35,
+          "y": 12.7
+        },
+        "b": {
+          "x": 6.35,
+          "y": -12.7
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:SN74HC595DR",
+    "pinNames": {
+      "hidden": false,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -8.89,
+          "y": 10.16
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "SER",
+        "nameSize": 1.27,
+        "number": "14",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -8.89,
+          "y": 5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "SRCLK",
+        "nameSize": 1.27,
+        "number": "11",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -8.89,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "~{SRCLR}",
+        "nameSize": 1.27,
+        "number": "10",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -8.89,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "RCLK",
+        "nameSize": 1.27,
+        "number": "12",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -8.89,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "~{OE}",
+        "nameSize": 1.27,
+        "number": "13",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": 10.16
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QA",
+        "nameSize": 1.27,
+        "number": "15",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": 7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QB",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": 5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QC",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QD",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QE",
+        "nameSize": 1.27,
+        "number": "4",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": -2.539999999999999
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QF",
+        "nameSize": 1.27,
+        "number": "5",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QG",
+        "nameSize": 1.27,
+        "number": "6",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": -7.620000000000001
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QH",
+        "nameSize": 1.27,
+        "number": "7",
+        "numberSize": 1.27,
+        "type": "tri_state",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 8.89,
+          "y": -10.16
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "QH'",
+        "nameSize": 1.27,
+        "number": "9",
+        "numberSize": 1.27,
+        "type": "output",
+        "unit": 1
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 15.24
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VCC",
+        "nameSize": 1.27,
+        "number": "16",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -15.24
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "8",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

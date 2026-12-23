@@ -1,0 +1,938 @@
+{
+  "id": "model:shared-sn74hc595dr:behavioural",
+  "kind": "sim-model",
+  "title": "Simulation model: SN74HC595DR",
+  "simModelSchemaVersion": 2,
+  "entry": "behavioural",
+  "cell": "shared-sn74hc595dr",
+  "level": "electrical",
+  "language": "xspice",
+  "source": {
+    "kind": "datasheet",
+    "datasheet": "SNx4HC595 8-Bit Shift Registers With 3-State Output Registers, https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+    "revision": "SCLS041J (October 2021)"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "SN74HC595DR",
+    "manufacturer": "Texas Instruments",
+    "aliases": [
+      "SN74HC595",
+      "74HC595"
+    ]
+  },
+  "form": "behavioural",
+  "file": "behavioural.lib",
+  "name": "SN74HC595",
+  "ports": [
+    "QB",
+    "QC",
+    "QD",
+    "QE",
+    "QF",
+    "QG",
+    "QH",
+    "GND",
+    "QHS",
+    "SRCLRN",
+    "SRCLK",
+    "RCLK",
+    "OEN",
+    "SER",
+    "QA",
+    "VCC"
+  ],
+  "pins": {
+    "1": "QB",
+    "2": "QC",
+    "3": "QD",
+    "4": "QE",
+    "5": "QF",
+    "6": "QG",
+    "7": "QH",
+    "8": "GND",
+    "9": "QHS",
+    "10": "SRCLRN",
+    "11": "SRCLK",
+    "12": "RCLK",
+    "13": "OEN",
+    "14": "SER",
+    "15": "QA",
+    "16": "VCC"
+  },
+  "datasheet": {
+    "source": "SNx4HC595 8-Bit Shift Registers With 3-State Output Registers, https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+    "revision": "SCLS041J (October 2021)",
+    "pages": "3, 5, 8, 10, 12"
+  },
+  "method": "Inputs are compared with half the supply. Eight shift and eight storage flip-flops (ngspice's own digital models) follow the function table. Each output is delayed, then drives through a resistance, or lets go when OE is high. Tables hold the values at 2, 4.5 and 6 V, with straight lines between.",
+  "whyThisForm": "Sixteen flip-flops are ngspice's built-in digital ones; the outputs are behavioural so they follow the supply and can let go.",
+  "numbers": [
+    {
+      "name": "output resistance QA-QH, high",
+      "value": "100, 33.33, 25.64",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "computed from p5 table 6.5: (VCC - typical VOH) / IOH at 2 V 20 uA, 4.5 V 6 mA, 6 V 7.8 mA"
+    },
+    {
+      "name": "output resistance QA-QH, low",
+      "value": "100, 28.33, 19.23",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "computed from p5 table 6.5: typical VOL / IOL at the same points"
+    },
+    {
+      "name": "output resistance QH'",
+      "value": "high 100, 50, 38.46; low 100, 42.5, 28.85",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "computed from p5 table 6.5, QH' rows (2 V 20 uA, 4.5 V 4 mA, 6 V 5.2 mA)"
+    },
+    {
+      "name": "input capacitance",
+      "value": "3p",
+      "unit": "F",
+      "from": "datasheet",
+      "where": "p5 table 6.5, Ci, typ"
+    },
+    {
+      "name": "clock to output time constants",
+      "value": "66n, 20n, 16n",
+      "unit": "s",
+      "from": "FITTED",
+      "where": "set so that tpd with 50 pF is near the typical 50, 17, 14 ns (p8 table 6.7)"
+    },
+    {
+      "name": "enable time constants",
+      "value": "53n, 20n, 17.4n",
+      "unit": "s",
+      "from": "FITTED",
+      "where": "set so that ten with 50 pF is near the typical 40, 15, 13 ns (p8 table 6.7)"
+    },
+    {
+      "name": "input threshold",
+      "value": "half the supply",
+      "from": "FITTED",
+      "where": "between the limits VIL and VIH (p4 table 6.3); the datasheet gives no typical value"
+    },
+    {
+      "name": "output edge steepness",
+      "value": "10, 12, 14",
+      "from": "FITTED",
+      "where": "chosen, not from the datasheet; not checked"
+    },
+    {
+      "name": "input and off-state resistance",
+      "value": "1G",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "only so open nodes have a voltage; not from the datasheet"
+    }
+  ],
+  "checks": [
+    {
+      "id": "shift",
+      "quantity": "All eight outputs after 1 0 1 1 0 0 1 0 is shifted in (the first bit ends in QH) and stored: QA + 2 QB + 4 QC + ... + 128 QH, as a number",
+      "unit": "",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0 2.5u 0 2.51u 4.5 3.5u 4.5 3.51u 4.5 4.5u 4.5 4.51u 0 5.5u 0 5.51u 0 6.5u 0 6.51u 4.5 7.5u 4.5 7.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "(v(qa)+2*v(qb)+4*v(qc)+8*v(qd)+16*v(qe)+32*v(qf)+64*v(qg)+128*v(qh))/4.5"
+      },
+      "points": [
+        {
+          "x": "11u",
+          "expect": 178,
+          "abs": 0.4,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table"
+        }
+      ]
+    },
+    {
+      "id": "shift-qg",
+      "quantity": "QG after the same: 0",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qg)"
+      },
+      "points": [
+        {
+          "x": "11u",
+          "expect": 0,
+          "abs": 0.05,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table"
+        }
+      ]
+    },
+    {
+      "id": "store-wait",
+      "quantity": "QH before the register clock: still 0 although the shift register is full",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qh)"
+      },
+      "points": [
+        {
+          "x": "9.5u",
+          "expect": 0,
+          "abs": 0.05,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table"
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "quantity": "QH' after SRCLR goes low at 9 us: 0",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5 9u 4.5 9.01u 0)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qhs)"
+      },
+      "points": [
+        {
+          "x": "9.8u",
+          "expect": 0,
+          "abs": 0.05,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table"
+        }
+      ]
+    },
+    {
+      "id": "disabled",
+      "quantity": "QH with OE high, 10 kOhm to half the supply: the output lets go",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 4.5\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nVM mid 0 2.25\nRM qh mid 10k",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qh)"
+      },
+      "points": [
+        {
+          "x": "11u",
+          "expect": 2.25,
+          "abs": 0.05,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table"
+        }
+      ]
+    },
+    {
+      "id": "voh-4p5v",
+      "quantity": "QH high at VCC = 4.5 V, 6 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL qh 0 PWL(0 0 10.5u 0 10.6u 0.006)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qh)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 4.3,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOH, QA to QH"
+        }
+      ]
+    },
+    {
+      "id": "vol-4p5v",
+      "quantity": "QG low at VCC = 4.5 V, 6 mA in",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL 0 qg PWL(0 0 10.5u 0 10.6u 0.006)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qg)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 0.17,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOL, QA to QH"
+        }
+      ]
+    },
+    {
+      "id": "voh-6v",
+      "quantity": "QH high at VCC = 6 V, 7.8 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL qh 0 PWL(0 0 10.5u 0 10.6u 0.0078)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qh)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 5.8,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOH, QA to QH"
+        }
+      ]
+    },
+    {
+      "id": "vol-6v",
+      "quantity": "QG low at VCC = 6 V, 7.8 mA in",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL 0 qg PWL(0 0 10.5u 0 10.6u 0.0078)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qg)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 0.15,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOL, QA to QH"
+        }
+      ]
+    },
+    {
+      "id": "voh-qhs-4p5v",
+      "quantity": "QH' high at VCC = 4.5 V, 4 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL qhs 0 PWL(0 0 10.5u 0 10.6u 0.004)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qhs)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 4.3,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOH, QH'"
+        }
+      ]
+    },
+    {
+      "id": "voh-qhs-6v",
+      "quantity": "QH' high at VCC = 6 V, 5.2 mA out",
+      "unit": "V",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nIL qhs 0 PWL(0 0 10.5u 0 10.6u 0.0052)",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "v(qhs)"
+      },
+      "points": [
+        {
+          "x": "11.5u",
+          "expect": 5.8,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 table 6.5, 25 C, typ, VOH, QH'"
+        }
+      ]
+    },
+    {
+      "id": "tpd-rclk-2v",
+      "quantity": "QH rising past VCC/2 at VCC = 2 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 2\nVSER ser 0 PWL(0 2 1.5u 2 1.51u 0)\nVSCK sck 0 PULSE(0 2 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 2 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 2)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.00001005,
+          "abs": 5e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+        }
+      ]
+    },
+    {
+      "id": "tpd-srclk-2v",
+      "quantity": "QH' rising past VCC/2 at VCC = 2 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 2\nVSER ser 0 PWL(0 2 1.5u 2 1.51u 0)\nVSCK sck 0 PULSE(0 2 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 2 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 2)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qhs 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qhs)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.00000805,
+          "abs": 5e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+        }
+      ]
+    },
+    {
+      "id": "ten-oe-2v",
+      "quantity": "QH rising past VCC/2 at VCC = 2 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+      "unit": "s",
+      "bench": "VCC vcc 0 2\nVSER ser 0 PWL(0 2 1.5u 2 1.51u 0)\nVSCK sck 0 PULSE(0 2 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 2 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 2)\nVOE oen 0 PWL(0 2 10.997u 2 11.003u 0)\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p\nRL qh 0 1k",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 1
+      },
+      "points": [
+        {
+          "expect": 0.00001104,
+          "abs": 4e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+        }
+      ]
+    },
+    {
+      "id": "tpd-rclk-4p5v",
+      "quantity": "QH rising past VCC/2 at VCC = 4.5 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 0.000010017,
+          "abs": 1.7e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+        }
+      ]
+    },
+    {
+      "id": "tpd-srclk-4p5v",
+      "quantity": "QH' rising past VCC/2 at VCC = 4.5 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qhs 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qhs)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 0.000008017,
+          "abs": 1.7e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+        }
+      ]
+    },
+    {
+      "id": "ten-oe-4p5v",
+      "quantity": "QH rising past VCC/2 at VCC = 4.5 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+      "unit": "s",
+      "bench": "VCC vcc 0 4.5\nVSER ser 0 PWL(0 4.5 1.5u 4.5 1.51u 0)\nVSCK sck 0 PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen 0 PWL(0 4.5 10.997u 4.5 11.003u 0)\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p\nRL qh 0 1k",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 2.25
+      },
+      "points": [
+        {
+          "expect": 0.000011015,
+          "abs": 1.5e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+        }
+      ]
+    },
+    {
+      "id": "tpd-rclk-6v",
+      "quantity": "QH rising past VCC/2 at VCC = 6 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 0.000010014,
+          "abs": 1.4e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+        }
+      ]
+    },
+    {
+      "id": "tpd-srclk-6v",
+      "quantity": "QH' rising past VCC/2 at VCC = 6 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+      "unit": "s",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 0\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qhs 0 50p",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qhs)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 0.000008014,
+          "abs": 1.4e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+        }
+      ]
+    },
+    {
+      "id": "ten-oe-6v",
+      "quantity": "QH rising past VCC/2 at VCC = 6 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+      "unit": "s",
+      "bench": "VCC vcc 0 6\nVSER ser 0 PWL(0 6 1.5u 6 1.51u 0)\nVSCK sck 0 PULSE(0 6 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck 0 PULSE(0 6 9.997u 6n 6n 0.4u 20u)\nVCLR clrn 0 PWL(0 0 0.5u 0 0.51u 6)\nVOE oen 0 PWL(0 6 10.997u 6 11.003u 0)\nXDUT qb qc qd qe qf qg qh 0 qhs clrn sck rck oen ser qa vcc {model}\nCL qh 0 50p\nRL qh 0 1k",
+      "analysis": "tran 0.5n 12u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(qh)",
+        "level": 3
+      },
+      "points": [
+        {
+          "expect": 0.000011013,
+          "abs": 1.3e-9,
+          "from": "datasheet",
+          "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "25 C, typical values, 2 V to 6 V supply. Registers start at 0. No set-up, hold, pulse width or clock frequency limits. Inputs switch at half the supply (not from the datasheet). Outputs turn off as fast as they turn on (the datasheet's typical tdis is longer). No clamp diodes, no supply current of its own, no output current limit. The clear delay and transition times are not among the checks.",
+  "aliases": [
+    "SN74HC595DR",
+    "SN74HC595",
+    "74HC595"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:50:02.093Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "7a18ccef610c385a",
+    "pass": true,
+    "checks": [
+      {
+        "id": "shift",
+        "quantity": "All eight outputs after 1 0 1 1 0 0 1 0 is shifted in (the first bit ends in QH) and stored: QA + 2 QB + 4 QC + ... + 128 QH, as a number",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000011,
+            "expect": 178,
+            "got": 177.9991095123859,
+            "error": -0.000890487614100266,
+            "relError": -0.0000050027394050576746,
+            "allowed": 0.4,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table"
+          }
+        ]
+      },
+      {
+        "id": "shift-qg",
+        "quantity": "QG after the same: 0",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000011,
+            "expect": 0,
+            "got": 0.00002350107407576188,
+            "error": 0.00002350107407576188,
+            "relError": null,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table"
+          }
+        ]
+      },
+      {
+        "id": "store-wait",
+        "quantity": "QH before the register clock: still 0 although the shift register is full",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000009499999999999999,
+            "expect": 0,
+            "got": 0.00002350107407576187,
+            "error": 0.00002350107407576187,
+            "relError": null,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table"
+          }
+        ]
+      },
+      {
+        "id": "clear",
+        "quantity": "QH' after SRCLR goes low at 9 us: 0",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000009800000000000001,
+            "expect": 0,
+            "got": 0.0000235014885142108,
+            "error": 0.0000235014885142108,
+            "relError": null,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table"
+          }
+        ]
+      },
+      {
+        "id": "disabled",
+        "quantity": "QH with OE high, 10 kOhm to half the supply: the output lets go",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000011,
+            "expect": 2.25,
+            "got": 2.254117545544806,
+            "error": 0.004117545544806145,
+            "relError": 0.0018300202421360644,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table"
+          }
+        ]
+      },
+      {
+        "id": "voh-4p5v",
+        "quantity": "QH high at VCC = 4.5 V, 6 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 4.3,
+            "got": 4.299986316281184,
+            "error": -0.000013683718815826751,
+            "relError": -0.0000031822601897271514,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOH, QA to QH"
+          }
+        ]
+      },
+      {
+        "id": "vol-4p5v",
+        "quantity": "QG low at VCC = 4.5 V, 6 mA in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 0.17,
+            "got": 0.1700046973269857,
+            "error": 0.0000046973269856864786,
+            "relError": 0.00002763133520992046,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOL, QA to QH"
+          }
+        ]
+      },
+      {
+        "id": "voh-6v",
+        "quantity": "QH high at VCC = 6 V, 7.8 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 5.8,
+            "got": 5.8000010881964,
+            "error": 0.0000010881964005449163,
+            "relError": 1.8762006905946832e-7,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOH, QA to QH"
+          }
+        ]
+      },
+      {
+        "id": "vol-6v",
+        "quantity": "QG low at VCC = 6 V, 7.8 mA in",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 0.15,
+            "got": 0.1499978948979054,
+            "error": -0.000002105102094585032,
+            "relError": -0.000014034013963900213,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOL, QA to QH"
+          }
+        ]
+      },
+      {
+        "id": "voh-qhs-4p5v",
+        "quantity": "QH' high at VCC = 4.5 V, 4 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 4.3,
+            "got": 4.29996624504902,
+            "error": -0.00003375495098012493,
+            "relError": -0.000007849988600029054,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOH, QH'"
+          }
+        ]
+      },
+      {
+        "id": "voh-qhs-6v",
+        "quantity": "QH' high at VCC = 6 V, 5.2 mA out",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000115,
+            "expect": 5.8,
+            "got": 5.800001014954897,
+            "error": 0.000001014954897016196,
+            "relError": 1.7499222362348205e-7,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 table 6.5, 25 C, typ, VOH, QH'"
+          }
+        ]
+      },
+      {
+        "id": "tpd-rclk-2v",
+        "quantity": "QH rising past VCC/2 at VCC = 2 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00001005,
+            "got": 0.000010051451131504926,
+            "error": 1.451131504925422e-9,
+            "relError": 0.00014439119451994248,
+            "allowed": 5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+          }
+        ]
+      },
+      {
+        "id": "tpd-srclk-2v",
+        "quantity": "QH' rising past VCC/2 at VCC = 2 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00000805,
+            "got": 0.000008051729358777775,
+            "error": 1.7293587777756194e-9,
+            "relError": 0.000214827177363431,
+            "allowed": 5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+          }
+        ]
+      },
+      {
+        "id": "ten-oe-2v",
+        "quantity": "QH rising past VCC/2 at VCC = 2 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00001104,
+            "got": 0.000011038453522107586,
+            "error": -1.546477892413415e-9,
+            "relError": -0.00014007951924034556,
+            "allowed": 4e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+          }
+        ]
+      },
+      {
+        "id": "tpd-rclk-4p5v",
+        "quantity": "QH rising past VCC/2 at VCC = 4.5 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000010017,
+            "got": 0.000010016481659463076,
+            "error": -5.183405369251534e-10,
+            "relError": -0.000051746085347424714,
+            "allowed": 1.7e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+          }
+        ]
+      },
+      {
+        "id": "tpd-srclk-4p5v",
+        "quantity": "QH' rising past VCC/2 at VCC = 4.5 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000008017,
+            "got": 0.000008017422190348472,
+            "error": 4.2219034847216336e-10,
+            "relError": 0.00005266188704904121,
+            "allowed": 1.7e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+          }
+        ]
+      },
+      {
+        "id": "ten-oe-4p5v",
+        "quantity": "QH rising past VCC/2 at VCC = 4.5 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000011015,
+            "got": 0.000011014653381596255,
+            "error": -3.4661840374517654e-10,
+            "relError": -0.00003146785326783264,
+            "allowed": 1.5e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+          }
+        ]
+      },
+      {
+        "id": "tpd-rclk-6v",
+        "quantity": "QH rising past VCC/2 at VCC = 6 V; RCLK rises past VCC/2 at 10 us, so this is 10 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000010014,
+            "got": 0.00001001336250298398,
+            "error": -6.374970160186741e-10,
+            "relError": -0.00006366057679435532,
+            "allowed": 1.4e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd RCLK to QA-QH"
+          }
+        ]
+      },
+      {
+        "id": "tpd-srclk-6v",
+        "quantity": "QH' rising past VCC/2 at VCC = 6 V; the eighth SRCLK rises past VCC/2 at 8 us, so this is 8 us + tpd",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000008014,
+            "got": 0.000008014126659755634,
+            "error": 1.2665975563432583e-10,
+            "relError": 0.000015804811034979515,
+            "allowed": 1.4e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, tpd SRCLK to QH'"
+          }
+        ]
+      },
+      {
+        "id": "ten-oe-6v",
+        "quantity": "QH rising past VCC/2 at VCC = 6 V when OE falls past VCC/2 at 11 us, 1 kOhm to ground; this is 11 us + ten",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000011013,
+            "got": 0.000011012796352795231,
+            "error": -2.0364720476831878e-10,
+            "relError": -0.000018491528626924433,
+            "allowed": 1.3e-9,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
+          }
+        ]
+      }
+    ],
+    "log": "shift: ok\nshift-qg: ok\nstore-wait: ok\nclear: ok\ndisabled: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\nvoh-qhs-4p5v: ok\nvoh-qhs-6v: ok\ntpd-rclk-2v: ok\ntpd-srclk-2v: ok\nten-oe-2v: ok\ntpd-rclk-4p5v: ok\ntpd-srclk-4p5v: ok\nten-oe-4p5v: ok\ntpd-rclk-6v: ok\ntpd-srclk-6v: ok\nten-oe-6v: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:50:02.113Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

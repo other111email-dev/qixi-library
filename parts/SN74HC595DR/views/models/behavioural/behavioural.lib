@@ -1,0 +1,69 @@
+* SN74HC595 8-bit shift register with output register, 25 C, typical values at VCC = 2, 4.5 and 6 V, straight lines between. Our own model, not the maker's.
+.subckt SN74HC595 QB QC QD QE QF QG QH GND QHS SRCLRN SRCLK RCLK OEN SER QA VCC
+.subckt hc595_in a n v g
+CI a g 3p
+RI a g 1G
+BN n 0 V = v(a,g)/max(v(v,g),0.5)
+.ends hc595_in
+.subckt hc595_slow d q v g PARAMS: t2=1 t4=1 t6=1
+BQ 0 q I = 1p*(v(d)-v(q))/pwl(v(v,g),2,{t2},4.5,{t4},6,{t6})
+CQ q 0 1p
+RQ q 0 1T
+.ends hc595_slow
+.subckt hc595_out q e y v g PARAMS: u2=1 u4=1 u6=1 d2=1 d4=1 d6=1
+BH h 0 V = 0.5*(1+tanh(pwl(v(v,g),2,10,4.5,12,6,14)*(v(q)-0.5)))
+BE w 0 V = 0.5*(1+tanh(pwl(v(v,g),2,10,4.5,12,6,14)*(v(e)-0.5)))
+BU v y I = v(w)*v(h)*v(v,y)/pwl(v(v,g),2,{u2},4.5,{u4},6,{u6})
+BD y g I = v(w)*(1-v(h))*v(y,g)/pwl(v(v,g),2,{d2},4.5,{d4},6,{d6})
+RZ y g 1G
+.ends hc595_out
+XI1 SER n1 VCC GND hc595_in
+XI2 SRCLK n2 VCC GND hc595_in
+XI3 SRCLRN n3 VCC GND hc595_in
+XI4 RCLK n4 VCC GND hc595_in
+XI5 OEN n5 VCC GND hc595_in
+AIN [n1 n2 n3 n4 n5] [dser dsck dclrn drck doen] MADC
+ACL dclrn dclr MINV
+AEN doen den MINV
+ASA dser dsck NULL dclr sA NULL MFF
+ASB sA dsck NULL dclr sB NULL MFF
+ASC sB dsck NULL dclr sC NULL MFF
+ASD sC dsck NULL dclr sD NULL MFF
+ASE sD dsck NULL dclr sE NULL MFF
+ASF sE dsck NULL dclr sF NULL MFF
+ASG sF dsck NULL dclr sG NULL MFF
+ASH sG dsck NULL dclr sH NULL MFF
+ARA sA drck NULL NULL rA NULL MFF
+ARB sB drck NULL NULL rB NULL MFF
+ARC sC drck NULL NULL rC NULL MFF
+ARD sD drck NULL NULL rD NULL MFF
+ARE sE drck NULL NULL rE NULL MFF
+ARF sF drck NULL NULL rF NULL MFF
+ARG sG drck NULL NULL rG NULL MFF
+ARH sH drck NULL NULL rH NULL MFF
+AOUT [rA rB rC rD rE rF rG rH sH den] [aA aB aC aD aE aF aG aH aS aen] MDAC
+.model MADC adc_bridge(in_low=0.5 in_high=0.5 rise_delay=0.1n fall_delay=0.1n)
+.model MDAC dac_bridge(out_low=0 out_high=1 t_rise=0.1n t_fall=0.1n)
+.model MINV d_inverter(rise_delay=0.1n fall_delay=0.1n)
+.model MFF d_dff(clk_delay=0.5n set_delay=0.5n reset_delay=0.5n ic=0 rise_delay=0.1n fall_delay=0.1n)
+VON one 0 1
+XOE aen len VCC GND hc595_slow PARAMS: t2=5.3e-8 t4=2e-8 t6=1.74e-8
+XLS aS lS VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XBS lS one QHS VCC GND hc595_out PARAMS: u2=100 u4=50 u6=38.46 d2=100 d4=42.5 d6=28.85
+XDA aA lA VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOA lA len QA VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDB aB lB VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOB lB len QB VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDC aC lC VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOC lC len QC VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDD aD lD VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOD lD len QD VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDE aE lE VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOE lE len QE VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDF aF lF VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOF lF len QF VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDG aG lG VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOG lG len QG VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDH aH lH VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOH lH len QH VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+.ends SN74HC595
