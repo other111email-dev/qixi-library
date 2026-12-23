@@ -1,0 +1,2263 @@
+{
+  "id": "model:shared-2n7002:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: 2N7002",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-2n7002",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "onsemi NDS7002A/D (https://www.onsemi.com/download/data-sheet/pdf/nds7002a-d.pdf)",
+    "revision": "Rev. 11, March 2025"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "2N7002",
+    "manufacturer": "onsemi",
+    "aliases": [
+      "2N7002"
+    ]
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "Q2N7002",
+  "ports": [
+    "d",
+    "g",
+    "s"
+  ],
+  "pins": {
+    "1": "g",
+    "2": "s",
+    "3": "d"
+  },
+  "datasheet": {
+    "source": "onsemi NDS7002A/D (https://www.onsemi.com/download/data-sheet/pdf/nds7002a-d.pdf)",
+    "revision": "Rev. 11, March 2025",
+    "pages": "2-5"
+  },
+  "method": "ngspice's VDMOS model. The drain-current parameters were fitted together (scipy least squares around ngspice) to Fig. 1, VGS 3 to 10 V, only up to 0.9 A, because the 2N7002 is rated for 0.8 A pulsed. THETA is left out: ngspice-43 and ngspice-47 treat it differently; the capacitances to Fig. 9; the body diode to Fig. 8 at 25 degC. The curves were read by code from the PDF's vector drawing.",
+  "numbers": [
+    {
+      "name": "VTO",
+      "value": "2.361",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "KP",
+      "value": "0.4504",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "LAMBDA",
+      "value": "5.06m",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "MTRIODE",
+      "value": "1.089",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "RD",
+      "value": "25.7m",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "RS",
+      "value": "0.852",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "KSUBTHRES",
+      "value": "20.29m",
+      "from": "FITTED",
+      "where": "p4 Fig. 1"
+    },
+    {
+      "name": "CGDMAX",
+      "value": "36.2p",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Crss"
+    },
+    {
+      "name": "CGDMIN",
+      "value": "2.14p",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Crss"
+    },
+    {
+      "name": "A",
+      "value": "0.296",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Crss"
+    },
+    {
+      "name": "CGS",
+      "value": "17.5p",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Ciss less Crss"
+    },
+    {
+      "name": "CJO",
+      "value": "26.9p",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Coss less Crss"
+    },
+    {
+      "name": "VJ",
+      "value": "0.941",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Coss less Crss"
+    },
+    {
+      "name": "M",
+      "value": "0.398",
+      "from": "FITTED",
+      "where": "p5 Fig. 9, Coss less Crss"
+    },
+    {
+      "name": "IS",
+      "value": "5.781e-12",
+      "from": "FITTED",
+      "where": "p5 Fig. 8, 25 degC"
+    },
+    {
+      "name": "N",
+      "value": "1.248",
+      "from": "FITTED",
+      "where": "p5 Fig. 8, 25 degC"
+    },
+    {
+      "name": "RB",
+      "value": "0.1171",
+      "from": "FITTED",
+      "where": "p5 Fig. 8, 25 degC"
+    }
+  ],
+  "checks": [
+    {
+      "id": "id-vds-vgs3",
+      "quantity": "Drain current vs drain-source voltage at VGS = 3 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 3\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.02013,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.03995,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.06723,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.07211,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "1.5",
+          "expect": 0.07487,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "2",
+          "expect": 0.07608,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "2.5",
+          "expect": 0.07629,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "3",
+          "expect": 0.07605,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "3.5",
+          "expect": 0.07594,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "4",
+          "expect": 0.07653,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        },
+        {
+          "x": "4.95",
+          "expect": 0.07993,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 3 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs4",
+      "quantity": "Drain current vs drain-source voltage at VGS = 4 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 4\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.04769,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.093,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.2149,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.3405,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "1.5",
+          "expect": 0.3824,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "2",
+          "expect": 0.3908,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "2.5",
+          "expect": 0.3949,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "3",
+          "expect": 0.399,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "3.5",
+          "expect": 0.399,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "4",
+          "expect": 0.4014,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        },
+        {
+          "x": "4.95",
+          "expect": 0.4037,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 4 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs5",
+      "quantity": "Drain current vs drain-source voltage at VGS = 5 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 5\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.06114,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1197,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.2865,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.5197,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "1.5",
+          "expect": 0.6849,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "2",
+          "expect": 0.7735,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "2.5",
+          "expect": 0.8086,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "3",
+          "expect": 0.8207,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "3.5",
+          "expect": 0.8224,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "4",
+          "expect": 0.8258,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        },
+        {
+          "x": "4.95",
+          "expect": 0.8258,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 5 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs6",
+      "quantity": "Drain current vs drain-source voltage at VGS = 6 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 6\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.0698,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 6 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1368,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 6 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.331,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 6 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.623,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 6 V"
+        },
+        {
+          "x": "1.5",
+          "expect": 0.8637,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 6 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs7",
+      "quantity": "Drain current vs drain-source voltage at VGS = 7 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 7\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.07654,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 7 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1502,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 7 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.3667,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 7 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.6971,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 7 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs8",
+      "quantity": "Drain current vs drain-source voltage at VGS = 8 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 8\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.08166,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 8 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1603,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 8 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.3918,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 8 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.7517,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 8 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs9",
+      "quantity": "Drain current vs drain-source voltage at VGS = 9 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 9\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.08584,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 9 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1686,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 9 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.4125,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 9 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.795,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 9 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vds-vgs10",
+      "quantity": "Drain current vs drain-source voltage at VGS = 10 V",
+      "unit": "A",
+      "bench": "VD d 0 1\nVG g 0 10\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VD 0.05 5 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "0.1",
+          "expect": 0.08935,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 10 V"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1755,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 10 V"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.426,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 10 V"
+        },
+        {
+          "x": "1",
+          "expect": 0.827,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p4 Fig. 1, VGS = 10 V"
+        }
+      ]
+    },
+    {
+      "id": "id-vgs",
+      "quantity": "Drain current vs gate-source voltage at VDS = 10 V",
+      "unit": "A",
+      "bench": "VD d 0 10\nVG g 0 0\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "dc VG 0 9 0.05",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)"
+      },
+      "points": [
+        {
+          "x": "2.5",
+          "expect": 0.007037,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 5, 25 degC"
+        },
+        {
+          "x": "3",
+          "expect": 0.06046,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 5, 25 degC"
+        },
+        {
+          "x": "3.5",
+          "expect": 0.1719,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 5, 25 degC"
+        },
+        {
+          "x": "4",
+          "expect": 0.3274,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 5, 25 degC"
+        },
+        {
+          "x": "5",
+          "expect": 0.6959,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 5, 25 degC"
+        }
+      ]
+    },
+    {
+      "id": "rdson10-typ",
+      "quantity": "On-resistance at 10 V, 500 mA, typical",
+      "unit": "Ohm",
+      "bench": "ID 0 d DC 500m\nVG g 0 10\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(d)/0.5"
+      },
+      "points": [
+        {
+          "expect": 1.2,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p3 table, typ"
+        }
+      ]
+    },
+    {
+      "id": "rdson5-typ",
+      "quantity": "On-resistance at 5 V, 50 mA, typical",
+      "unit": "Ohm",
+      "bench": "ID 0 d DC 50m\nVG g 0 5\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(d)/0.05"
+      },
+      "points": [
+        {
+          "expect": 1.7,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p3 table, typ"
+        }
+      ]
+    },
+    {
+      "id": "vgsth",
+      "quantity": "Gate threshold voltage (VDS = VGS, 250 uA), typical",
+      "unit": "V",
+      "bench": "ID 0 d DC 250u\nVX d g 0\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(d)"
+      },
+      "points": [
+        {
+          "expect": 2.1,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p2 table, typ"
+        },
+        {
+          "expect": 2.5,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, max"
+        },
+        {
+          "expect": 1,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p2 table, min"
+        }
+      ]
+    },
+    {
+      "id": "gfs",
+      "quantity": "Transconductance at 200 mA, VDS = 10 V, typical",
+      "unit": "S",
+      "bench": "VD d 0 10\nIS s 0 DC 200m AC 1\nVG g 0 0\nXDUT d g s {model}\n.options temp=25",
+      "analysis": "ac lin 1 1k 1k",
+      "measure": {
+        "kind": "at",
+        "vector": "1/abs(v(s))"
+      },
+      "points": [
+        {
+          "expect": 0.32,
+          "rel": 0.15,
+          "from": "datasheet",
+          "where": "p3 table, typ"
+        }
+      ]
+    },
+    {
+      "id": "vsd",
+      "quantity": "Body diode forward voltage vs current, VGS = 0 V",
+      "unit": "V",
+      "bench": "IS 0 s DC 1m\nVD d 0 0\nVG g s 0\nXDUT d g s {model}\n.options temp=25",
+      "analysis": "dc IS 5m 2 5m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(s)"
+      },
+      "points": [
+        {
+          "x": "0.01",
+          "expect": 0.684,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        },
+        {
+          "x": "0.05",
+          "expect": 0.7381,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        },
+        {
+          "x": "0.115",
+          "expect": 0.7725,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.801,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.8672,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        },
+        {
+          "x": "1",
+          "expect": 0.947,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 8, 25 degC"
+        }
+      ]
+    },
+    {
+      "id": "ciss-2v",
+      "quantity": "Input capacitance at VDS = 2 V, VGS = 0 V, 1 MHz",
+      "unit": "F",
+      "bench": "VD d 0 2\nVG g 0 DC 0 AC 1\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "ac lin 1 1Meg 1Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "abs(i(vg))/(2*pi*1e6)"
+      },
+      "points": [
+        {
+          "expect": 3.3e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, Ciss at 2 V"
+        }
+      ]
+    },
+    {
+      "id": "ciss-25v",
+      "quantity": "Input capacitance at VDS = 25 V, VGS = 0 V, 1 MHz",
+      "unit": "F",
+      "bench": "VD d 0 25\nVG g 0 DC 0 AC 1\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "ac lin 1 1Meg 1Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "abs(i(vg))/(2*pi*1e6)"
+      },
+      "points": [
+        {
+          "expect": 2.108e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, Ciss at 25 V"
+        }
+      ]
+    },
+    {
+      "id": "ciss-40v",
+      "quantity": "Input capacitance at VDS = 40 V, VGS = 0 V, 1 MHz",
+      "unit": "F",
+      "bench": "VD d 0 40\nVG g 0 DC 0 AC 1\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "ac lin 1 1Meg 1Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "abs(i(vg))/(2*pi*1e6)"
+      },
+      "points": [
+        {
+          "expect": 1.967e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, Ciss at 40 V"
+        }
+      ]
+    },
+    {
+      "id": "coss",
+      "quantity": "Output capacitance vs drain-source voltage (1 V/us ramp: time in us = volts)",
+      "unit": "F",
+      "bench": "VD d 0 pwl(0 0 50u 50)\nVG g 0 0\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "tran 10n 50u",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vd)/1e6"
+      },
+      "points": [
+        {
+          "x": "1.1u",
+          "expect": 3.958e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 1.1 V"
+        },
+        {
+          "x": "2u",
+          "expect": 3.213e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 2 V"
+        },
+        {
+          "x": "5u",
+          "expect": 2.253e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 5 V"
+        },
+        {
+          "x": "10u",
+          "expect": 1.685e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 10 V"
+        },
+        {
+          "x": "20u",
+          "expect": 1.243e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 20 V"
+        },
+        {
+          "x": "25u",
+          "expect": 1.121e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 25 V"
+        },
+        {
+          "x": "40u",
+          "expect": 9.072e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, coss at 40 V"
+        }
+      ]
+    },
+    {
+      "id": "crss",
+      "quantity": "Reverse transfer capacitance vs drain-source voltage (1 V/us ramp: time in us = volts)",
+      "unit": "F",
+      "bench": "VD d 0 pwl(0 0 50u 50)\nVG g 0 0\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "tran 10n 50u",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vg)/1e6"
+      },
+      "points": [
+        {
+          "x": "1.1u",
+          "expect": 1.974e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 1.1 V"
+        },
+        {
+          "x": "2u",
+          "expect": 1.512e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 2 V"
+        },
+        {
+          "x": "5u",
+          "expect": 9.631e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 5 V"
+        },
+        {
+          "x": "10u",
+          "expect": 6.686e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 10 V"
+        },
+        {
+          "x": "20u",
+          "expect": 4.551e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 20 V"
+        },
+        {
+          "x": "25u",
+          "expect": 4.029e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 25 V"
+        },
+        {
+          "x": "40u",
+          "expect": 3.098e-12,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p5 Fig. 9, crss at 40 V"
+        }
+      ]
+    },
+    {
+      "id": "ton-max",
+      "quantity": "Turn-on: drain 90 % of the way down, edge at 10 ns",
+      "unit": "s",
+      "bench": "VDD v 0 30\nRL v d 150\nVI i 0 pulse(0 10 10n 0.1n 0.1n 200n)\nRG i g 25\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "tran 0.05n 200n",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(d)",
+        "level": 3.2
+      },
+      "points": [
+        {
+          "expect": 3e-8,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p3 table, max 20 ns"
+        }
+      ]
+    },
+    {
+      "id": "toff-max",
+      "quantity": "Turn-off: drain 90 % of the way up, edge at 10 ns",
+      "unit": "s",
+      "bench": "VDD v 0 30\nRL v d 150\nVI i 0 pulse(10 0 10n 0.1n 0.1n 200n)\nRG i g 25\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "tran 0.05n 200n",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(d)",
+        "level": 27
+      },
+      "points": [
+        {
+          "expect": 3e-8,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p3 table, max 20 ns"
+        }
+      ]
+    },
+    {
+      "id": "qg-10v",
+      "quantity": "Gate charge to reach 10 V at VDS = 25 V, 115 mA (1 mA gate drive: time in us = nC)",
+      "unit": "s",
+      "bench": "ID 0 d DC 115m\nVC cl 0 25\nD1 d cl dcl\n.model dcl d(IS=1p)\nRG g 0 1G\nIG 0 g pwl(0 0 1n 1m)\nXDUT d g 0 {model}\n.options temp=25",
+      "analysis": "tran 1n 3u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(g)",
+        "level": 10
+      },
+      "points": [
+        {
+          "expect": 0.00000172,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 10, 115 mA"
+        }
+      ]
+    }
+  ],
+  "default": false,
+  "limits": "Typical part at 25 degC only, up to its 0.8 A pulsed rating. No breakdown, no cut-off leakage from the datasheet, no gate resistance, no reverse recovery, no self-heating, no unit-to-unit spread (VGS(th) runs from 1 to 2.5 V).",
+  "aliases": [
+    "2N7002",
+    "2N7002"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:48:01.609Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "ee26f48c027df7b5",
+    "pass": false,
+    "checks": [
+      {
+        "id": "id-vds-vgs3",
+        "quantity": "Drain current vs drain-source voltage at VGS = 3 V",
+        "unit": "A",
+        "pass": false,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.02013,
+            "got": 0.02264814970770024,
+            "error": 0.002518149707700243,
+            "relError": 0.1250943719672252,
+            "allowed": 0.002013,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.03995,
+            "got": 0.04135550324251991,
+            "error": 0.0014055032425199093,
+            "relError": 0.03518155801051087,
+            "allowed": 0.003995,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.06723,
+            "got": 0.072786465999652,
+            "error": 0.005556465999651997,
+            "relError": 0.0826486092466458,
+            "allowed": 0.006723,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.07211,
+            "got": 0.0748647584615938,
+            "error": 0.002754758461593801,
+            "relError": 0.03820216976277633,
+            "allowed": 0.0072109999999999995,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 1.5,
+            "expect": 0.07487,
+            "got": 0.07501894651722552,
+            "error": 0.00014894651722550944,
+            "relError": 0.001989401859563369,
+            "allowed": 0.007487000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 2,
+            "expect": 0.07608,
+            "got": 0.07517300024505857,
+            "error": -0.0009069997549414205,
+            "relError": -0.011921658187978714,
+            "allowed": 0.007608,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 2.5,
+            "expect": 0.07629,
+            "got": 0.07532691986040163,
+            "error": -0.0009630801395983657,
+            "relError": -0.012623936814764265,
+            "allowed": 0.007629,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 3,
+            "expect": 0.07605,
+            "got": 0.07548070557764675,
+            "error": -0.0005692944223532614,
+            "relError": -0.007485791220950183,
+            "allowed": 0.007605000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 3.5,
+            "expect": 0.07594,
+            "got": 0.07563435761110782,
+            "error": -0.0003056423888921772,
+            "relError": -0.004024787844247791,
+            "allowed": 0.007594,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 4,
+            "expect": 0.07653,
+            "got": 0.07578787617433136,
+            "error": -0.0007421238256686419,
+            "relError": -0.009697162232701449,
+            "allowed": 0.007653,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          },
+          {
+            "x": 4.95,
+            "expect": 0.07993,
+            "got": 0.0760791944969128,
+            "error": -0.0038508055030871957,
+            "relError": -0.04817722385946698,
+            "allowed": 0.007993,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 3 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs4",
+        "quantity": "Drain current vs drain-source voltage at VGS = 4 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.04769,
+            "got": 0.04591202091146762,
+            "error": -0.0017779790885323818,
+            "relError": -0.03728201066329171,
+            "allowed": 0.004769000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.093,
+            "got": 0.08932275828669578,
+            "error": -0.003677241713304219,
+            "relError": -0.03954023347638945,
+            "allowed": 0.009300000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.2149,
+            "got": 0.20367295007596914,
+            "error": -0.011227049924030869,
+            "relError": -0.052243135988975654,
+            "allowed": 0.021490000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.3405,
+            "got": 0.3361578957597828,
+            "error": -0.004342104240217248,
+            "relError": -0.012752141674646836,
+            "allowed": 0.034050000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 1.5,
+            "expect": 0.3824,
+            "got": 0.38755161592492016,
+            "error": 0.005151615924920139,
+            "relError": 0.013471798966841366,
+            "allowed": 0.03824,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 2,
+            "expect": 0.3908,
+            "got": 0.3885130746279088,
+            "error": -0.0022869253720911864,
+            "relError": -0.005851907298083896,
+            "allowed": 0.039080000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 2.5,
+            "expect": 0.3949,
+            "got": 0.3891590297644143,
+            "error": -0.005740970235585674,
+            "relError": -0.014537782313460812,
+            "allowed": 0.03949,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 3,
+            "expect": 0.399,
+            "got": 0.3898039914252678,
+            "error": -0.00919600857473224,
+            "relError": -0.023047640538176036,
+            "allowed": 0.039900000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 3.5,
+            "expect": 0.399,
+            "got": 0.3904479623695067,
+            "error": -0.008552037630493337,
+            "relError": -0.02143367827191312,
+            "allowed": 0.039900000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 4,
+            "expect": 0.4014,
+            "got": 0.3910909453449278,
+            "error": -0.010309054655072203,
+            "relError": -0.02568274702309966,
+            "allowed": 0.04014,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          },
+          {
+            "x": 4.95,
+            "expect": 0.4037,
+            "got": 0.3923099009358566,
+            "error": -0.0113900990641434,
+            "relError": -0.028214265702609362,
+            "allowed": 0.04037,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 4 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs5",
+        "quantity": "Drain current vs drain-source voltage at VGS = 5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.06114,
+            "got": 0.05976458129941031,
+            "error": -0.0013754187005896867,
+            "relError": -0.022496216888938284,
+            "allowed": 0.0061140000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1197,
+            "got": 0.1178270305878586,
+            "error": -0.0018729694121414064,
+            "relError": -0.01564719642557566,
+            "allowed": 0.011970000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.2865,
+            "got": 0.28120703515667606,
+            "error": -0.005292964843323922,
+            "relError": -0.01847457187896657,
+            "allowed": 0.02865,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.5197,
+            "got": 0.5137484922725122,
+            "error": -0.00595150772748787,
+            "relError": -0.011451813984005906,
+            "allowed": 0.05197000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 1.5,
+            "expect": 0.6849,
+            "got": 0.6896000193404387,
+            "error": 0.0047000193404387325,
+            "relError": 0.006862343904860174,
+            "allowed": 0.06849,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 2,
+            "expect": 0.7735,
+            "got": 0.8007873507119995,
+            "error": 0.027287350711999503,
+            "relError": 0.035277764333548164,
+            "allowed": 0.07735,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 2.5,
+            "expect": 0.8086,
+            "got": 0.8402733301927583,
+            "error": 0.03167333019275831,
+            "relError": 0.039170579016520296,
+            "allowed": 0.08086,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 3,
+            "expect": 0.8207,
+            "got": 0.8414793185021523,
+            "error": 0.02077931850215231,
+            "relError": 0.02531901852339748,
+            "allowed": 0.08207,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 3.5,
+            "expect": 0.8224,
+            "got": 0.8426811528446478,
+            "error": 0.02028115284464782,
+            "relError": 0.024660934879192388,
+            "allowed": 0.08224000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 4,
+            "expect": 0.8258,
+            "got": 0.8438807079211301,
+            "error": 0.018080707921130146,
+            "relError": 0.021894778301199014,
+            "allowed": 0.08258,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          },
+          {
+            "x": 4.95,
+            "expect": 0.8258,
+            "got": 0.8461536107968755,
+            "error": 0.020353610796875476,
+            "relError": 0.0246471431301471,
+            "allowed": 0.08258,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 5 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs6",
+        "quantity": "Drain current vs drain-source voltage at VGS = 6 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.0698,
+            "got": 0.06894265973871727,
+            "error": -0.0008573402612827297,
+            "relError": -0.01228281176622822,
+            "allowed": 0.00698,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 6 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1368,
+            "got": 0.1366590736226758,
+            "error": -0.0001409263773242131,
+            "relError": -0.0010301635769313822,
+            "allowed": 0.013680000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 6 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.331,
+            "got": 0.33204862168391364,
+            "error": 0.0010486216839136198,
+            "relError": 0.0031680413411287606,
+            "allowed": 0.033100000000000004,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 6 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.623,
+            "got": 0.6292560089485661,
+            "error": 0.00625600894856615,
+            "relError": 0.010041747911021108,
+            "allowed": 0.0623,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 6 V"
+          },
+          {
+            "x": 1.5,
+            "expect": 0.8637,
+            "got": 0.8858792479833321,
+            "error": 0.02217924798333204,
+            "relError": 0.025679342344948522,
+            "allowed": 0.08637,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 6 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs7",
+        "quantity": "Drain current vs drain-source voltage at VGS = 7 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.07654,
+            "got": 0.07546661823539713,
+            "error": -0.0010733817646028654,
+            "relError": -0.014023801471163645,
+            "allowed": 0.007654,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 7 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1502,
+            "got": 0.1500101658792214,
+            "error": -0.00018983412077860917,
+            "relError": -0.0012638756376738293,
+            "allowed": 0.01502,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 7 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.3667,
+            "got": 0.3678228788785455,
+            "error": 0.0011228788785454524,
+            "relError": 0.003062118567072409,
+            "allowed": 0.03667,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 7 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.6971,
+            "got": 0.7096506580722632,
+            "error": 0.012550658072263188,
+            "relError": 0.018004099945865996,
+            "allowed": 0.06971000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 7 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs8",
+        "quantity": "Drain current vs drain-source voltage at VGS = 8 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.08166,
+            "got": 0.0803407370188296,
+            "error": -0.0013192629811703965,
+            "relError": -0.016155559406936033,
+            "allowed": 0.008166,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 8 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1603,
+            "got": 0.15996248312051,
+            "error": -0.00033751687948999076,
+            "relError": -0.002105532623144047,
+            "allowed": 0.01603,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 8 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.3918,
+            "got": 0.3943134368928655,
+            "error": 0.0025134368928655393,
+            "relError": 0.0064151018194628364,
+            "allowed": 0.03918,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 8 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.7517,
+            "got": 0.768560086562168,
+            "error": 0.016860086562167975,
+            "relError": 0.02242927572458158,
+            "allowed": 0.07517000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 8 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs9",
+        "quantity": "Drain current vs drain-source voltage at VGS = 9 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.08584,
+            "got": 0.08419125175584252,
+            "error": -0.0016487482441574774,
+            "relError": -0.019207225584313578,
+            "allowed": 0.008584,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 9 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1686,
+            "got": 0.1676644425615086,
+            "error": -0.0009355574384914134,
+            "relError": -0.00554897650350779,
+            "allowed": 0.01686,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 9 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.4125,
+            "got": 0.4146977444518819,
+            "error": 0.0021977444518819222,
+            "relError": 0.005327865337895569,
+            "allowed": 0.04125,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 9 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.795,
+            "got": 0.8134688493114766,
+            "error": 0.01846884931147652,
+            "relError": 0.02323125699556795,
+            "allowed": 0.07950000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 9 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vds-vgs10",
+        "quantity": "Drain current vs drain-source voltage at VGS = 10 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 0.08935,
+            "got": 0.08719393422353239,
+            "error": -0.002156065776467611,
+            "relError": -0.02413056269129951,
+            "allowed": 0.008935,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 10 V"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1755,
+            "got": 0.1738003919492206,
+            "error": -0.0016996080507793998,
+            "relError": -0.009684376357717378,
+            "allowed": 0.01755,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 10 V"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.426,
+            "got": 0.4308588287575042,
+            "error": 0.004858828757504208,
+            "relError": 0.011405701308695324,
+            "allowed": 0.0426,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 10 V"
+          },
+          {
+            "x": 1,
+            "expect": 0.827,
+            "got": 0.8487855923921828,
+            "error": 0.021785592392182807,
+            "relError": 0.026342917040124314,
+            "allowed": 0.0827,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 Fig. 1, VGS = 10 V"
+          }
+        ]
+      },
+      {
+        "id": "id-vgs",
+        "quantity": "Drain current vs gate-source voltage at VDS = 10 V",
+        "unit": "A",
+        "pass": false,
+        "points": [
+          {
+            "x": 2.5,
+            "expect": 0.007037,
+            "got": 0.004333021445290859,
+            "error": -0.0027039785547091407,
+            "relError": -0.3842516064671225,
+            "allowed": 0.0007037,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 5, 25 degC"
+          },
+          {
+            "x": 3,
+            "expect": 0.06046,
+            "got": 0.07761970430715408,
+            "error": 0.017159704307154078,
+            "relError": 0.2838191251596771,
+            "allowed": 0.006046,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 5, 25 degC"
+          },
+          {
+            "x": 3.5,
+            "expect": 0.1719,
+            "got": 0.21568905839751684,
+            "error": 0.043789058397516845,
+            "relError": 0.25473565094541506,
+            "allowed": 0.01719,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 5, 25 degC"
+          },
+          {
+            "x": 4,
+            "expect": 0.3274,
+            "got": 0.3987306513491856,
+            "error": 0.07133065134918559,
+            "relError": 0.2178700407733219,
+            "allowed": 0.032740000000000005,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 5, 25 degC"
+          },
+          {
+            "x": 5,
+            "expect": 0.6959,
+            "got": 0.8581003530258663,
+            "error": 0.16220035302586633,
+            "relError": 0.23307997273439623,
+            "allowed": 0.06959,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 5, 25 degC"
+          }
+        ]
+      },
+      {
+        "id": "rdson10-typ",
+        "quantity": "On-resistance at 10 V, 500 mA, typical",
+        "unit": "Ohm",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.2,
+            "got": 1.163228871964557,
+            "error": -0.036771128035443024,
+            "relError": -0.030642606696202522,
+            "allowed": 0.12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 table, typ"
+          }
+        ]
+      },
+      {
+        "id": "rdson5-typ",
+        "quantity": "On-resistance at 5 V, 50 mA, typical",
+        "unit": "Ohm",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.7,
+            "got": 1.669353792969201,
+            "error": -0.0306462070307989,
+            "relError": -0.018027180606352295,
+            "allowed": 0.17,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 table, typ"
+          }
+        ]
+      },
+      {
+        "id": "vgsth",
+        "quantity": "Gate threshold voltage (VDS = VGS, 250 uA), typical",
+        "unit": "V",
+        "pass": false,
+        "points": [
+          {
+            "expect": 2.1,
+            "got": 2.389974397376105,
+            "error": 0.28997439737610486,
+            "relError": 0.13808304636957375,
+            "allowed": 0.21000000000000002,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p2 table, typ"
+          },
+          {
+            "expect": 2.5,
+            "got": 2.389974397376105,
+            "error": -0.11002560262389505,
+            "relError": -0.044010241049558016,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, max"
+          },
+          {
+            "expect": 1,
+            "got": 2.389974397376105,
+            "error": 1.389974397376105,
+            "relError": 1.389974397376105,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, min"
+          }
+        ]
+      },
+      {
+        "id": "gfs",
+        "quantity": "Transconductance at 200 mA, VDS = 10 V, typical",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.32,
+            "got": 0.3197140809480429,
+            "error": -0.00028591905195712863,
+            "relError": -0.000893497037366027,
+            "allowed": 0.048,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 table, typ"
+          }
+        ]
+      },
+      {
+        "id": "vsd",
+        "quantity": "Body diode forward voltage vs current, VGS = 0 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.01,
+            "expect": 0.684,
+            "got": 0.6832488130119478,
+            "error": -0.0007511869880522104,
+            "relError": -0.0010982265907196057,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.7381,
+            "got": 0.7395121358286121,
+            "error": 0.0014121358286121044,
+            "relError": 0.0019132039406748469,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          },
+          {
+            "x": 0.115,
+            "expect": 0.7725,
+            "got": 0.7738278963627682,
+            "error": 0.0013278963627681994,
+            "relError": 0.001718959692903818,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.801,
+            "got": 0.8015252603424341,
+            "error": 0.000525260342434053,
+            "relError": 0.0006557557333758463,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.8672,
+            "got": 0.8660355000129706,
+            "error": -0.0011644999870293882,
+            "relError": -0.0013428274758180215,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          },
+          {
+            "x": 1,
+            "expect": 0.947,
+            "got": 0.9468107983086194,
+            "error": -0.00018920169138059162,
+            "relError": -0.0001997905927989352,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 8, 25 degC"
+          }
+        ]
+      },
+      {
+        "id": "ciss-2v",
+        "quantity": "Input capacitance at VDS = 2 V, VGS = 0 V, 1 MHz",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.3e-11,
+            "got": 3.336947918724042e-11,
+            "error": 3.6947918724042007e-13,
+            "relError": 0.011196339007285457,
+            "allowed": 3.3000000000000005e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, Ciss at 2 V"
+          }
+        ]
+      },
+      {
+        "id": "ciss-25v",
+        "quantity": "Input capacitance at VDS = 25 V, VGS = 0 V, 1 MHz",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.108e-11,
+            "got": 2.141959958638982e-11,
+            "error": 3.3959958638981946e-13,
+            "relError": 0.0161100373050199,
+            "allowed": 2.108e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, Ciss at 25 V"
+          }
+        ]
+      },
+      {
+        "id": "ciss-40v",
+        "quantity": "Input capacitance at VDS = 40 V, VGS = 0 V, 1 MHz",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.967e-11,
+            "got": 2.07563381040124e-11,
+            "error": 1.0863381040123968e-12,
+            "relError": 0.05522817000571412,
+            "allowed": 1.9670000000000004e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, Ciss at 40 V"
+          }
+        ]
+      },
+      {
+        "id": "coss",
+        "quantity": "Output capacitance vs drain-source voltage (1 V/us ramp: time in us = volts)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000011,
+            "expect": 3.958e-11,
+            "got": 3.855576142541395e-11,
+            "error": -1.0242385745860495e-12,
+            "relError": -0.025877680004700594,
+            "allowed": 3.958e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 1.1 V"
+          },
+          {
+            "x": 0.000002,
+            "expect": 3.213e-11,
+            "got": 3.2969078823725784e-11,
+            "error": 8.39078823725781e-13,
+            "relError": 0.02611512056413884,
+            "allowed": 3.2130000000000005e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 2 V"
+          },
+          {
+            "x": 0.0000049999999999999996,
+            "expect": 2.253e-11,
+            "got": 2.2938731116255477e-11,
+            "error": 4.087311162554782e-13,
+            "relError": 0.0181416385377487,
+            "allowed": 2.253e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 5 V"
+          },
+          {
+            "x": 0.000009999999999999999,
+            "expect": 1.685e-11,
+            "got": 1.65936114876787e-11,
+            "error": -2.563885123212981e-13,
+            "relError": -0.015215935449335201,
+            "allowed": 1.685e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 10 V"
+          },
+          {
+            "x": 0.000019999999999999998,
+            "expect": 1.243e-11,
+            "got": 1.2187696393083665e-11,
+            "error": -2.423036069163341e-13,
+            "relError": -0.019493451883856327,
+            "allowed": 1.243e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 20 V"
+          },
+          {
+            "x": 0.000024999999999999998,
+            "expect": 1.121e-11,
+            "got": 1.1109750571448062e-11,
+            "error": -1.0024942855193715e-13,
+            "relError": -0.00894285714111839,
+            "allowed": 1.121e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 25 V"
+          },
+          {
+            "x": 0.000039999999999999996,
+            "expect": 9.072e-12,
+            "got": 9.251270612364079e-12,
+            "error": 1.792706123640789e-13,
+            "relError": 0.019760869969585416,
+            "allowed": 9.072e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, coss at 40 V"
+          }
+        ]
+      },
+      {
+        "id": "crss",
+        "quantity": "Reverse transfer capacitance vs drain-source voltage (1 V/us ramp: time in us = volts)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000011,
+            "expect": 1.974e-11,
+            "got": 1.8781054852804254e-11,
+            "error": -9.589451471957472e-13,
+            "relError": -0.04857878151954139,
+            "allowed": 1.9740000000000003e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 1.1 V"
+          },
+          {
+            "x": 0.000002,
+            "expect": 1.512e-11,
+            "got": 1.5869731929739346e-11,
+            "error": 7.497319297393477e-13,
+            "relError": 0.0495854450885812,
+            "allowed": 1.512e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 2 V"
+          },
+          {
+            "x": 0.0000049999999999999996,
+            "expect": 9.631e-12,
+            "got": 1.001286381133666e-11,
+            "error": 3.8186381133666006e-13,
+            "relError": 0.039649445679229574,
+            "allowed": 9.631e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 5 V"
+          },
+          {
+            "x": 0.000009999999999999999,
+            "expect": 6.686e-12,
+            "got": 6.456676632797508e-12,
+            "error": -2.293233672024923e-13,
+            "relError": -0.03429903787054925,
+            "allowed": 6.686000000000001e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 10 V"
+          },
+          {
+            "x": 0.000019999999999999998,
+            "expect": 4.551e-12,
+            "got": 4.35943713593235e-12,
+            "error": -1.9156286406765032e-13,
+            "relError": -0.042092477272610486,
+            "allowed": 4.551e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 20 V"
+          },
+          {
+            "x": 0.000024999999999999998,
+            "expect": 4.029e-12,
+            "got": 3.921215510916641e-12,
+            "error": -1.0778448908335893e-13,
+            "relError": -0.02675216904526159,
+            "allowed": 4.0290000000000003e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 25 V"
+          },
+          {
+            "x": 0.000039999999999999996,
+            "expect": 3.098e-12,
+            "got": 3.2570910173602e-12,
+            "error": 1.5909101736019992e-13,
+            "relError": 0.051352813867075506,
+            "allowed": 3.098e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 9, crss at 40 V"
+          }
+        ]
+      },
+      {
+        "id": "ton-max",
+        "quantity": "Turn-on: drain 90 % of the way down, edge at 10 ns",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3e-8,
+            "got": 1.1311350271582862e-8,
+            "error": -1.8688649728417133e-8,
+            "relError": -0.6229549909472378,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 table, max 20 ns"
+          }
+        ]
+      },
+      {
+        "id": "toff-max",
+        "quantity": "Turn-off: drain 90 % of the way up, edge at 10 ns",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3e-8,
+            "got": 1.7262618164034883e-8,
+            "error": -1.2737381835965114e-8,
+            "relError": -0.42457939453217053,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 table, max 20 ns"
+          }
+        ]
+      },
+      {
+        "id": "qg-10v",
+        "quantity": "Gate charge to reach 10 V at VDS = 25 V, 115 mA (1 mA gate drive: time in us = nC)",
+        "unit": "s",
+        "pass": false,
+        "points": [
+          {
+            "expect": 0.00000172,
+            "got": 6.898240805871421e-7,
+            "error": -0.000001030175919412858,
+            "relError": -0.5989394880307314,
+            "allowed": 3.44e-7,
+            "pass": false,
+            "from": "datasheet",
+            "where": "p5 Fig. 10, 115 mA"
+          }
+        ]
+      }
+    ],
+    "log": "id-vds-vgs3: ok\nid-vds-vgs4: ok\nid-vds-vgs5: ok\nid-vds-vgs6: ok\nid-vds-vgs7: ok\nid-vds-vgs8: ok\nid-vds-vgs9: ok\nid-vds-vgs10: ok\nid-vgs: ok\nrdson10-typ: ok\nrdson5-typ: ok\nvgsth: ok\ngfs: ok\nvsd: ok\nciss-2v: ok\nciss-25v: ok\nciss-40v: ok\ncoss: ok\ncrss: ok\nton-max: ok\ntoff-max: ok\nqg-10v: doAnalyses: TRAN:  Timestep too small; time = 1.05869e-06, timestep = 1.25e-21: trouble with node \"m.xdut.m1#body diode\""
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:48:01.613Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

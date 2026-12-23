@@ -1,0 +1,7 @@
+* 2N7002 N-channel MOSFET, fitted to the typical curves of onsemi's NDS7002A/D, Rev. 11, March 2025
+.subckt Q2N7002 d g s
+M1 d g s mmod
+.model mmod vdmos(nchan VTO=2.361 KP=0.4504 LAMBDA=5.06m MTRIODE=1.089 RD=25.7m
++ RS=0.852 KSUBTHRES=20.29m CGDMAX=36.2p CGDMIN=2.14p A=0.296 CGS=17.5p
++ CJO=26.9p VJ=0.941 M=0.398 IS=5.781e-12 N=1.248 RB=0.1171 TNOM=25)
+.ends Q2N7002
