@@ -1,0 +1,346 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf",
+      "Description": "P-channel MOSFET, -30 V, -4.0 A, SOT-23",
+      "Footprint": "",
+      "Reference": "Q",
+      "Value": "AO3401A"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.81,
+            "y": 0
+          },
+          {
+            "x": -2.667,
+            "y": 0
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.667,
+            "y": 1.905
+          },
+          {
+            "x": -2.667,
+            "y": -1.905
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": 2.159
+          },
+          {
+            "x": -2.032,
+            "y": 1.143
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": 0.508
+          },
+          {
+            "x": -2.032,
+            "y": -0.508
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": -1.143
+          },
+          {
+            "x": -2.032,
+            "y": -2.159
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": 1.651
+          },
+          {
+            "x": 1.27,
+            "y": 1.651
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": 1.651
+          },
+          {
+            "x": 0,
+            "y": 2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": -1.651
+          },
+          {
+            "x": 1.27,
+            "y": -1.651
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": -1.651
+          },
+          {
+            "x": 0,
+            "y": -2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -2.032,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": -1.651
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "outline",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -1.143,
+            "y": 0.381
+          },
+          {
+            "x": -0.381,
+            "y": 0
+          },
+          {
+            "x": -1.143,
+            "y": -0.381
+          },
+          {
+            "x": -1.143,
+            "y": 0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 1.651
+          },
+          {
+            "x": 1.27,
+            "y": 0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": -0.381
+          },
+          {
+            "x": 1.27,
+            "y": -1.651
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0.762,
+            "y": 0.381
+          },
+          {
+            "x": 1.778,
+            "y": 0.381
+          },
+          {
+            "x": 1.27,
+            "y": -0.381
+          },
+          {
+            "x": 0.762,
+            "y": 0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0.762,
+            "y": -0.381
+          },
+          {
+            "x": 1.778,
+            "y": -0.381
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:AO3401A",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -5.08,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 1.27,
+        "name": "G",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "S",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "D",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

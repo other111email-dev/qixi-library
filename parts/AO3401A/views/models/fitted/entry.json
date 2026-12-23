@@ -1,0 +1,603 @@
+{
+  "id": "model:shared-ao3401a:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: AO3401A",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-ao3401a",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "AO3401A 30V P-Channel MOSFET, https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf",
+    "revision": "3.1 (December 2023)"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "AO3401A",
+    "manufacturer": "Alpha & Omega Semiconductor",
+    "aliases": []
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "AO3401A",
+  "ports": [
+    "D",
+    "G",
+    "S"
+  ],
+  "pins": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+  },
+  "datasheet": {
+    "source": "AO3401A 30V P-Channel MOSFET, https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf",
+    "revision": "3.1 (December 2023)",
+    "pages": "2"
+  },
+  "method": "One ngspice power MOSFET (VDMOS). Its parameters were fitted by least squares in ngspice to typical values of the datasheet's table, 25 C.",
+  "numbers": [
+    {
+      "name": "vto",
+      "value": "-1.228",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS"
+    },
+    {
+      "name": "kp",
+      "value": "36.72",
+      "unit": "A/V^2",
+      "from": "FITTED",
+      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS"
+    },
+    {
+      "name": "rd",
+      "value": "0.0372",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS; then lowered by the 1 mOhm given to rs"
+    },
+    {
+      "name": "rs",
+      "value": "0.001",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "set by hand, not from the datasheet: the fit gave 1.7 uOhm, and with that ngspice often found no solution; 0.1 mOhm or more solved every case tried"
+    },
+    {
+      "name": "is",
+      "value": "1.763e-12",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "fitted to the typical VSD, one point, with n = 1 assumed"
+    },
+    {
+      "name": "rg",
+      "value": "7.8",
+      "unit": "Ohm",
+      "from": "datasheet",
+      "where": "p2 table, gate resistance, typ"
+    },
+    {
+      "name": "cgs",
+      "value": "5.903e-10",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "fitted together to the typical Ciss, Coss, Crss and total gate charge"
+    },
+    {
+      "name": "cgdmin",
+      "value": "3.846e-11",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "fitted together to the typical Ciss, Coss, Crss and total gate charge"
+    },
+    {
+      "name": "cgdmax",
+      "value": "6.783e-10",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "fitted together to the typical Ciss, Coss, Crss and total gate charge"
+    },
+    {
+      "name": "cjo",
+      "value": "1.145e-10",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "fitted together to the typical Ciss, Coss, Crss and total gate charge"
+    },
+    {
+      "name": "a",
+      "value": "1",
+      "from": "FITTED",
+      "where": "how fast the gate-drain capacitance changes with voltage: ngspice's default, not from the datasheet"
+    },
+    {
+      "name": "n, vj, m",
+      "value": "1, 0.75 V, 0.5",
+      "from": "FITTED",
+      "where": "usual silicon junction values, not from the datasheet"
+    }
+  ],
+  "checks": [
+    {
+      "id": "rds-10v",
+      "quantity": "Drain-source on-resistance at VGS = -10 V, ID = -4 A, 25 C, typical",
+      "unit": "Ohm",
+      "bench": "VG g 0 -10\nID d 0 4\nXDUT d g 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(d)/4"
+      },
+      "points": [
+        {
+          "expect": 0.041,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, RDS(ON), VGS = -10 V, ID = -4 A, typ"
+        }
+      ]
+    },
+    {
+      "id": "rds-4p5v",
+      "quantity": "Drain-source on-resistance at VGS = -4.5 V, ID = -3.5 A, 25 C, typical",
+      "unit": "Ohm",
+      "bench": "VG g 0 -4.5\nID d 0 3.5\nXDUT d g 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(d)/3.5"
+      },
+      "points": [
+        {
+          "expect": 0.047,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, RDS(ON), VGS = -4.5 V, ID = -3.5 A, typ"
+        }
+      ]
+    },
+    {
+      "id": "rds-2p5v",
+      "quantity": "Drain-source on-resistance at VGS = -2.5 V, ID = -2.5 A, 25 C, typical",
+      "unit": "Ohm",
+      "bench": "VG g 0 -2.5\nID d 0 2.5\nXDUT d g 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(d)/2.5"
+      },
+      "points": [
+        {
+          "expect": 0.06,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, RDS(ON), VGS = -2.5 V, ID = -2.5 A, typ"
+        }
+      ]
+    },
+    {
+      "id": "vth",
+      "quantity": "Gate threshold voltage, VDS = VGS, typical",
+      "unit": "V",
+      "bench": "ID d 0 0.00025\nXDUT d d 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(d)"
+      },
+      "points": [
+        {
+          "expect": 0.9,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, VGS(th), VDS = VGS, ID = -0.00025 A, typ (magnitude)"
+        }
+      ]
+    },
+    {
+      "id": "gfs",
+      "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical",
+      "unit": "S",
+      "bench": "VD d 0 -5\nVS s x 0\nIS 0 x 4\nCS x 0 1\nVG g 0 0 AC 1\nXDUT d g s {model}",
+      "analysis": "ac lin 1 1k 1k",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vs))"
+      },
+      "points": [
+        {
+          "expect": 17,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, gFS, typ"
+        }
+      ]
+    },
+    {
+      "id": "vsd",
+      "quantity": "Body diode forward voltage at IS = 1 A, VGS = 0, typical",
+      "unit": "V",
+      "bench": "IS 0 d 1\nXDUT d 0 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(d)"
+      },
+      "points": [
+        {
+          "expect": 0.7,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, VSD, typ (magnitude)"
+        }
+      ]
+    },
+    {
+      "id": "ciss",
+      "quantity": "Input capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+      "unit": "F",
+      "bench": "VD d 0 -15\nVG g 0 0 AC 1\nXDUT d g 0 {model}",
+      "analysis": "ac lin 1 1meg 1meg",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vg))/6283185"
+      },
+      "points": [
+        {
+          "expect": 6.45e-10,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, ciss, typ"
+        }
+      ]
+    },
+    {
+      "id": "coss",
+      "quantity": "Output capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+      "unit": "F",
+      "bench": "VD d 0 -15 AC 1\nVG g 0 0\nXDUT d g 0 {model}",
+      "analysis": "ac lin 1 1meg 1meg",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vd))/6283185"
+      },
+      "points": [
+        {
+          "expect": 8e-11,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, coss, typ"
+        }
+      ]
+    },
+    {
+      "id": "crss",
+      "quantity": "Reverse transfer capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+      "unit": "F",
+      "bench": "VD d 0 -15 AC 1\nVG g 0 0\nXDUT d g 0 {model}",
+      "analysis": "ac lin 1 1meg 1meg",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vg))/6283185"
+      },
+      "points": [
+        {
+          "expect": 5.5e-11,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, crss, typ"
+        }
+      ]
+    },
+    {
+      "id": "qg",
+      "quantity": "Total gate charge to VGS = -4.5 V, as the time a 1 mA gate current needs (1 us = 1 nC), typical",
+      "unit": "s",
+      "bench": "VDD dd 0 -15\nRL dd d 3.75\nIG g 0 PWL(0 0 1n 1m)\nRG g 0 1G\nXDUT d g 0 {model}",
+      "analysis": "tran 1n 0.0000175",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-v(g)",
+        "level": 4.5
+      },
+      "points": [
+        {
+          "expect": 0.000007,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p2 table, Qg, VGS = -4.5 V, VDS = -15 V, ID = -4 A, typ; the load is a resistor from VDS to the drain (our choice)"
+        }
+      ]
+    },
+    {
+      "id": "idss",
+      "quantity": "Drain current with the gate off, VDS = -30 V, the maximum allowed",
+      "unit": "A",
+      "bench": "VD d 0 -30\nXDUT d 0 0 {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vd)"
+      },
+      "points": [
+        {
+          "expect": 0.000001,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, IDSS, VDS = -30 V, VGS = 0, max"
+        }
+      ]
+    },
+    {
+      "id": "gfs-ref-2v",
+      "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical, with every node 2 V higher",
+      "unit": "S",
+      "bench": "VREF r 0 2\nVD d r -5\nVS s x 0\nIS r x 4\nCS x r 1\nVG g r 0 AC 1\nXDUT d g s {model}",
+      "analysis": "ac lin 1 1k 1k",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vs))"
+      },
+      "points": [
+        {
+          "expect": 17,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, gFS, typ; the 2 V shift is our test"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "25 C only, typical values: no temperature, no unit-to-unit spread. No breakdown, no reverse recovery of the body diode. RDS(on), threshold and gFS are matched at the table's points only; the datasheet's curves, Qgs, Qgd and switching times were not compared. Capacitances are matched at one voltage and total gate charge at one point.",
+  "aliases": [
+    "AO3401A"
+  ],
+  "validation": {
+    "at": "2026-12-23T17:16:45.576Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-47",
+    "modelHash": "402992b9895f74e7",
+    "pass": true,
+    "checks": [
+      {
+        "id": "rds-10v",
+        "quantity": "Drain-source on-resistance at VGS = -10 V, ID = -4 A, 25 C, typical",
+        "unit": "Ohm",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.041,
+            "got": 0.04130817026837026,
+            "error": 0.00030817026837026,
+            "relError": 0.007516348009030732,
+            "allowed": 0.00205,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, RDS(ON), VGS = -10 V, ID = -4 A, typ"
+          }
+        ]
+      },
+      {
+        "id": "rds-4p5v",
+        "quantity": "Drain-source on-resistance at VGS = -4.5 V, ID = -3.5 A, 25 C, typical",
+        "unit": "Ohm",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.047,
+            "got": 0.04656949680362001,
+            "error": -0.0004305031963799874,
+            "relError": -0.009159642476169945,
+            "allowed": 0.00235,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, RDS(ON), VGS = -4.5 V, ID = -3.5 A, typ"
+          }
+        ]
+      },
+      {
+        "id": "rds-2p5v",
+        "quantity": "Drain-source on-resistance at VGS = -2.5 V, ID = -2.5 A, 25 C, typical",
+        "unit": "Ohm",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.06,
+            "got": 0.06012516734872462,
+            "error": 0.00012516734872462104,
+            "relError": 0.002086122478743684,
+            "allowed": 0.003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, RDS(ON), VGS = -2.5 V, ID = -2.5 A, typ"
+          }
+        ]
+      },
+      {
+        "id": "vth",
+        "quantity": "Gate threshold voltage, VDS = VGS, typical",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.9,
+            "got": 0.8998982620062205,
+            "error": -0.00010173799377954929,
+            "relError": -0.00011304221531061032,
+            "allowed": 0.045000000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, VGS(th), VDS = VGS, ID = -0.00025 A, typ (magnitude)"
+          }
+        ]
+      },
+      {
+        "id": "gfs",
+        "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "expect": 17,
+            "got": 16.69489566279875,
+            "error": -0.3051043372012501,
+            "relError": -0.017947313953014712,
+            "allowed": 0.8500000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, gFS, typ"
+          }
+        ]
+      },
+      {
+        "id": "vsd",
+        "quantity": "Body diode forward voltage at IS = 1 A, VGS = 0, typical",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.7,
+            "got": 0.7000081002934686,
+            "error": 0.000008100293468649156,
+            "relError": 0.000011571847812355937,
+            "allowed": 0.034999999999999996,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, VSD, typ (magnitude)"
+          }
+        ]
+      },
+      {
+        "id": "ciss",
+        "quantity": "Input capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 6.45e-10,
+            "got": 6.45005444155793e-10,
+            "error": 5.444155792969182e-15,
+            "relError": 0.000008440551617006483,
+            "allowed": 3.2250000000000005e-11,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, ciss, typ"
+          }
+        ]
+      },
+      {
+        "id": "coss",
+        "quantity": "Output capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 8e-11,
+            "got": 8.000940633643197e-11,
+            "error": 9.406336431972871e-15,
+            "relError": 0.0001175792053996609,
+            "allowed": 4e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, coss, typ"
+          }
+        ]
+      },
+      {
+        "id": "crss",
+        "quantity": "Reverse transfer capacitance at VDS = -15 V, VGS = 0, 1 MHz, typical",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 5.5e-11,
+            "got": 5.500050246256488e-11,
+            "error": 5.02462564884055e-16,
+            "relError": 0.00000913568299789191,
+            "allowed": 2.75e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, crss, typ"
+          }
+        ]
+      },
+      {
+        "id": "qg",
+        "quantity": "Total gate charge to VGS = -4.5 V, as the time a 1 mA gate current needs (1 us = 1 nC), typical",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000007,
+            "got": 0.00000699473054544096,
+            "error": -5.269454559040182e-9,
+            "relError": -0.000752779222720026,
+            "allowed": 7.000000000000001e-7,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, Qg, VGS = -4.5 V, VDS = -15 V, ID = -4 A, typ; the load is a resistor from VDS to the drain (our choice)"
+          }
+        ]
+      },
+      {
+        "id": "idss",
+        "quantity": "Drain current with the gate off, VDS = -30 V, the maximum allowed",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000001,
+            "got": 3.569766704458743e-11,
+            "error": -9.999643023329554e-7,
+            "relError": -0.9999643023329554,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, IDSS, VDS = -30 V, VGS = 0, max"
+          }
+        ]
+      },
+      {
+        "id": "gfs-ref-2v",
+        "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical, with every node 2 V higher",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "expect": 17,
+            "got": 16.69489566279851,
+            "error": -0.30510433720149166,
+            "relError": -0.017947313953028923,
+            "allowed": 0.8500000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, gFS, typ; the 2 V shift is our test"
+          }
+        ]
+      }
+    ],
+    "log": "rds-10v: ok\nrds-4p5v: ok\nrds-2p5v: ok\nvth: ok\ngfs: ok\nvsd: ok\nciss: ok\ncoss: ok\ncrss: ok\nqg: ok\nidss: ok\ngfs-ref-2v: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:54:44.633Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
