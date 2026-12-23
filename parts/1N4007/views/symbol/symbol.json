@@ -1,0 +1,97 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "",
+      "Description": "General-purpose rectifier, 1000 V, 1 A, DO-41 (Vishay 1N4007-E3/54)",
+      "Footprint": "",
+      "Reference": "D",
+      "Value": "1N4007"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "outline",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -1.27,
+            "y": 1.524
+          },
+          {
+            "x": 1.27,
+            "y": 0
+          },
+          {
+            "x": -1.27,
+            "y": -1.524
+          },
+          {
+            "x": -1.27,
+            "y": 1.524
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 1.27,
+            "y": 1.524
+          },
+          {
+            "x": 1.27,
+            "y": -1.524
+          }
+        ],
+        "unit": 1,
+        "width": 0.381
+      }
+    ],
+    "libId": "shared:1N4007",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0
+    },
+    "pinNumbersHidden": true,
+    "pins": [
+      {
+        "angle": 180,
+        "at": {
+          "x": 3.81,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "K",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -3.81,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "A",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

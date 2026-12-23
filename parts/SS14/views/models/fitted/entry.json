@@ -1,0 +1,890 @@
+{
+  "id": "model:shared-ss14:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: SS14-E3/61T",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-ss14",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "Vishay document 88746, SS12 to SS16 (https://www.vishay.com/docs/88746/ss12.pdf)",
+    "revision": "23-Apr-2020"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "SS14-E3/61T",
+    "manufacturer": "Vishay",
+    "aliases": [
+      "SS14"
+    ]
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "QSS14",
+  "ports": [
+    "a",
+    "k"
+  ],
+  "pins": {
+    "1": "k",
+    "2": "a"
+  },
+  "datasheet": {
+    "source": "Vishay document 88746, SS12 to SS16 (https://www.vishay.com/docs/88746/ss12.pdf)",
+    "revision": "23-Apr-2020",
+    "pages": "1-4"
+  },
+  "method": "IS, N and RS fitted by least squares (scipy, robust loss) to Fig. 3 at 25 degC from 11 mA to 10 A; EG set from the 150 degC curve at 0.1 A; CJO, VJ and M fitted to Fig. 5; the leakage resistor chosen to follow Fig. 4 at 25 degC. All points were read by code from the PDF's vector curves.",
+  "numbers": [
+    {
+      "name": "IS",
+      "value": "1.284u",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "p3 Fig. 3, 25 degC"
+    },
+    {
+      "name": "N",
+      "value": "1.0985",
+      "from": "FITTED",
+      "where": "p3 Fig. 3, 25 degC"
+    },
+    {
+      "name": "RS",
+      "value": "48.7m",
+      "unit": "ohm",
+      "from": "FITTED",
+      "where": "p3 Fig. 3, 25 degC"
+    },
+    {
+      "name": "EG",
+      "value": "0.681",
+      "unit": "eV",
+      "from": "FITTED",
+      "where": "p3 Fig. 3, 150 degC at 0.1 A"
+    },
+    {
+      "name": "XTI",
+      "value": "2",
+      "from": "FITTED",
+      "where": "chosen, held while EG was set"
+    },
+    {
+      "name": "CJO",
+      "value": "288p",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "p3 Fig. 5"
+    },
+    {
+      "name": "VJ",
+      "value": "0.745",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "p3 Fig. 5"
+    },
+    {
+      "name": "M",
+      "value": "0.502",
+      "from": "FITTED",
+      "where": "p3 Fig. 5"
+    },
+    {
+      "name": "R1",
+      "value": "3.5Meg",
+      "unit": "ohm",
+      "from": "FITTED",
+      "where": "p3 Fig. 4, 25 degC"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vf-25c",
+      "quantity": "Forward voltage vs current at 25 degC",
+      "unit": "V",
+      "bench": "I1 0 a DC 1\nXDUT a 0 {model}\n.options temp=25",
+      "analysis": "dc I1 1m 10.001 1m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)"
+      },
+      "points": [
+        {
+          "x": "0.011",
+          "expect": 0.2577,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "0.02",
+          "expect": 0.2749,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "0.05",
+          "expect": 0.3013,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "0.1",
+          "expect": 0.3213,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.3446,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.3852,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "1",
+          "expect": 0.4283,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "2",
+          "expect": 0.497,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "3",
+          "expect": 0.5715,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "5",
+          "expect": 0.6709,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "7",
+          "expect": 0.7791,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        },
+        {
+          "x": "10",
+          "expect": 0.9321,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+        }
+      ]
+    },
+    {
+      "id": "vf-150c",
+      "quantity": "Forward voltage vs current at 150 degC",
+      "unit": "V",
+      "bench": "I1 0 a DC 1\nXDUT a 0 {model}\n.options temp=150",
+      "analysis": "dc I1 1m 10.001 1m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)"
+      },
+      "points": [
+        {
+          "x": "0.011",
+          "expect": 0.0613,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "0.02",
+          "expect": 0.0839,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "0.05",
+          "expect": 0.1187,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "0.1",
+          "expect": 0.145,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.1799,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.2402,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        },
+        {
+          "x": "1",
+          "expect": 0.3082,
+          "abs": 0.04,
+          "from": "datasheet",
+          "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+        }
+      ]
+    },
+    {
+      "id": "vf-max",
+      "quantity": "Forward voltage at 1 A, limit",
+      "unit": "V",
+      "bench": "I1 0 a DC 1\nXDUT a 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)"
+      },
+      "points": [
+        {
+          "expect": 0.5,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, VF max"
+        }
+      ]
+    },
+    {
+      "id": "cj",
+      "quantity": "Junction capacitance vs reverse voltage (100 V/us ramp: time in us = volts / 100)",
+      "unit": "F",
+      "bench": "V1 k 0 pwl(0 0 0.4u 40)\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "tran 0.1n 0.4u",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)/1e8"
+      },
+      "points": [
+        {
+          "x": "0.0012u",
+          "expect": 2.744e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 0.12 V"
+        },
+        {
+          "x": "0.002u",
+          "expect": 2.565e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 0.2 V"
+        },
+        {
+          "x": "0.005u",
+          "expect": 2.167e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 0.5 V"
+        },
+        {
+          "x": "0.01u",
+          "expect": 1.827e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 1 V"
+        },
+        {
+          "x": "0.02u",
+          "expect": 1.48e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 2 V"
+        },
+        {
+          "x": "0.04u",
+          "expect": 1.155e-10,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 4 V"
+        },
+        {
+          "x": "0.1u",
+          "expect": 7.82e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 10 V"
+        },
+        {
+          "x": "0.2u",
+          "expect": 5.52e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 20 V"
+        },
+        {
+          "x": "0.38u",
+          "expect": 3.82e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, solid curve at 38 V"
+        }
+      ]
+    },
+    {
+      "id": "ir-25c",
+      "quantity": "Reverse current vs reverse voltage",
+      "unit": "A",
+      "bench": "V1 k 0 0\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "dc V1 0 40 0.1",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "x": "4.4",
+          "expect": 0.00000246,
+          "rel": 0.35,
+          "from": "datasheet",
+          "where": "p3 Fig. 4, solid 25 degC curve, 11 % of 40 V"
+        },
+        {
+          "x": "10",
+          "expect": 0.00000322,
+          "rel": 0.35,
+          "from": "datasheet",
+          "where": "p3 Fig. 4, solid 25 degC curve, 25 % of 40 V"
+        },
+        {
+          "x": "20",
+          "expect": 0.00000527,
+          "rel": 0.35,
+          "from": "datasheet",
+          "where": "p3 Fig. 4, solid 25 degC curve, 50 % of 40 V"
+        },
+        {
+          "x": "30",
+          "expect": 0.00000911,
+          "rel": 0.35,
+          "from": "datasheet",
+          "where": "p3 Fig. 4, solid 25 degC curve, 75 % of 40 V"
+        },
+        {
+          "x": "38",
+          "expect": 0.0000166,
+          "rel": 0.35,
+          "from": "datasheet",
+          "where": "p3 Fig. 4, solid 25 degC curve, 95 % of 40 V"
+        }
+      ]
+    },
+    {
+      "id": "ir-max",
+      "quantity": "Reverse current at 40 V, limit",
+      "unit": "A",
+      "bench": "V1 k 0 40\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.0002,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, IR max at 25 degC"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical part. Leakage right at 25 degC only: at 20 V the model gives 0.06 mA at 75 degC and 3.0 mA at 150 degC, where Fig. 4 reads 0.17 mA and 9.5 mA. Forward voltage above 1 A reads low when hot; not checked at -40 degC. No breakdown, no self-heating, no unit-to-unit spread.",
+  "aliases": [
+    "SS14-E3/61T",
+    "SS14"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:37:41.589Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "27b7441b7bd73f1d",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vf-25c",
+        "quantity": "Forward voltage vs current at 25 degC",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.011,
+            "expect": 0.2577,
+            "got": 0.2561210289650257,
+            "error": -0.0015789710349742858,
+            "relError": -0.006127167384455902,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.2749,
+            "got": 0.2734295302869749,
+            "error": -0.0014704697130250577,
+            "relError": -0.0053491077228994465,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.3013,
+            "got": 0.3007501359979165,
+            "error": -0.000549864002083511,
+            "relError": -0.0018249717958297744,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 0.1,
+            "expect": 0.3213,
+            "got": 0.322747686395327,
+            "error": 0.0014476863953270525,
+            "relError": 0.004505715516112831,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.3446,
+            "got": 0.3471804096619547,
+            "error": 0.0025804096619546635,
+            "relError": 0.007488130185591014,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.3852,
+            "got": 0.3876510458737946,
+            "error": 0.002451045873794633,
+            "relError": 0.006363047439757614,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 1,
+            "expect": 0.4283,
+            "got": 0.43156390470448697,
+            "error": 0.003263904704486953,
+            "relError": 0.007620604026352913,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 2,
+            "expect": 0.497,
+            "got": 0.49982678000882663,
+            "error": 0.002826780008826635,
+            "relError": 0.00568768613446003,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 3,
+            "expect": 0.5715,
+            "got": 0.5599703323995061,
+            "error": -0.011529667600493898,
+            "relError": -0.020174396501301657,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 5,
+            "expect": 0.6709,
+            "got": 0.6717875054296418,
+            "error": 0.0008875054296417773,
+            "relError": 0.001322857996186879,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 7,
+            "expect": 0.7791,
+            "got": 0.7786838550928357,
+            "error": -0.0004161449071643508,
+            "relError": -0.0005341354218513038,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          },
+          {
+            "x": 10,
+            "expect": 0.9321,
+            "got": 0.9348503913837496,
+            "error": 0.002750391383749551,
+            "relError": 0.0029507471127020175,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 25 degC"
+          }
+        ]
+      },
+      {
+        "id": "vf-150c",
+        "quantity": "Forward voltage vs current at 150 degC",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.011,
+            "expect": 0.0613,
+            "got": 0.06196126136048196,
+            "error": 0.00066126136048196,
+            "relError": 0.010787297887144536,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.0839,
+            "got": 0.08225431084737361,
+            "error": -0.0016456891526263895,
+            "relError": -0.01961488858911072,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.1187,
+            "got": 0.11712752130990077,
+            "error": -0.00157247869009923,
+            "relError": -0.013247503707659898,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 0.1,
+            "expect": 0.145,
+            "got": 0.14616738311399585,
+            "error": 0.0011673831139958624,
+            "relError": 0.008050918027557672,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.1799,
+            "got": 0.17820931300788567,
+            "error": -0.001690686992114332,
+            "relError": -0.00939792658206966,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.2402,
+            "got": 0.22916231474535054,
+            "error": -0.01103768525464946,
+            "relError": -0.04595206184283705,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          },
+          {
+            "x": 1,
+            "expect": 0.3082,
+            "got": 0.2811563005613143,
+            "error": -0.027043699438685675,
+            "relError": -0.08774724022935003,
+            "allowed": 0.04,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 3, solid curve, TJ = 150 degC"
+          }
+        ]
+      },
+      {
+        "id": "vf-max",
+        "quantity": "Forward voltage at 1 A, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.5,
+            "got": 0.4315640249387992,
+            "error": -0.0684359750612008,
+            "relError": -0.1368719501224016,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, VF max"
+          }
+        ]
+      },
+      {
+        "id": "cj",
+        "quantity": "Junction capacitance vs reverse voltage (100 V/us ramp: time in us = volts / 100)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 1.1999999999999998e-9,
+            "expect": 2.744e-10,
+            "got": 2.6761635860125136e-10,
+            "error": -6.783641398748647e-12,
+            "relError": -0.02472172521409857,
+            "allowed": 1.6464e-11,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 0.12 V"
+          },
+          {
+            "x": 2e-9,
+            "expect": 2.565e-10,
+            "got": 2.5594566629101723e-10,
+            "error": -5.543337089827596e-13,
+            "relError": -0.0021611450642602713,
+            "allowed": 1.5389999999999998e-11,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 0.2 V"
+          },
+          {
+            "x": 5e-9,
+            "expect": 2.167e-10,
+            "got": 2.2276582150611918e-10,
+            "error": 6.065821506119165e-12,
+            "relError": 0.027991792829345476,
+            "allowed": 1.3002e-11,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 0.5 V"
+          },
+          {
+            "x": 1e-8,
+            "expect": 1.827e-10,
+            "got": 1.8797452866718995e-10,
+            "error": 5.274528667189951e-12,
+            "relError": 0.0288698887093046,
+            "allowed": 1.0962e-11,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 1 V"
+          },
+          {
+            "x": 2e-8,
+            "expect": 1.48e-10,
+            "got": 1.4970504248534526e-10,
+            "error": 1.7050424853452587e-12,
+            "relError": 0.01152055733341391,
+            "allowed": 8.88e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 2 V"
+          },
+          {
+            "x": 4e-8,
+            "expect": 1.155e-10,
+            "got": 1.1373338368738419e-10,
+            "error": -1.7666163126158088e-12,
+            "relError": -0.015295379330007002,
+            "allowed": 6.93e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 4 V"
+          },
+          {
+            "x": 1e-7,
+            "expect": 7.82e-11,
+            "got": 7.547490623313154e-11,
+            "error": -2.7250937668684614e-12,
+            "relError": -0.03484774637939209,
+            "allowed": 4.692e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 10 V"
+          },
+          {
+            "x": 2e-7,
+            "expect": 5.52e-11,
+            "got": 5.4286291313672587e-11,
+            "error": -9.13708686327414e-13,
+            "relError": -0.016552693592887933,
+            "allowed": 3.312e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 20 V"
+          },
+          {
+            "x": 3.7999999999999996e-7,
+            "expect": 3.82e-11,
+            "got": 3.974308805581279e-11,
+            "error": 1.5430880558127914e-12,
+            "relError": 0.04039497528305736,
+            "allowed": 2.292e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, solid curve at 38 V"
+          }
+        ]
+      },
+      {
+        "id": "ir-25c",
+        "quantity": "Reverse current vs reverse voltage",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 4.4,
+            "expect": 0.00000246,
+            "got": 0.00000254114680161993,
+            "error": 8.114680161992965e-8,
+            "relError": 0.03298650472354864,
+            "allowed": 8.61e-7,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4, solid 25 degC curve, 11 % of 40 V"
+          },
+          {
+            "x": 10,
+            "expect": 0.00000322,
+            "got": 0.000004141152818339536,
+            "error": 9.211528183395356e-7,
+            "relError": 0.28607230383215393,
+            "allowed": 0.000001127,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4, solid 25 degC curve, 25 % of 40 V"
+          },
+          {
+            "x": 20,
+            "expect": 0.00000527,
+            "got": 0.000006998305709435244,
+            "error": 0.000001728305709435244,
+            "relError": 0.32795174752091916,
+            "allowed": 0.0000018445,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4, solid 25 degC curve, 50 % of 40 V"
+          },
+          {
+            "x": 30,
+            "expect": 0.00000911,
+            "got": 0.00000985545856999135,
+            "error": 7.454585699913503e-7,
+            "relError": 0.08182860263351815,
+            "allowed": 0.0000031884999999999996,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4, solid 25 degC curve, 75 % of 40 V"
+          },
+          {
+            "x": 38,
+            "expect": 0.0000166,
+            "got": 0.000012141180856435631,
+            "error": -0.000004458819143564369,
+            "relError": -0.26860356286532344,
+            "allowed": 0.0000058099999999999994,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4, solid 25 degC curve, 95 % of 40 V"
+          }
+        ]
+      },
+      {
+        "id": "ir-max",
+        "quantity": "Reverse current at 40 V, limit",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0002,
+            "got": 0.00001271261142796506,
+            "error": -0.00018728738857203494,
+            "relError": -0.9364369428601746,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, IR max at 25 degC"
+          }
+        ]
+      }
+    ],
+    "log": "vf-25c: ok\nvf-150c: ok\nvf-max: ok\ncj: ok\nir-25c: ok\nir-max: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:37:41.591Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

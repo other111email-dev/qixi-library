@@ -1,0 +1,9 @@
+collector_current [mA],collector_emitter_saturation_voltage [V]
+1.1,0.04207
+2,0.04306
+5,0.04587
+10,0.05065
+20,0.06066
+50,0.09209
+100,0.149
+190,0.2668

@@ -1,0 +1,2380 @@
+{
+  "id": "model:shared-2n3906:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: 2N3906BU",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-2n3906",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "onsemi (Fairchild) 2N3906 / MMBT3906 / PZT3906 (https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf)",
+    "revision": "Rev. 1.2.2, April 2014"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "2N3906BU",
+    "manufacturer": "onsemi",
+    "aliases": [
+      "2N3906"
+    ]
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "Q2N3906",
+  "ports": [
+    "c",
+    "b",
+    "e"
+  ],
+  "pins": {
+    "1": "e",
+    "2": "b",
+    "3": "c"
+  },
+  "datasheet": {
+    "source": "onsemi (Fairchild) 2N3906 / MMBT3906 / PZT3906 (https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf)",
+    "revision": "Rev. 1.2.2, April 2014",
+    "pages": "2-9"
+  },
+  "method": "The DC parameters were fitted together (scipy least squares around ngspice) to Figs. 1 to 4 at 25 degC, from 0.11 to 190 mA; VAF was chosen from the output admittance (Fig. 14); EG and XTB from Figs. 1 and 4 at -40 and 125 degC; the capacitances from Fig. 6; TF just above the fT minimum; TR from the storage time in Fig. 9. This datasheet shows no switching circuit, so the checks use the one in onsemi's 2N3904 datasheet with the polarity reversed and a stand-in clamp diode. The curves were read by code from the PDF's vector drawing.",
+  "numbers": [
+    {
+      "name": "IS",
+      "value": "16.5f",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "NF",
+      "value": "1.037",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "BF",
+      "value": "171.6",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "ISE",
+      "value": "26.3f",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "NE",
+      "value": "1.42",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "IKF",
+      "value": "0.1367",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "VAF",
+      "value": "33",
+      "from": "FITTED",
+      "where": "p7 Fig. 14"
+    },
+    {
+      "name": "RB",
+      "value": "4.87",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "RE",
+      "value": "0.18",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "RC",
+      "value": "0.868",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "BR",
+      "value": "25.3",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 to 4 at 25 degC"
+    },
+    {
+      "name": "EG",
+      "value": "1.13",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 and 4 at -40 and 125 degC"
+    },
+    {
+      "name": "XTB",
+      "value": "1.4",
+      "from": "FITTED",
+      "where": "p5 Figs. 1 and 4 at -40 and 125 degC"
+    },
+    {
+      "name": "CJE",
+      "value": "7.95p",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cibo"
+    },
+    {
+      "name": "VJE",
+      "value": "0.812",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cibo"
+    },
+    {
+      "name": "MJE",
+      "value": "0.384",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cibo"
+    },
+    {
+      "name": "CJC",
+      "value": "9.78p",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cobo"
+    },
+    {
+      "name": "VJC",
+      "value": "0.496",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cobo"
+    },
+    {
+      "name": "MJC",
+      "value": "0.483",
+      "from": "FITTED",
+      "where": "p5 Fig. 6, Cobo"
+    },
+    {
+      "name": "TF",
+      "value": "0.55n",
+      "from": "FITTED",
+      "where": "p4 table, set just above the fT minimum of 250 MHz (no typical value given)"
+    },
+    {
+      "name": "TR",
+      "value": "7.2n",
+      "from": "FITTED",
+      "where": "p6 Fig. 9, ts = 110 ns at 10 mA"
+    }
+  ],
+  "checks": [
+    {
+      "id": "hfe-25c",
+      "quantity": "DC current gain vs collector current at VCE = -1 V, 25 degC (emitter current swept; the collector current is within 2 % of it)",
+      "unit": "",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=25",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vc)/i(vb)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 109.7,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 114.1,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 121,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 126.1,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 131.3,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 136.8,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 138.2,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 134.8,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "50m",
+          "expect": 118.3,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        },
+        {
+          "x": "95m",
+          "expect": 90.79,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 25 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "hfe-m40c",
+      "quantity": "DC current gain vs collector current at VCE = -1 V, -40 degC (emitter current swept; the collector current is within 2 % of it)",
+      "unit": "",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=-40",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vc)/i(vb)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 69.84,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 73.02,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 77.89,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 81.58,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 85.26,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 89.21,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 90.53,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 88.62,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        },
+        {
+          "x": "50m",
+          "expect": 79.47,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = -40 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "hfe-125c",
+      "quantity": "DC current gain vs collector current at VCE = -1 V, 125 degC (emitter current swept; the collector current is within 2 % of it)",
+      "unit": "",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=125",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vc)/i(vb)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 187.9,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 191.9,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 198.1,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 202.8,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 207.2,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 211.7,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 211.4,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 204.4,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        },
+        {
+          "x": "50m",
+          "expect": 163.5,
+          "rel": 0.2,
+          "from": "datasheet",
+          "where": "p5 Fig. 1, TJ = 125 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "vbe-25c",
+      "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, 25 degC (magnitude; emitter current swept)",
+      "unit": "V",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=25",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(e)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 0.603,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 0.6187,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 0.6428,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 0.6616,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 0.6803,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 0.705,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 0.7262,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 0.7493,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        },
+        {
+          "x": "24m",
+          "expect": 0.7554,
+          "abs": 0.01,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 25 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "vbe-m40c",
+      "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, -40 degC (magnitude; emitter current swept)",
+      "unit": "V",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=-40",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(e)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 0.7493,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 0.7615,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 0.7803,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 0.7944,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 0.8091,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 0.8284,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 0.8449,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 0.8627,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        },
+        {
+          "x": "24m",
+          "expect": 0.8674,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = -40 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "vbe-125c",
+      "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, 125 degC (magnitude; emitter current swept)",
+      "unit": "V",
+      "bench": "I1 0 e DC 1m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=125",
+      "analysis": "dc I1 0.05m 100m 0.05m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(e)"
+      },
+      "points": [
+        {
+          "x": "0.11m",
+          "expect": 0.3864,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "0.2m",
+          "expect": 0.4073,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "0.5m",
+          "expect": 0.4395,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "1m",
+          "expect": 0.463,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 0.4882,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 0.5216,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 0.5487,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 0.5798,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        },
+        {
+          "x": "24m",
+          "expect": 0.588,
+          "abs": 0.02,
+          "from": "datasheet",
+          "where": "p5 Fig. 4, TJ = 125 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "vcesat-25c",
+      "quantity": "Collector-emitter saturation voltage at IC = 10 IB vs collector current, from 1 mA (magnitude)",
+      "unit": "V",
+      "bench": "I1 x 0 DC 1m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "dc I1 0.1m 200m 0.1m",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(c)"
+      },
+      "points": [
+        {
+          "x": "1.1m",
+          "expect": 0.04207,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 0.04306,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 0.04587,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 0.05065,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 0.06066,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "50m",
+          "expect": 0.09209,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "100m",
+          "expect": 0.149,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        },
+        {
+          "x": "190m",
+          "expect": 0.2668,
+          "abs": 0.015,
+          "from": "datasheet",
+          "where": "p5 Fig. 2, 25 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "vbesat-25c",
+      "quantity": "Base-emitter saturation voltage at IC = 10 IB vs collector current (magnitude)",
+      "unit": "V",
+      "bench": "I1 x 0 DC 1m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "dc I1 0.1m 200m 0.1m",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(b)"
+      },
+      "points": [
+        {
+          "x": "1.1m",
+          "expect": 0.6782,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "2m",
+          "expect": 0.7011,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "5m",
+          "expect": 0.7363,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "10m",
+          "expect": 0.7675,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "20m",
+          "expect": 0.8024,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "50m",
+          "expect": 0.8556,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "100m",
+          "expect": 0.9035,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        },
+        {
+          "x": "190m",
+          "expect": 0.9652,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p5 Fig. 3, 25 degC curve"
+        }
+      ]
+    },
+    {
+      "id": "hfe-10ma-min",
+      "quantity": "DC current gain at 10 mA, 1 V, lower limit",
+      "unit": "",
+      "bench": "I1 0 e DC 10m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vc)/i(vb)"
+      },
+      "points": [
+        {
+          "expect": 100,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p4 table, hFE min"
+        }
+      ]
+    },
+    {
+      "id": "hfe-10ma-max",
+      "quantity": "DC current gain at 10 mA, 1 V, upper limit",
+      "unit": "",
+      "bench": "I1 0 e DC 10m\nVB b 0 0\nE1 x 0 e 0 1\nVC c x -1\nXDUT c b e {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vc)/i(vb)"
+      },
+      "points": [
+        {
+          "expect": 300,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table, hFE max"
+        }
+      ]
+    },
+    {
+      "id": "vcesat-10ma",
+      "quantity": "VCE(sat) at 10 mA / 1 mA, limit",
+      "unit": "V",
+      "bench": "I1 x 0 DC 10m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(c)"
+      },
+      "points": [
+        {
+          "expect": 0.25,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table"
+        }
+      ]
+    },
+    {
+      "id": "vcesat-50ma",
+      "quantity": "VCE(sat) at 50 mA / 5 mA, limit",
+      "unit": "V",
+      "bench": "I1 x 0 DC 50m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(c)"
+      },
+      "points": [
+        {
+          "expect": 0.4,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table"
+        }
+      ]
+    },
+    {
+      "id": "vbesat-10ma",
+      "quantity": "VBE(sat) at 10 mA / 1 mA, limit",
+      "unit": "V",
+      "bench": "I1 x 0 DC 10m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(b)"
+      },
+      "points": [
+        {
+          "expect": 0.85,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table"
+        }
+      ]
+    },
+    {
+      "id": "vbesat-50ma",
+      "quantity": "VBE(sat) at 50 mA / 5 mA, limit",
+      "unit": "V",
+      "bench": "I1 x 0 DC 50m\nVM x c 0\nF1 0 b VM 0.1\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-v(b)"
+      },
+      "points": [
+        {
+          "expect": 0.95,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table"
+        }
+      ]
+    },
+    {
+      "id": "cobo",
+      "quantity": "Output capacitance vs collector-base voltage (1 V/us ramp: time in us = volts)",
+      "unit": "F",
+      "bench": "V1 c 0 pwl(0 0 40u -40)\nRE e 0 1G\nXDUT c 0 e {model}\n.options temp=25",
+      "analysis": "tran 10n 40u",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)/1e6"
+      },
+      "points": [
+        {
+          "x": "0.12u",
+          "expect": 8.86e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 0.12 V"
+        },
+        {
+          "x": "0.2u",
+          "expect": 8.27e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 0.2 V"
+        },
+        {
+          "x": "0.5u",
+          "expect": 6.96e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 0.5 V"
+        },
+        {
+          "x": "1u",
+          "expect": 5.7e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 1 V"
+        },
+        {
+          "x": "2u",
+          "expect": 4.54e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 2 V"
+        },
+        {
+          "x": "4.5u",
+          "expect": 3.19e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 4.5 V"
+        },
+        {
+          "x": "9.5u",
+          "expect": 2.29e-12,
+          "rel": 0.08,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cobo at 9.5 V"
+        }
+      ]
+    },
+    {
+      "id": "cibo",
+      "quantity": "Input capacitance vs emitter-base voltage (1 V/us ramp: time in us = volts)",
+      "unit": "F",
+      "bench": "V1 e 0 pwl(0 0 10u -10)\nRC c 0 1G\nXDUT c 0 e {model}\n.options temp=25",
+      "analysis": "tran 5n 10u",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v1)/1e6"
+      },
+      "points": [
+        {
+          "x": "0.12u",
+          "expect": 7.59e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 0.12 V"
+        },
+        {
+          "x": "0.2u",
+          "expect": 7.28e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 0.2 V"
+        },
+        {
+          "x": "0.5u",
+          "expect": 6.56e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 0.5 V"
+        },
+        {
+          "x": "1u",
+          "expect": 5.84e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 1 V"
+        },
+        {
+          "x": "2u",
+          "expect": 4.97e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 2 V"
+        },
+        {
+          "x": "4.5u",
+          "expect": 3.85e-12,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5 Fig. 6, Cibo at 4.5 V"
+        }
+      ]
+    },
+    {
+      "id": "hoe-2ma",
+      "quantity": "Output admittance at VCE = -10 V, IC = -2 mA",
+      "unit": "S",
+      "bench": "I1 b 0 DC 11.429u\nVC c 0 -10\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "dc VC -5 -15 -0.1",
+      "measure": {
+        "kind": "at",
+        "vector": "-deriv(i(vc))/i(vc)*0.002"
+      },
+      "points": [
+        {
+          "x": "-10",
+          "expect": 0.0000459,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p7 Fig. 14 at 2 mA (typical, 1 kHz)"
+        }
+      ]
+    },
+    {
+      "id": "hoe-5ma",
+      "quantity": "Output admittance at VCE = -10 V, IC = -5 mA",
+      "unit": "S",
+      "bench": "I1 b 0 DC 28.571u\nVC c 0 -10\nXDUT c b 0 {model}\n.options temp=25",
+      "analysis": "dc VC -5 -15 -0.1",
+      "measure": {
+        "kind": "at",
+        "vector": "-deriv(i(vc))/i(vc)*0.005"
+      },
+      "points": [
+        {
+          "x": "-10",
+          "expect": 0.0000982,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p7 Fig. 14 at 5 mA (typical, 1 kHz)"
+        }
+      ]
+    },
+    {
+      "id": "ft-min",
+      "quantity": "Current gain at 100 MHz, 10 mA, 20 V (fT / 100 MHz), limit",
+      "unit": "",
+      "bench": "I1 0 e DC 10m AC 1\nVB b 0 0\nVC c 0 -20\nXDUT c b e {model}\n.options temp=25",
+      "analysis": "ac lin 1 100Meg 100Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "abs(i(vc))/abs(i(vb))"
+      },
+      "points": [
+        {
+          "expect": 2.5,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p4 table, fT min"
+        }
+      ]
+    },
+    {
+      "id": "t-on-max",
+      "quantity": "Turn-on: collector 90 % of the way down, input edge at 10 ns, limit td + tr",
+      "unit": "s",
+      "bench": "V1 in 0 pulse(0.5 -10.6 10n 1n 1n 50u)\nR1 in b 10k\nXDUT c b 0 {model}\nR2 v c 275\nVCC v 0 -3\nC1 c 0 4p\n.options temp=25",
+      "analysis": "tran 0.2n 1u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-v(c)",
+        "level": 0.345
+      },
+      "points": [
+        {
+          "expect": 8e-8,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table, td max 35 ns + tr max 35 ns"
+        }
+      ]
+    },
+    {
+      "id": "ts-typ",
+      "quantity": "Storage: collector 10 % of the way up, input edge at 10 ns, typical",
+      "unit": "s",
+      "bench": "V1 in 0 pulse(-10.9 9.1 10n 1n 1n 50u)\nR1 in b 10k\nD1 y 0 dcl\nD2 b y dcl\n.model dcl d(IS=5n N=1.95)\nXDUT c b 0 {model}\nR2 v c 275\nVCC v 0 -3\nC1 c 0 4p\n.options temp=25",
+      "analysis": "tran 0.2n 1u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-v(c)",
+        "level": 0.345
+      },
+      "points": [
+        {
+          "expect": 1.2e-7,
+          "rel": 0.15,
+          "from": "datasheet",
+          "where": "p6 Fig. 9, ts at 10 mA"
+        }
+      ]
+    },
+    {
+      "id": "t-off-max",
+      "quantity": "Turn-off: collector 90 % of the way up, input edge at 10 ns, limit ts + tf",
+      "unit": "s",
+      "bench": "V1 in 0 pulse(-10.9 9.1 10n 1n 1n 50u)\nR1 in b 10k\nD1 y 0 dcl\nD2 b y dcl\n.model dcl d(IS=5n N=1.95)\nXDUT c b 0 {model}\nR2 v c 275\nVCC v 0 -3\nC1 c 0 4p\n.options temp=25",
+      "analysis": "tran 0.2n 1u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-v(c)",
+        "level": 2.7
+      },
+      "points": [
+        {
+          "expect": 3.1e-7,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p4 table, ts max 225 ns + tf max 75 ns"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical part at 25 degC; gain and VBE also checked at -40 and 125 degC. Speed on the slow side. No breakdown, cut-off leakage and noise not fitted, no self-heating, no unit-to-unit spread (hFE runs from 100 to 300 at 10 mA). The small-signal gain follows Fig. 1, not Fig. 15.",
+  "aliases": [
+    "2N3906BU",
+    "2N3906"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:43:58.919Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "f333281a7c3176cc",
+    "pass": true,
+    "checks": [
+      {
+        "id": "hfe-25c",
+        "quantity": "DC current gain vs collector current at VCE = -1 V, 25 degC (emitter current swept; the collector current is within 2 % of it)",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 109.7,
+            "got": 107.19917198714391,
+            "error": -2.50082801285609,
+            "relError": -0.022796973681459342,
+            "allowed": 5.485,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 114.1,
+            "got": 113.6723251482307,
+            "error": -0.42767485176929654,
+            "relError": -0.003748245852491644,
+            "allowed": 5.705,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 121,
+            "got": 122.6640894442916,
+            "error": 1.664089444291605,
+            "relError": 0.013752805324724008,
+            "allowed": 6.050000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 126.1,
+            "got": 128.5576732389125,
+            "error": 2.4576732389125198,
+            "relError": 0.019489875011201585,
+            "allowed": 6.305,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 131.3,
+            "got": 133.3867970131127,
+            "error": 2.0867970131126867,
+            "relError": 0.01589335120420934,
+            "allowed": 6.565000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 136.8,
+            "got": 137.2146425065841,
+            "error": 0.4146425065841015,
+            "relError": 0.0030310124750299815,
+            "allowed": 6.840000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 138.2,
+            "got": 136.8662671105667,
+            "error": -1.3337328894332927,
+            "relError": -0.009650744496622957,
+            "allowed": 6.91,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 134.8,
+            "got": 131.82258597426784,
+            "error": -2.9774140257321733,
+            "relError": -0.02208764114044639,
+            "allowed": 6.740000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.05,
+            "expect": 118.3,
+            "got": 114.3538086963127,
+            "error": -3.9461913036873,
+            "relError": -0.033357492000737954,
+            "allowed": 5.915,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.095,
+            "expect": 90.79,
+            "got": 94.02569542539642,
+            "error": 3.2356954253964147,
+            "relError": 0.03563933721110711,
+            "allowed": 4.5395,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 25 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "hfe-m40c",
+        "quantity": "DC current gain vs collector current at VCE = -1 V, -40 degC (emitter current swept; the collector current is within 2 % of it)",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 69.84,
+            "got": 65.54637607318058,
+            "error": -4.293623926819421,
+            "relError": -0.061478005825020346,
+            "allowed": 13.968000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 73.02,
+            "got": 70.44689154946028,
+            "error": -2.5731084505397206,
+            "relError": -0.03523840660832266,
+            "allowed": 14.604,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 77.89,
+            "got": 77.51709876038791,
+            "error": -0.37290123961209076,
+            "relError": -0.004787536777661969,
+            "allowed": 15.578000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 81.58,
+            "got": 82.3593965291667,
+            "error": 0.7793965291667035,
+            "relError": 0.00955376966372522,
+            "allowed": 16.316,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 85.26,
+            "got": 86.54338119368126,
+            "error": 1.283381193681251,
+            "relError": 0.015052559156477257,
+            "allowed": 17.052000000000003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 89.21,
+            "got": 90.38935952454027,
+            "error": 1.1793595245402742,
+            "relError": 0.013220037266453023,
+            "allowed": 17.842,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 90.53,
+            "got": 91.09836608674786,
+            "error": 0.5683660867478579,
+            "relError": 0.006278207077740615,
+            "allowed": 18.106,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 88.62,
+            "got": 88.58027076755096,
+            "error": -0.03972923244904791,
+            "relError": -0.00044831000281029014,
+            "allowed": 17.724,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.05,
+            "expect": 79.47,
+            "got": 77.74271522671759,
+            "error": -1.7272847732824061,
+            "relError": -0.021735054401439614,
+            "allowed": 15.894,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = -40 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "hfe-125c",
+        "quantity": "DC current gain vs collector current at VCE = -1 V, 125 degC (emitter current swept; the collector current is within 2 % of it)",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 187.9,
+            "got": 180.15564008064118,
+            "error": -7.744359919358828,
+            "relError": -0.04121532687258557,
+            "allowed": 37.580000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 191.9,
+            "got": 188.8597845993225,
+            "error": -3.0402154006775106,
+            "relError": -0.015842706621560763,
+            "allowed": 38.38,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 198.1,
+            "got": 200.5612827810379,
+            "error": 2.4612827810379088,
+            "relError": 0.0124244461435533,
+            "allowed": 39.620000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 202.8,
+            "got": 207.9234966018286,
+            "error": 5.1234966018285775,
+            "relError": 0.025263789949845055,
+            "allowed": 40.56,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 207.2,
+            "got": 213.6186409032289,
+            "error": 6.418640903228919,
+            "relError": 0.03097799663720521,
+            "allowed": 41.44,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 211.7,
+            "got": 217.2356477617746,
+            "error": 5.535647761774612,
+            "relError": 0.026148548709374646,
+            "allowed": 42.34,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 211.4,
+            "got": 215.03511093067786,
+            "error": 3.635110930677854,
+            "relError": 0.017195415944549923,
+            "allowed": 42.28,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 204.4,
+            "got": 205.69747423652075,
+            "error": 1.297474236520742,
+            "relError": 0.006347721313702259,
+            "allowed": 40.88,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.05,
+            "expect": 163.5,
+            "got": 176.9945508483541,
+            "error": 13.494550848354095,
+            "relError": 0.08253547919482626,
+            "allowed": 32.7,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 1, TJ = 125 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "vbe-25c",
+        "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, 25 degC (magnitude; emitter current swept)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 0.603,
+            "got": 0.6018022232875749,
+            "error": -0.0011977767124250471,
+            "relError": -0.001986362707172549,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 0.6187,
+            "got": 0.6183299238223338,
+            "error": -0.00037007617766626755,
+            "relError": -0.0005981512488544812,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 0.6428,
+            "got": 0.64272486148799,
+            "error": -0.00007513851201002009,
+            "relError": -0.0001168925202396081,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 0.6616,
+            "got": 0.6614189100256352,
+            "error": -0.00018108997436472318,
+            "relError": -0.00027371519704462395,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 0.6803,
+            "got": 0.6803142982303382,
+            "error": 0.000014298230338161133,
+            "relError": 0.000021017536878084865,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 0.705,
+            "got": 0.7059606360267634,
+            "error": 0.0009606360267634395,
+            "relError": 0.0013626042932814745,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 0.7262,
+            "got": 0.7264358549859262,
+            "error": 0.00023585498592626486,
+            "relError": 0.0003247796556406842,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.7493,
+            "got": 0.7488357648273783,
+            "error": -0.00046423517262161873,
+            "relError": -0.0006195584847479231,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          },
+          {
+            "x": 0.024,
+            "expect": 0.7554,
+            "got": 0.7552439625389327,
+            "error": -0.00015603746106729321,
+            "relError": -0.00020656269667367383,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 25 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "vbe-m40c",
+        "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, -40 degC (magnitude; emitter current swept)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 0.7493,
+            "got": 0.7414146129622898,
+            "error": -0.007885387037710134,
+            "relError": -0.010523671476992038,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 0.7615,
+            "got": 0.7543543691486432,
+            "error": -0.007145630851356777,
+            "relError": -0.009383625543475741,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 0.7803,
+            "got": 0.7734610395176581,
+            "error": -0.006838960482341894,
+            "relError": -0.008764527082329736,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 0.7944,
+            "got": 0.7881179800235905,
+            "error": -0.006282019976409536,
+            "relError": -0.007907880131431944,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 0.8091,
+            "got": 0.8029624947897732,
+            "error": -0.0061375052102268235,
+            "relError": -0.0075855953655009556,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 0.8284,
+            "got": 0.8232118481578586,
+            "error": -0.005188151842141386,
+            "relError": -0.0062628583318944785,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 0.8449,
+            "got": 0.8395426974793245,
+            "error": -0.005357302520675455,
+            "relError": -0.0063407533680618485,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.8627,
+            "got": 0.8577088050388717,
+            "error": -0.00499119496112832,
+            "relError": -0.0057855511314806075,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          },
+          {
+            "x": 0.024,
+            "expect": 0.8674,
+            "got": 0.8629857462472702,
+            "error": -0.0044142537527297465,
+            "relError": -0.0050890635839632775,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = -40 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "vbe-125c",
+        "quantity": "Base-emitter voltage vs collector current at VCE = -1 V, 125 degC (magnitude; emitter current swept)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.00011,
+            "expect": 0.3864,
+            "got": 0.3796357197988733,
+            "error": -0.006764280201126738,
+            "relError": -0.017505901141632342,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.0002,
+            "expect": 0.4073,
+            "got": 0.4016945703479959,
+            "error": -0.0056054296520041125,
+            "relError": -0.013762410144866469,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.0005,
+            "expect": 0.4395,
+            "got": 0.4342422007269501,
+            "error": -0.0052577992730499234,
+            "relError": -0.011963138277701759,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.001,
+            "expect": 0.463,
+            "got": 0.4591625606002085,
+            "error": -0.0038374393997915313,
+            "relError": -0.008288206047065943,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 0.4882,
+            "got": 0.4843109696438467,
+            "error": -0.0038890303561533446,
+            "relError": -0.007966059721739747,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 0.5216,
+            "got": 0.5183077517846669,
+            "error": -0.003292248215333027,
+            "relError": -0.006311825566205957,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 0.5487,
+            "got": 0.5452286871253791,
+            "error": -0.00347131287462088,
+            "relError": -0.006326431337016366,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.5798,
+            "got": 0.5742809270668023,
+            "error": -0.005519072933197644,
+            "relError": -0.009518925376332605,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          },
+          {
+            "x": 0.024,
+            "expect": 0.588,
+            "got": 0.5824871712763989,
+            "error": -0.005512828723601038,
+            "relError": -0.009375559053743262,
+            "allowed": 0.02,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 4, TJ = 125 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "vcesat-25c",
+        "quantity": "Collector-emitter saturation voltage at IC = 10 IB vs collector current, from 1 mA (magnitude)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0011,
+            "expect": 0.04207,
+            "got": 0.03758402708647609,
+            "error": -0.004485972913523914,
+            "relError": -0.10663116029293829,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 0.04306,
+            "got": 0.03925584649783535,
+            "error": -0.0038041535021646478,
+            "relError": -0.08834541342695419,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 0.04587,
+            "got": 0.04387467706474678,
+            "error": -0.001995322935253223,
+            "relError": -0.04349951897216531,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 0.05065,
+            "got": 0.050745407474080885,
+            "error": 0.0000954074740808844,
+            "relError": 0.0018836618772139072,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.06066,
+            "got": 0.06361765102488214,
+            "error": 0.0029576510248821367,
+            "relError": 0.048757847426345806,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.09209,
+            "got": 0.10013470502364921,
+            "error": 0.008044705023649207,
+            "relError": 0.08735698798620052,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.1,
+            "expect": 0.149,
+            "got": 0.1586933117490459,
+            "error": 0.009693311749045919,
+            "relError": 0.06505578355064376,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          },
+          {
+            "x": 0.19,
+            "expect": 0.2668,
+            "got": 0.261588482487494,
+            "error": -0.005211517512505981,
+            "relError": -0.01953342395991747,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 2, 25 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "vbesat-25c",
+        "quantity": "Base-emitter saturation voltage at IC = 10 IB vs collector current (magnitude)",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0011,
+            "expect": 0.6782,
+            "got": 0.6948404194113531,
+            "error": 0.01664041941135308,
+            "relError": 0.024536153658733528,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.002,
+            "expect": 0.7011,
+            "got": 0.7116694077216168,
+            "error": 0.010569407721616852,
+            "relError": 0.015075463873365929,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.005,
+            "expect": 0.7363,
+            "got": 0.7387909604030545,
+            "error": 0.0024909604030545207,
+            "relError": 0.003383078097317019,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.01,
+            "expect": 0.7675,
+            "got": 0.7615186673357136,
+            "error": -0.005981332664286354,
+            "relError": -0.007793267315031081,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.02,
+            "expect": 0.8024,
+            "got": 0.7881781886859095,
+            "error": -0.014221811314090504,
+            "relError": -0.017724091867012095,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.8556,
+            "got": 0.8361161234234353,
+            "error": -0.019483876576564696,
+            "relError": -0.022772179261997073,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.1,
+            "expect": 0.9035,
+            "got": 0.8923722905824921,
+            "error": -0.011127709417507847,
+            "relError": -0.012316225143893578,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          },
+          {
+            "x": 0.19,
+            "expect": 0.9652,
+            "got": 0.9757141977181781,
+            "error": 0.010514197718178186,
+            "relError": 0.010893284001427877,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 3, 25 degC curve"
+          }
+        ]
+      },
+      {
+        "id": "hfe-10ma-min",
+        "quantity": "DC current gain at 10 mA, 1 V, lower limit",
+        "pass": true,
+        "points": [
+          {
+            "expect": 100,
+            "got": 136.8664107577893,
+            "error": 36.86641075778931,
+            "relError": 0.3686641075778931,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table, hFE min"
+          }
+        ]
+      },
+      {
+        "id": "hfe-10ma-max",
+        "quantity": "DC current gain at 10 mA, 1 V, upper limit",
+        "pass": true,
+        "points": [
+          {
+            "expect": 300,
+            "got": 136.8664107577893,
+            "error": -163.1335892422107,
+            "relError": -0.543778630807369,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table, hFE max"
+          }
+        ]
+      },
+      {
+        "id": "vcesat-10ma",
+        "quantity": "VCE(sat) at 10 mA / 1 mA, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.25,
+            "got": 0.05074540747924292,
+            "error": -0.19925459252075708,
+            "relError": -0.7970183700830283,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table"
+          }
+        ]
+      },
+      {
+        "id": "vcesat-50ma",
+        "quantity": "VCE(sat) at 50 mA / 5 mA, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.4,
+            "got": 0.1001347039829162,
+            "error": -0.29986529601708384,
+            "relError": -0.7496632400427096,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table"
+          }
+        ]
+      },
+      {
+        "id": "vbesat-10ma",
+        "quantity": "VBE(sat) at 10 mA / 1 mA, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.85,
+            "got": 0.7615186672037979,
+            "error": -0.08848133279620207,
+            "relError": -0.10409568564259068,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table"
+          }
+        ]
+      },
+      {
+        "id": "vbesat-50ma",
+        "quantity": "VBE(sat) at 50 mA / 5 mA, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.95,
+            "got": 0.8361161234253568,
+            "error": -0.11388387657464316,
+            "relError": -0.11987776481541386,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table"
+          }
+        ]
+      },
+      {
+        "id": "cobo",
+        "quantity": "Output capacitance vs collector-base voltage (1 V/us ramp: time in us = volts)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 1.2e-7,
+            "expect": 8.86e-12,
+            "got": 8.860543998410553e-12,
+            "error": 5.439984105520587e-16,
+            "relError": 0.0000613993691368012,
+            "allowed": 7.088000000000001e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 0.12 V"
+          },
+          {
+            "x": 2e-7,
+            "expect": 8.27e-12,
+            "got": 8.34847848339878e-12,
+            "error": 7.847848339878099e-14,
+            "relError": 0.009489538500457194,
+            "allowed": 6.615999999999999e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 0.2 V"
+          },
+          {
+            "x": 5e-7,
+            "expect": 6.96e-12,
+            "got": 7.01038885486141e-12,
+            "error": 5.038885486140982e-14,
+            "relError": 0.007239777997328997,
+            "allowed": 5.568e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 0.5 V"
+          },
+          {
+            "x": 0.000001,
+            "expect": 5.7e-12,
+            "got": 5.7509286650551985e-12,
+            "error": 5.092866505519817e-14,
+            "relError": 0.00893485351845582,
+            "allowed": 4.560000000000001e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 1 V"
+          },
+          {
+            "x": 0.000002,
+            "expect": 4.54e-12,
+            "got": 4.485201227216316e-12,
+            "error": -5.479877278368368e-14,
+            "relError": -0.012070214269533851,
+            "allowed": 3.6319999999999996e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 2 V"
+          },
+          {
+            "x": 0.0000045,
+            "expect": 3.19e-12,
+            "got": 3.205443594539179e-12,
+            "error": 1.5443594539179214e-14,
+            "relError": 0.004841252206639252,
+            "allowed": 2.552e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 4.5 V"
+          },
+          {
+            "x": 0.000009499999999999999,
+            "expect": 2.29e-12,
+            "got": 2.2926986075713442e-12,
+            "error": 2.698607571344068e-15,
+            "relError": 0.0011784312538620383,
+            "allowed": 1.8320000000000002e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cobo at 9.5 V"
+          }
+        ]
+      },
+      {
+        "id": "cibo",
+        "quantity": "Input capacitance vs emitter-base voltage (1 V/us ramp: time in us = volts)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 1.2e-7,
+            "expect": 7.59e-12,
+            "got": 7.549788929965988e-12,
+            "error": -4.0211070034012006e-14,
+            "relError": -0.005297901190251911,
+            "allowed": 3.795e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 0.12 V"
+          },
+          {
+            "x": 2e-7,
+            "expect": 7.28e-12,
+            "got": 7.311473378115936e-12,
+            "error": 3.147337811593645e-14,
+            "relError": 0.004323266224716546,
+            "allowed": 3.64e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 0.2 V"
+          },
+          {
+            "x": 5e-7,
+            "expect": 6.56e-12,
+            "got": 6.613474764835004e-12,
+            "error": 5.347476483500374e-14,
+            "relError": 0.008151640980945691,
+            "allowed": 3.28e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 0.5 V"
+          },
+          {
+            "x": 0.000001,
+            "expect": 5.84e-12,
+            "got": 5.841387259373292e-12,
+            "error": 1.3872593732919107e-15,
+            "relError": 0.00023754441323491622,
+            "allowed": 2.92e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 1 V"
+          },
+          {
+            "x": 0.000002,
+            "expect": 4.97e-12,
+            "got": 4.93421423922477e-12,
+            "error": -3.578576077522964e-14,
+            "relError": -0.00720035428073031,
+            "allowed": 2.485e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 2 V"
+          },
+          {
+            "x": 0.0000045,
+            "expect": 3.85e-12,
+            "got": 3.864909087890612e-12,
+            "error": 1.490908789061167e-14,
+            "relError": 0.003872490361197837,
+            "allowed": 1.9250000000000001e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5 Fig. 6, Cibo at 4.5 V"
+          }
+        ]
+      },
+      {
+        "id": "hoe-2ma",
+        "quantity": "Output admittance at VCE = -10 V, IC = -2 mA",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "x": -10,
+            "expect": 0.0000459,
+            "got": 0.00004725067200192889,
+            "error": 0.0000013506720019288945,
+            "relError": 0.029426405270782018,
+            "allowed": 0.000013769999999999999,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p7 Fig. 14 at 2 mA (typical, 1 kHz)"
+          }
+        ]
+      },
+      {
+        "id": "hoe-5ma",
+        "quantity": "Output admittance at VCE = -10 V, IC = -5 mA",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "x": -10,
+            "expect": 0.0000982,
+            "got": 0.00011819866695268725,
+            "error": 0.000019998666952687245,
+            "relError": 0.20365241296015524,
+            "allowed": 0.00002946,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p7 Fig. 14 at 5 mA (typical, 1 kHz)"
+          }
+        ]
+      },
+      {
+        "id": "ft-min",
+        "quantity": "Current gain at 100 MHz, 10 mA, 20 V (fT / 100 MHz), limit",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.5,
+            "got": 2.698161138687154,
+            "error": 0.19816113868715401,
+            "relError": 0.0792644554748616,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table, fT min"
+          }
+        ]
+      },
+      {
+        "id": "t-on-max",
+        "quantity": "Turn-on: collector 90 % of the way down, input edge at 10 ns, limit td + tr",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 8e-8,
+            "got": 5.172063033404864e-8,
+            "error": -2.827936966595136e-8,
+            "relError": -0.35349212082439196,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table, td max 35 ns + tr max 35 ns"
+          }
+        ]
+      },
+      {
+        "id": "ts-typ",
+        "quantity": "Storage: collector 10 % of the way up, input edge at 10 ns, typical",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.2e-7,
+            "got": 1.2217522785690694e-7,
+            "error": 2.17522785690695e-9,
+            "relError": 0.01812689880755792,
+            "allowed": 1.8e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6 Fig. 9, ts at 10 mA"
+          }
+        ]
+      },
+      {
+        "id": "t-off-max",
+        "quantity": "Turn-off: collector 90 % of the way up, input edge at 10 ns, limit ts + tf",
+        "unit": "s",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.1e-7,
+            "got": 1.4536984125091164e-7,
+            "error": -1.6463015874908836e-7,
+            "relError": -0.5310650282228657,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4 table, ts max 225 ns + tf max 75 ns"
+          }
+        ]
+      }
+    ],
+    "log": "hfe-25c: ok\nhfe-m40c: ok\nhfe-125c: ok\nvbe-25c: ok\nvbe-m40c: ok\nvbe-125c: ok\nvcesat-25c: ok\nvbesat-25c: ok\nhfe-10ma-min: ok\nhfe-10ma-max: ok\nvcesat-10ma: ok\nvcesat-50ma: ok\nvbesat-10ma: ok\nvbesat-50ma: ok\ncobo: ok\ncibo: ok\nhoe-2ma: ok\nhoe-5ma: ok\nft-min: ok\nt-on-max: ok\nts-typ: ok\nt-off-max: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:43:58.921Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

@@ -1,0 +1,749 @@
+{
+  "id": "model:shared-1n4007:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: 1N4007-E3/54",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-1n4007",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "Vishay document 88503, 1N4001 to 1N4007 (https://www.vishay.com/docs/88503/1n4001.pdf)",
+    "revision": "29-Apr-2020"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "1N4007-E3/54",
+    "manufacturer": "Vishay",
+    "aliases": [
+      "1N4007"
+    ]
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "Q1N4007",
+  "ports": [
+    "a",
+    "k"
+  ],
+  "pins": {
+    "1": "k",
+    "2": "a"
+  },
+  "datasheet": {
+    "source": "Vishay document 88503, 1N4001 to 1N4007 (https://www.vishay.com/docs/88503/1n4001.pdf)",
+    "revision": "29-Apr-2020",
+    "pages": "1-4"
+  },
+  "method": "IS, N and RS fitted by least squares (scipy, robust loss) to Fig. 4 from 20 mA to 10 A; CJO, VJ and M to Fig. 6; the leakage resistor chosen to follow Fig. 5 at 25 degC from 400 V up. All points were read by code from the PDF's vector curves.",
+  "numbers": [
+    {
+      "name": "IS",
+      "value": "65.2n",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "p3 Fig. 4"
+    },
+    {
+      "name": "N",
+      "value": "2.03",
+      "from": "FITTED",
+      "where": "p3 Fig. 4"
+    },
+    {
+      "name": "RS",
+      "value": "37.1m",
+      "unit": "ohm",
+      "from": "FITTED",
+      "where": "p3 Fig. 4"
+    },
+    {
+      "name": "CJO",
+      "value": "29.3p",
+      "unit": "F",
+      "from": "FITTED",
+      "where": "p3 Fig. 6"
+    },
+    {
+      "name": "VJ",
+      "value": "0.401",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "p3 Fig. 6"
+    },
+    {
+      "name": "M",
+      "value": "0.312",
+      "from": "FITTED",
+      "where": "p3 Fig. 6"
+    },
+    {
+      "name": "R1",
+      "value": "10G",
+      "unit": "ohm",
+      "from": "FITTED",
+      "where": "p3 Fig. 5, 25 degC"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vf-25c",
+      "quantity": "Forward voltage vs current",
+      "unit": "V",
+      "bench": "I1 0 a DC 1\nXDUT a 0 {model}\n.options temp=25",
+      "analysis": "dc I1 10m 15.01 10m",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)"
+      },
+      "points": [
+        {
+          "x": "0.02",
+          "expect": 0.6584,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "0.05",
+          "expect": 0.7085,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "0.1",
+          "expect": 0.7465,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "0.2",
+          "expect": 0.7875,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "0.5",
+          "expect": 0.8486,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "1",
+          "expect": 0.9032,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "2",
+          "expect": 0.9688,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "3",
+          "expect": 1.0285,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "5",
+          "expect": 1.1349,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "10",
+          "expect": 1.3548,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        },
+        {
+          "x": "15",
+          "expect": 1.5756,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3 Fig. 4"
+        }
+      ]
+    },
+    {
+      "id": "vf-max",
+      "quantity": "Forward voltage at 1 A, limit",
+      "unit": "V",
+      "bench": "I1 0 a DC 1\nXDUT a 0 {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(a)"
+      },
+      "points": [
+        {
+          "expect": 1.1,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, VF max"
+        }
+      ]
+    },
+    {
+      "id": "cj",
+      "quantity": "Junction capacitance vs reverse voltage (1 V/us ramp: time in us = volts)",
+      "unit": "F",
+      "bench": "V1 k 0 pwl(0 0 100u 100)\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "tran 20n 100u",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)/1e6"
+      },
+      "points": [
+        {
+          "x": "0.12u",
+          "expect": 2.786e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 0.12 V"
+        },
+        {
+          "x": "0.2u",
+          "expect": 2.564e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 0.2 V"
+        },
+        {
+          "x": "0.5u",
+          "expect": 2.21e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 0.5 V"
+        },
+        {
+          "x": "1u",
+          "expect": 1.927e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 1 V"
+        },
+        {
+          "x": "2u",
+          "expect": 1.656e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 2 V"
+        },
+        {
+          "x": "4u",
+          "expect": 1.412e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 4 V"
+        },
+        {
+          "x": "10u",
+          "expect": 1.089e-11,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 10 V"
+        },
+        {
+          "x": "20u",
+          "expect": 8.89e-12,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 20 V"
+        },
+        {
+          "x": "50u",
+          "expect": 6.44e-12,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 50 V"
+        },
+        {
+          "x": "95u",
+          "expect": 5.14e-12,
+          "rel": 0.06,
+          "from": "datasheet",
+          "where": "p3 Fig. 6 at 95 V"
+        }
+      ]
+    },
+    {
+      "id": "cj-4v",
+      "quantity": "Junction capacitance at 4 V",
+      "unit": "F",
+      "bench": "V1 k 0 DC 4 AC 1\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "ac lin 1 1Meg 1Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "abs(imag(i(v1)))/6.283185e6"
+      },
+      "points": [
+        {
+          "expect": 1.5e-11,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p2 table, CJ typical at 4.0 V, 1 MHz"
+        }
+      ]
+    },
+    {
+      "id": "ir-25c",
+      "quantity": "Reverse current vs reverse voltage, from 400 V",
+      "unit": "A",
+      "bench": "V1 k 0 0\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "dc V1 0 1000 10",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "x": "400",
+          "expect": 8.27e-8,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, 25 degC, 40 % of 1000 V"
+        },
+        {
+          "x": "600",
+          "expect": 1.12e-7,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, 25 degC, 60 % of 1000 V"
+        },
+        {
+          "x": "800",
+          "expect": 1.49e-7,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, 25 degC, 80 % of 1000 V"
+        },
+        {
+          "x": "990",
+          "expect": 2.15e-7,
+          "rel": 0.3,
+          "from": "datasheet",
+          "where": "p3 Fig. 5, 25 degC, 99 % of 1000 V"
+        }
+      ]
+    },
+    {
+      "id": "ir-max",
+      "quantity": "Reverse current at 1000 V, limit",
+      "unit": "A",
+      "bench": "V1 k 0 1000\nXDUT 0 k {model}\n.options temp=25",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.000005,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p2 table, IR max at 25 degC"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "25 degC only (no forward curve at other temperatures). No reverse recovery (the datasheet gives none): too fast in switching circuits. No breakdown. Leakage too high below 400 V. No self-heating, no unit-to-unit spread.",
+  "aliases": [
+    "1N4007-E3/54",
+    "1N4007"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:37:34.432Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "515e077e50a8469c",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vf-25c",
+        "quantity": "Forward voltage vs current",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.02,
+            "expect": 0.6584,
+            "got": 0.6597153978565633,
+            "error": 0.0013153978565633162,
+            "relError": 0.0019978703775263003,
+            "allowed": 0.019752,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 0.05,
+            "expect": 0.7085,
+            "got": 0.708723446364752,
+            "error": 0.0002234463647520224,
+            "relError": 0.00031537948447709583,
+            "allowed": 0.021255,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 0.1,
+            "expect": 0.7465,
+            "got": 0.7465823464647431,
+            "error": 0.00008234646474303275,
+            "relError": 0.00011031006663500703,
+            "allowed": 0.022395,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 0.2,
+            "expect": 0.7875,
+            "got": 0.7864402250536575,
+            "error": -0.0010597749463424622,
+            "relError": -0.0013457459636094758,
+            "allowed": 0.023625,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 0.5,
+            "expect": 0.8486,
+            "got": 0.8453600025969161,
+            "error": -0.003239997403083894,
+            "relError": -0.0038180502039640513,
+            "allowed": 0.025457999999999998,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 1,
+            "expect": 0.9032,
+            "got": 0.9000617223958611,
+            "error": -0.0031382776041388727,
+            "relError": -0.0034746209080368387,
+            "allowed": 0.027096,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 2,
+            "expect": 0.9688,
+            "got": 0.9733134478933906,
+            "error": 0.0045134478933905875,
+            "relError": 0.0046588025324015144,
+            "allowed": 0.029064,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 3,
+            "expect": 1.0285,
+            "got": 1.031560852208809,
+            "error": 0.0030608522088091394,
+            "relError": 0.002976035205453709,
+            "allowed": 0.030854999999999997,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 5,
+            "expect": 1.1349,
+            "got": 1.1324034310537159,
+            "error": -0.002496568946284139,
+            "relError": -0.00219981403320481,
+            "allowed": 0.034047,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 10,
+            "expect": 1.3548,
+            "got": 1.3540551581637221,
+            "error": -0.0007448418362778764,
+            "relError": -0.0005497799204885417,
+            "allowed": 0.040644,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          },
+          {
+            "x": 15,
+            "expect": 1.5756,
+            "got": 1.5607025629447573,
+            "error": -0.014897437055242602,
+            "relError": -0.009455088255421809,
+            "allowed": 0.047268,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 4"
+          }
+        ]
+      },
+      {
+        "id": "vf-max",
+        "quantity": "Forward voltage at 1 A, limit",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.1,
+            "got": 0.9000618485401741,
+            "error": -0.19993815145982596,
+            "relError": -0.18176195587256905,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, VF max"
+          }
+        ]
+      },
+      {
+        "id": "cj",
+        "quantity": "Junction capacitance vs reverse voltage (1 V/us ramp: time in us = volts)",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "x": 1.2e-7,
+            "expect": 2.786e-11,
+            "got": 2.705994946114561e-11,
+            "error": -8.000505388543923e-13,
+            "relError": -0.028716817618607043,
+            "allowed": 1.6716e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 0.12 V"
+          },
+          {
+            "x": 2e-7,
+            "expect": 2.564e-11,
+            "got": 2.5887933015880194e-11,
+            "error": 2.4793301588019225e-13,
+            "relError": 0.00966977441030391,
+            "allowed": 1.5384e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 0.2 V"
+          },
+          {
+            "x": 5e-7,
+            "expect": 2.21e-11,
+            "got": 2.282629092601465e-11,
+            "error": 7.262909260146508e-13,
+            "relError": 0.032863842806092794,
+            "allowed": 1.326e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 0.5 V"
+          },
+          {
+            "x": 0.000001,
+            "expect": 1.927e-11,
+            "got": 1.9896105419085123e-11,
+            "error": 6.261054190851241e-13,
+            "relError": 0.03249119974494676,
+            "allowed": 1.1561999999999999e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 1 V"
+          },
+          {
+            "x": 0.000002,
+            "expect": 1.656e-11,
+            "got": 1.68280595987485e-11,
+            "error": 2.6805959874850213e-13,
+            "relError": 0.016187173837469936,
+            "allowed": 9.936e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 2 V"
+          },
+          {
+            "x": 0.000004,
+            "expect": 1.412e-11,
+            "got": 1.394058611080686e-11,
+            "error": -1.7941388919314113e-13,
+            "relError": -0.012706366090165802,
+            "allowed": 8.472e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 4 V"
+          },
+          {
+            "x": 0.000009999999999999999,
+            "expect": 1.089e-11,
+            "got": 1.0675473102781328e-11,
+            "error": -2.1452689721867236e-13,
+            "relError": -0.01969943959767423,
+            "allowed": 6.534e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 10 V"
+          },
+          {
+            "x": 0.000019999999999999998,
+            "expect": 8.89e-12,
+            "got": 8.665161471377276e-12,
+            "error": -2.2483852862272396e-13,
+            "relError": -0.02529117307342227,
+            "allowed": 5.333999999999999e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 20 V"
+          },
+          {
+            "x": 0.000049999999999999996,
+            "expect": 6.44e-12,
+            "got": 6.554133194630216e-12,
+            "error": 1.1413319463021637e-13,
+            "relError": 0.017722545750033597,
+            "allowed": 3.864e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 50 V"
+          },
+          {
+            "x": 0.00009499999999999999,
+            "expect": 5.14e-12,
+            "got": 5.388164913850879e-12,
+            "error": 2.4816491385087887e-13,
+            "relError": 0.048281111644139854,
+            "allowed": 3.0840000000000003e-13,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 6 at 95 V"
+          }
+        ]
+      },
+      {
+        "id": "cj-4v",
+        "quantity": "Junction capacitance at 4 V",
+        "unit": "F",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.5e-11,
+            "got": 1.387588394772959e-11,
+            "error": -1.12411605227041e-12,
+            "relError": -0.07494107015136067,
+            "allowed": 1.5e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, CJ typical at 4.0 V, 1 MHz"
+          }
+        ]
+      },
+      {
+        "id": "ir-25c",
+        "quantity": "Reverse current vs reverse voltage, from 400 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "x": 400,
+            "expect": 8.27e-8,
+            "got": 1.055999999998033e-7,
+            "error": 2.289999999980329e-8,
+            "relError": 0.27690447400003976,
+            "allowed": 2.4810000000000002e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, 25 degC, 40 % of 1000 V"
+          },
+          {
+            "x": 600,
+            "expect": 1.12e-7,
+            "got": 1.2579999999994e-7,
+            "error": 1.3799999999939997e-8,
+            "relError": 0.12321428571374998,
+            "allowed": 3.3599999999999996e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, 25 degC, 60 % of 1000 V"
+          },
+          {
+            "x": 800,
+            "expect": 1.49e-7,
+            "got": 1.459999999999732e-7,
+            "error": -3.000000000026801e-9,
+            "relError": -0.020134228188099335,
+            "allowed": 4.4699999999999997e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, 25 degC, 80 % of 1000 V"
+          },
+          {
+            "x": 990,
+            "expect": 2.15e-7,
+            "got": 1.651899999999847e-7,
+            "error": -4.9810000000015294e-8,
+            "relError": -0.2316744186047223,
+            "allowed": 6.45e-8,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3 Fig. 5, 25 degC, 99 % of 1000 V"
+          }
+        ]
+      },
+      {
+        "id": "ir-max",
+        "quantity": "Reverse current at 1000 V, limit",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.000005,
+            "got": 1.661999999999851e-7,
+            "error": -0.0000048338000000000155,
+            "relError": -0.9667600000000031,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, IR max at 25 degC"
+          }
+        ]
+      }
+    ],
+    "log": "vf-25c: ok\nvf-max: ok\ncj: ok\ncj-4v: ok\nir-25c: ok\nir-max: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:37:34.434Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

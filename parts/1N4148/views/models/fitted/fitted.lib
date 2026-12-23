@@ -1,0 +1,6 @@
+* 1N4148 small-signal diode, fitted to the typical curves of Vishay document 81857 Rev. 1.6
+.subckt Q1N4148 a k
+D1 a k dmod
+R1 a k 7.5G
+.model dmod d(IS=4.96n N=1.948 RS=0.289 EG=1.106 XTI=3 CJO=4p M=0 TT=9.5n TNOM=25)
+.ends Q1N4148
