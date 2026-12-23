@@ -1,0 +1,25 @@
+* MCP6002 dual op amp at TA = 25 degC, behavioural, from Microchip's datasheet DS20001733L
+* Each amplifier: a slew-limited transconductance into 100 pF (gain, bandwidth, slew rate), the output's distance from the
+* supplies as a resistance, and its short-circuit current, which grows with the supply.
+.subckt MCP6002 out1 inn1 inp1 vn inp2 inn2 out2 vp
+.subckt mcp6002_amp inp inn vp vn out
+.param cc=100p gm={6.283185*1Meg*100p} rg={398107/(6.283185*1Meg*100p)} isl={0.6Meg*100p} ro=37
+B1 mid 0 V = (V(vp)+V(vn))/2
+B2 mid x I = isl*tanh(gm*V(inp,inn)/isl) - 0.01*max(V(x)-V(vp)-0.01, 0) - 0.01*min(V(x)-V(vn)+0.01, 0)
+R1 x mid {rg}
+C1 x mid {cc}
+B3 lim 0 V = max(6m + (V(vp,vn)-1.8)*17m/3.7, 0)
+B4 o 0 V = min(max(V(x), V(vn)), V(vp)) - ro*I(V4) - 100k*max(I(V4)-V(lim), 0) - 100k*min(I(V4)+V(lim), 0)
+V4 o out 0
+B5 vp 0 I = max(I(V4), 0)
+B6 vn 0 I = min(I(V4), 0)
+I1 vp vn 100u
+R4 inp mid 1e13
+R5 inn mid 1e13
+C4 inp mid 6p
+C5 inn mid 6p
+C6 inp inn 3p
+.ends mcp6002_amp
+X1 inp1 inn1 vp vn out1 mcp6002_amp
+X2 inp2 inn2 vp vn out2 mcp6002_amp
+.ends MCP6002

@@ -1,0 +1,463 @@
+{
+  "id": "model:shared-mcp6002-i-sn:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: MCP6002-I-SN",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-mcp6002-i-sn",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+    "revision": "DS20001733L"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "MCP6002-I-SN",
+    "manufacturer": "Microchip Technology",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "MCP6002",
+  "ports": [
+    "out1",
+    "inn1",
+    "inp1",
+    "vn",
+    "inp2",
+    "inn2",
+    "out2",
+    "vp"
+  ],
+  "pins": {
+    "1": "out1",
+    "2": "inn1",
+    "3": "inp1",
+    "4": "vn",
+    "5": "inp2",
+    "6": "inn2",
+    "7": "out2",
+    "8": "vp"
+  },
+  "datasheet": {
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+    "revision": "DS20001733L",
+    "pages": "3, 4, 9"
+  },
+  "method": "Behavioural, two equal amplifiers with the typical values of the tables on pages 3 and 4. The output resistance near the supplies was read off Fig. 2-14.",
+  "numbers": [
+    {
+      "name": "open-loop gain",
+      "value": "112",
+      "unit": "dB",
+      "from": "datasheet",
+      "where": "p3, DC Electrical Specifications: AOL typical"
+    },
+    {
+      "name": "gain-bandwidth product",
+      "value": "1.0",
+      "unit": "MHz",
+      "from": "datasheet",
+      "where": "p4, AC Electrical Specifications: GBWP typical"
+    },
+    {
+      "name": "isl/cc",
+      "value": "0.6",
+      "unit": "V/us",
+      "from": "datasheet",
+      "where": "p4, AC Electrical Specifications: slew rate typical"
+    },
+    {
+      "name": "cc",
+      "value": "100",
+      "unit": "pF",
+      "from": "FITTED",
+      "where": "a free choice: gm, rg and isl follow from it, and the pins never see it"
+    },
+    {
+      "name": "ro",
+      "value": "37",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "p9, Fig. 2-14, read by eye: about 37 mV from the supply at 1 mA, 370 mV at 10 mA; used away from the supplies too"
+    },
+    {
+      "name": "short-circuit current",
+      "value": "6 at 1.8 V, 23 at 5.5 V",
+      "unit": "mA",
+      "from": "datasheet",
+      "where": "p3, DC Electrical Specifications: ISC typical; a straight line between the two"
+    },
+    {
+      "name": "supply current",
+      "value": "100",
+      "unit": "uA per amplifier",
+      "from": "datasheet",
+      "where": "p3, DC Electrical Specifications: IQ typical"
+    },
+    {
+      "name": "common-mode input impedance",
+      "value": "1e13 || 6",
+      "unit": "Ohm || pF",
+      "from": "datasheet",
+      "where": "p3, DC Electrical Specifications: ZCM typical"
+    },
+    {
+      "name": "differential input capacitance",
+      "value": "3",
+      "unit": "pF",
+      "from": "datasheet",
+      "where": "p3, DC Electrical Specifications: ZDIFF typical"
+    },
+    {
+      "name": "anti-windup slope and margin",
+      "value": "0.01 A/V, 0.01 V",
+      "from": "FITTED",
+      "where": "chosen so the gain stage stops just past the supplies; not datasheet values"
+    },
+    {
+      "name": "100 kOhm past the short-circuit current",
+      "value": "100",
+      "unit": "kOhm",
+      "from": "FITTED",
+      "where": "chosen to act as a limit and still solve; not a datasheet value"
+    }
+  ],
+  "checks": [
+    {
+      "id": "aol",
+      "quantity": "Open-loop gain at 0.1 Hz",
+      "unit": "dB",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVin inp 0 DC 2.75 AC 1\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg\nL1 out inn 1G\nC1 inn 0 1G",
+      "analysis": "ac dec 20 0.1 10Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "db(v(out))"
+      },
+      "points": [
+        {
+          "x": 0.1,
+          "expect": 112,
+          "abs": 0.5,
+          "from": "datasheet",
+          "where": "p3, DC Electrical Specifications: AOL typical"
+        }
+      ]
+    },
+    {
+      "id": "gbw",
+      "quantity": "Frequency at which the open-loop gain is 1",
+      "unit": "Hz",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVin inp 0 DC 2.75 AC 1\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg\nL1 out inn 1G\nC1 inn 0 1G",
+      "analysis": "ac dec 50 0.1 10Meg",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "db(v(out))",
+        "level": 0
+      },
+      "points": [
+        {
+          "expect": 1000000,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p4, AC Electrical Specifications: GBWP typical"
+        }
+      ]
+    },
+    {
+      "id": "slew",
+      "quantity": "Slope of the output during a 4 V step, follower",
+      "unit": "V/s",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVin inp 0 PULSE(0.5 4.5 1u 10n 10n 50u 200u)\nRL out m 10k\nCL out 0 60p\nXDUT out out inp vn m o2 o2 vp {model}\nVm m 0 2.75",
+      "analysis": "tran 20n 10u",
+      "measure": {
+        "kind": "at",
+        "vector": "deriv(v(out))"
+      },
+      "points": [
+        {
+          "x": "4u",
+          "expect": 600000,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p4, AC Electrical Specifications: slew rate 0.6 V/us typical"
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "quantity": "Distance of the highest output from VDD, 10 kOhm to VDD/2",
+      "unit": "V",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVp inp 0 3.25\nVn inn 0 2.75\nVl l 0 2.75\nRL out l 10k\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(vp)-v(out)"
+      },
+      "points": [
+        {
+          "expect": 0.025,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p3, DC Electrical Specifications: VOH within 25 mV of VDD"
+        }
+      ]
+    },
+    {
+      "id": "headroom-5ma",
+      "quantity": "Distance of the lowest output from VSS while sinking 5 mA",
+      "unit": "V",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVp inp 0 2.25\nVn inn 0 2.75\nIL 0 out 5m\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 0.185,
+          "rel": 0.15,
+          "from": "datasheet",
+          "where": "p9, Fig. 2-14, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "isc-5v5",
+      "quantity": "Output short-circuit current at VDD = 5.5 V",
+      "unit": "A",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVp inp 0 3.25\nVn inn 0 2.75\nVs out 0 0\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vs)"
+      },
+      "points": [
+        {
+          "expect": 0.023,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p3, DC Electrical Specifications: ISC typical"
+        }
+      ]
+    },
+    {
+      "id": "isc-1v8",
+      "quantity": "Output short-circuit current at VDD = 1.8 V",
+      "unit": "A",
+      "bench": "V1 vp 0 1.8\nV2 vn 0 0\nVp inp 0 1.4\nVn inn 0 0.9\nVs out 0 0\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(vs)"
+      },
+      "points": [
+        {
+          "expect": 0.006,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p3, DC Electrical Specifications: ISC typical"
+        }
+      ]
+    },
+    {
+      "id": "iq",
+      "quantity": "Supply current of both amplifiers, no load",
+      "unit": "A",
+      "bench": "V1 vp 0 5.5\nV2 vn 0 0\nVin inp 0 2.75\nXDUT inn inn inp vn inp o2 o2 vp {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.0002,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3, DC Electrical Specifications: 2 x 100 uA typical"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical values at TA = 25 degC. Offset voltage is zero (the real part: up to 4.5 mV either way) and so is the bias current (1 pA typical). No common-mode limits, noise, CMRR, PSRR or drift. The supply current doesn't fall below 1.8 V, and the phase drop above 1 MHz (Fig. 2-11) is left out.",
+  "aliases": [
+    "MCP6002-I-SN"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:43:39.880Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "a7782b8d0bf5655b",
+    "pass": true,
+    "checks": [
+      {
+        "id": "aol",
+        "quantity": "Open-loop gain at 0.1 Hz",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.1,
+            "expect": 112,
+            "got": 111.9931186291502,
+            "error": -0.006881370849797008,
+            "relError": -0.00006144081115890186,
+            "allowed": 0.5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, DC Electrical Specifications: AOL typical"
+          }
+        ]
+      },
+      {
+        "id": "gbw",
+        "quantity": "Frequency at which the open-loop gain is 1",
+        "unit": "Hz",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1000000,
+            "got": 999999.9522163979,
+            "error": -0.04778360214550048,
+            "relError": -4.778360214550048e-8,
+            "allowed": 50000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4, AC Electrical Specifications: GBWP typical"
+          }
+        ]
+      },
+      {
+        "id": "slew",
+        "quantity": "Slope of the output during a 4 V step, follower",
+        "unit": "V/s",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000004,
+            "expect": 600000,
+            "got": 597795.4140285944,
+            "error": -2204.5859714056132,
+            "relError": -0.003674309952342689,
+            "allowed": 30000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p4, AC Electrical Specifications: slew rate 0.6 V/us typical"
+          }
+        ]
+      },
+      {
+        "id": "swing",
+        "quantity": "Distance of the highest output from VDD, 10 kOhm to VDD/2",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.025,
+            "got": 0.01013749128225605,
+            "error": -0.014862508717743951,
+            "relError": -0.594500348709758,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, DC Electrical Specifications: VOH within 25 mV of VDD"
+          }
+        ]
+      },
+      {
+        "id": "headroom-5ma",
+        "quantity": "Distance of the lowest output from VSS while sinking 5 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.185,
+            "got": 0.185,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.02775,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p9, Fig. 2-14, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "isc-5v5",
+        "quantity": "Output short-circuit current at VDD = 5.5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.023,
+            "got": 0.02304647280506213,
+            "error": 0.000046472805062130335,
+            "relError": 0.0020205567418317538,
+            "allowed": 0.00115,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, DC Electrical Specifications: ISC typical"
+          }
+        ]
+      },
+      {
+        "id": "isc-1v8",
+        "quantity": "Output short-circuit current at VDD = 1.8 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.006,
+            "got": 0.006015774163559483,
+            "error": 0.000015774163559482447,
+            "relError": 0.002629027259913741,
+            "allowed": 0.00030000000000000003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, DC Electrical Specifications: ISC typical"
+          }
+        ]
+      },
+      {
+        "id": "iq",
+        "quantity": "Supply current of both amplifiers, no load",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0002,
+            "got": 0.0002,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.000006,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, DC Electrical Specifications: 2 x 100 uA typical"
+          }
+        ]
+      }
+    ],
+    "log": "aol: ok\ngbw: ok\nslew: ok\nswing: ok\nheadroom-5ma: ok\nisc-5v5: ok\nisc-1v8: ok\niq: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:43:39.882Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}
