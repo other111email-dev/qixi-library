@@ -23,10 +23,10 @@ sourcing:
 revision: 2
 revisions:
   - revision: 1
-    at: 2026-12-23T16:41:42.352Z
+    at: 2026-12-23T16:47:03.446Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
   - revision: 2
-    at: 2026-12-23T16:41:42.505Z
+    at: 2026-12-23T16:47:03.579Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
     note: drawn for this part
 provenance:
@@ -38,7 +38,7 @@ provenance:
     provider: anthropic
     onBehalfOf: Ben
     role: engineer
-  createdAt: 2026-12-23T16:41:42.349Z
+  createdAt: 2026-12-23T16:47:03.443Z
   why: drawn for this part
   verification:
     level: unverified

@@ -1,6 +1,6 @@
 * TI LM358 dual op amp, behavioural, typical values at 25 degC from TI's datasheet SLOS068AB (October 2024)
 .subckt LM358_TI out1 inm1 inp1 out2 inm2 inp2 vp vm
-.subckt ch out inm inp vp vm
+.subckt lm358_ti_ch out inm inp vp vm
 * input bias current flows out of both pins
 Ibp vp inp 20n
 Ibm vp inm 20n
@@ -17,7 +17,7 @@ Bsk sk vm V=pwl(V(out,vm), 0,0, 10m,2u, 0.1,20u, 0.2,30u, 0.5,35u, 0.6,0.1m, 0.7
 Bcl x vm I=1000*(max(0.1*V(x,out)-V(sr,vm),0)-max(0.1*V(out,x)-V(sk,vm),0))
 * supply current of one amplifier
 Biq vp vm I=(0.00035+0.000006*(V(vp,vm)-5))*min(max(V(vp,vm)/3,0),1)
-.ends ch
-X1 out1 inm1 inp1 vp vm ch
-X2 out2 inm2 inp2 vp vm ch
+.ends lm358_ti_ch
+X1 out1 inm1 inp1 vp vm lm358_ti_ch
+X2 out2 inm2 inp2 vp vm lm358_ti_ch
 .ends LM358_TI

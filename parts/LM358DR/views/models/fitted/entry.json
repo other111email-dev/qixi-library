@@ -139,7 +139,7 @@
     },
     {
       "id": "gbw",
-      "quantity": "Frequency where the open-loop gain is 1",
+      "quantity": "Frequency where the open-loop gain is 1, VS 15 V",
       "unit": "Hz",
       "bench": "VCC vp 0 15\nVM h 0 7.5\nVI in 0 DC 6 AC 1\nLF out inm 1e9\nCF inm 0 1e3\nXDUT out inm in o2 o2 h vp 0 {model}",
       "analysis": "ac dec 50 1k 10meg",
@@ -345,10 +345,10 @@
     "LM358DR"
   ],
   "validation": {
-    "at": "2026-12-23T16:41:43.804Z",
+    "at": "2026-12-23T16:47:04.944Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-47 (program)",
-    "modelHash": "d1cff1b554550d5a",
+    "modelHash": "6faeca9380abfab5",
     "pass": true,
     "checks": [
       {
@@ -372,7 +372,7 @@
       },
       {
         "id": "gbw",
-        "quantity": "Frequency where the open-loop gain is 1",
+        "quantity": "Frequency where the open-loop gain is 1, VS 15 V",
         "unit": "Hz",
         "pass": true,
         "points": [
@@ -579,7 +579,7 @@
     "model": "claude-opus-5-6",
     "provider": "anthropic",
     "on_behalf_of": "Ben",
-    "date": "2026-12-23T16:41:43.807Z",
+    "date": "2026-12-23T16:47:04.954Z",
     "verification": {
       "level": "unverified"
     }
