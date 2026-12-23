@@ -1,0 +1,24 @@
+* ULN2003A, seven Darlington switches at TA = 25 degC, from TI's datasheet SLRS027T
+* Resistors as the datasheet gives them; transistor and diode parameters fitted to its typical values.
+.subckt ULN2003A b1 b2 b3 b4 b5 b6 b7 e com c7 c6 c5 c4 c3 c2 c1
+.subckt uln2003a_channel b c e com
+R1 b b1 2.7k
+R2 b1 b2 7.2k
+R3 b2 e 3k
+C1 b e 15p
+Q1 c1 b1 b2 qd
+R4 c c1 5
+Q2 c b2 e2 qd
+R5 e2 e 0.95
+D1 c com dc
+.model qd npn(is=2e-14 bf=200)
+.model dc d(is=1e-14 rs=2.55)
+.ends uln2003a_channel
+X1 b1 c1 e com uln2003a_channel
+X2 b2 c2 e com uln2003a_channel
+X3 b3 c3 e com uln2003a_channel
+X4 b4 c4 e com uln2003a_channel
+X5 b5 c5 e com uln2003a_channel
+X6 b6 c6 e com uln2003a_channel
+X7 b7 c7 e com uln2003a_channel
+.ends ULN2003A
