@@ -59,17 +59,17 @@
     },
     {
       "name": "rd",
-      "value": "0.0382",
+      "value": "0.0372",
       "unit": "Ohm",
       "from": "FITTED",
-      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS"
+      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS; then lowered by the 1 mOhm given to rs"
     },
     {
       "name": "rs",
-      "value": "0.000001679",
+      "value": "0.001",
       "unit": "Ohm",
       "from": "FITTED",
-      "where": "fitted together to the p2 table's typical RDS(on), VGS(th) and gFS"
+      "where": "set by hand, not from the datasheet: the fit gave 1.7 uOhm, and with that ngspice often found no solution; 0.1 mOhm or more solved every case tried"
     },
     {
       "name": "is",
@@ -336,6 +336,25 @@
           "where": "p2 table, IDSS, VDS = -30 V, VGS = 0, max"
         }
       ]
+    },
+    {
+      "id": "gfs-ref-2v",
+      "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical, with every node 2 V higher",
+      "unit": "S",
+      "bench": "VREF r 0 2\nVD d r -5\nVS s x 0\nIS r x 4\nCS x r 1\nVG g r 0 AC 1\nXDUT d g s {model}",
+      "analysis": "ac lin 1 1k 1k",
+      "measure": {
+        "kind": "at",
+        "vector": "mag(i(vs))"
+      },
+      "points": [
+        {
+          "expect": 17,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p2 table, gFS, typ; the 2 V shift is our test"
+        }
+      ]
     }
   ],
   "default": true,
@@ -344,10 +363,10 @@
     "AO3401A"
   ],
   "validation": {
-    "at": "2026-12-23T16:54:44.630Z",
+    "at": "2026-12-23T17:16:45.576Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
-    "simulator": "ngspice-43 (shared library)",
-    "modelHash": "d63d8b527e4c7ca4",
+    "simulator": "ngspice-47",
+    "modelHash": "402992b9895f74e7",
     "pass": true,
     "checks": [
       {
@@ -358,9 +377,9 @@
         "points": [
           {
             "expect": 0.041,
-            "got": 0.04130843232485572,
-            "error": 0.0003084323248557161,
-            "relError": 0.007522739630627221,
+            "got": 0.04130817026837026,
+            "error": 0.00030817026837026,
+            "relError": 0.007516348009030732,
             "allowed": 0.00205,
             "pass": true,
             "from": "datasheet",
@@ -376,9 +395,9 @@
         "points": [
           {
             "expect": 0.047,
-            "got": 0.04656215742228449,
-            "error": -0.00043784257771550816,
-            "relError": -0.009315799525861876,
+            "got": 0.04656949680362001,
+            "error": -0.0004305031963799874,
+            "relError": -0.009159642476169945,
             "allowed": 0.00235,
             "pass": true,
             "from": "datasheet",
@@ -394,9 +413,9 @@
         "points": [
           {
             "expect": 0.06,
-            "got": 0.06008189157416581,
-            "error": 0.00008189157416581272,
-            "relError": 0.0013648595694302121,
+            "got": 0.06012516734872462,
+            "error": 0.00012516734872462104,
+            "relError": 0.002086122478743684,
             "allowed": 0.003,
             "pass": true,
             "from": "datasheet",
@@ -412,9 +431,9 @@
         "points": [
           {
             "expect": 0.9,
-            "got": 0.8998983792230464,
-            "error": -0.00010162077695363703,
-            "relError": -0.00011291197439293002,
+            "got": 0.8998982620062205,
+            "error": -0.00010173799377954929,
+            "relError": -0.00011304221531061032,
             "allowed": 0.045000000000000005,
             "pass": true,
             "from": "datasheet",
@@ -430,9 +449,9 @@
         "points": [
           {
             "expect": 17,
-            "got": 16.97786241353914,
-            "error": -0.02213758646086106,
-            "relError": -0.0013022109682859445,
+            "got": 16.69489566279875,
+            "error": -0.3051043372012501,
+            "relError": -0.017947313953014712,
             "allowed": 0.8500000000000001,
             "pass": true,
             "from": "datasheet",
@@ -448,9 +467,9 @@
         "points": [
           {
             "expect": 0.7,
-            "got": 0.7000083001418183,
-            "error": 0.00000830014181829597,
-            "relError": 0.000011857345454708529,
+            "got": 0.7000081002934686,
+            "error": 0.000008100293468649156,
+            "relError": 0.000011571847812355937,
             "allowed": 0.034999999999999996,
             "pass": true,
             "from": "datasheet",
@@ -466,9 +485,9 @@
         "points": [
           {
             "expect": 6.45e-10,
-            "got": 6.450055125804082e-10,
-            "error": 5.5125804081588626e-15,
-            "relError": 0.000008546636291719166,
+            "got": 6.45005444155793e-10,
+            "error": 5.444155792969182e-15,
+            "relError": 0.000008440551617006483,
             "allowed": 3.2250000000000005e-11,
             "pass": true,
             "from": "datasheet",
@@ -484,9 +503,9 @@
         "points": [
           {
             "expect": 8e-11,
-            "got": 8.000940626787028e-11,
-            "error": 9.40626787028062e-15,
-            "relError": 0.00011757834837850774,
+            "got": 8.000940633643197e-11,
+            "error": 9.406336431972871e-15,
+            "relError": 0.0001175792053996609,
             "allowed": 4e-12,
             "pass": true,
             "from": "datasheet",
@@ -502,9 +521,9 @@
         "points": [
           {
             "expect": 5.5e-11,
-            "got": 5.500050829684306e-11,
-            "error": 5.082968430645792e-16,
-            "relError": 0.00000924176078299235,
+            "got": 5.500050246256488e-11,
+            "error": 5.02462564884055e-16,
+            "relError": 0.00000913568299789191,
             "allowed": 2.75e-12,
             "pass": true,
             "from": "datasheet",
@@ -520,9 +539,9 @@
         "points": [
           {
             "expect": 0.000007,
-            "got": 0.000006999762676007068,
-            "error": -2.373239929322394e-10,
-            "relError": -0.00003390342756174849,
+            "got": 0.00000699473054544096,
+            "error": -5.269454559040182e-9,
+            "relError": -0.000752779222720026,
             "allowed": 7.000000000000001e-7,
             "pass": true,
             "from": "datasheet",
@@ -548,9 +567,27 @@
             "where": "p2 table, IDSS, VDS = -30 V, VGS = 0, max"
           }
         ]
+      },
+      {
+        "id": "gfs-ref-2v",
+        "quantity": "Forward transconductance at VDS = -5 V, ID = -4 A, typical, with every node 2 V higher",
+        "unit": "S",
+        "pass": true,
+        "points": [
+          {
+            "expect": 17,
+            "got": 16.69489566279851,
+            "error": -0.30510433720149166,
+            "relError": -0.017947313953028923,
+            "allowed": 0.8500000000000001,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2 table, gFS, typ; the 2 V shift is our test"
+          }
+        ]
       }
     ],
-    "log": "rds-10v: ok\nrds-4p5v: ok\nrds-2p5v: ok\nvth: ok\ngfs: ok\nvsd: ok\nciss: ok\ncoss: ok\ncrss: ok\nqg: ok\nidss: ok"
+    "log": "rds-10v: ok\nrds-4p5v: ok\nrds-2p5v: ok\nvth: ok\ngfs: ok\nvsd: ok\nciss: ok\ncoss: ok\ncrss: ok\nqg: ok\nidss: ok\ngfs-ref-2v: ok"
   },
   "provenance": {
     "origin": "ai",
