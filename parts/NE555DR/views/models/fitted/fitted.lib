@@ -1,0 +1,30 @@
+* TI NE555 timer, behavioural, typical values at 25 degC from TI's datasheet SLFS022K (March 2026)
+* latch l: 1 = output high and discharge open. RESET overrides TRIG, TRIG overrides THRES (p10 note, p13 table 6-1)
+.subckt NE555_TI gnd trig out reset cont thres disch vcc
+* thresholds: 2/3 VCC on CONT (p5, p6), half of CONT for TRIG
+Bcont cont gnd V=2/3*V(vcc,gnd)
+Bset set gnd V=(0.5+0.5*tanh((V(reset,gnd)-0.7)/2m))*((0.5+0.5*tanh((V(cont,gnd)/2-V(trig,gnd))/1m)) + (0.5-0.5*tanh((V(cont,gnd)/2-V(trig,gnd))/1m))*(0.5-0.5*tanh((V(thres,gnd)-V(cont,gnd))/1m))*V(on,gnd))
+* the latch; its own 5 ns is only there for the simulator
+Rl set l 1k
+Cl l gnd 5p
+Bon on gnd V=0.5+0.5*tanh((V(l,gnd)-0.5)/0.05)
+* what the outputs see: steeper than the latch's own loop, so they move only once it has flipped
+Bdr dr gnd V=0.5+0.5*tanh((V(l,gnd)-0.5)/5m)
+* the output's edge: 100 ns from 20 % to 80 % = 1.386 tau (p7)
+Rq dr q 1k
+Cq q gnd 72.1p
+* output levels as tables of the load current (p6, fig. 5-4 below 100 mA high)
+Bvh vh gnd V=V(vcc,gnd)-pwl(I(Vs), 0,1.3, 10m,1.4, 100m,1.7, 200m,2.5)
+Bk k gnd V=min(max((V(vcc,gnd)-5)/10,0),1)
+Bvl vl gnd V=V(k,gnd)*pwl(I(Vs), -200m,2.5, -100m,2, -50m,0.4, -10m,0.1, 0,0)+(1-V(k,gnd))*pwl(I(Vs), -100m,1.6, -70m,1.5, -60m,0.9, -40m,0.27, -8m,0.15, -5m,0.1, 0,0)
+Bo ox gnd V=V(q,gnd)*V(vh,gnd)+(1-V(q,gnd))*V(vl,gnd)
+Vs ox out 0
+* discharge switch: 0.15 V at 8 mA, 20 nA when open (p5)
+Bd disch gnd I=(1-V(dr,gnd))*V(disch,gnd)/18.75 + V(dr,gnd)*20n*tanh(V(disch,gnd)/0.1)
+* input currents (p5)
+Bth thres gnd I=30n*tanh(V(thres,gnd)/0.1)
+Btr gnd trig I=0.5u*max(1-V(trig,gnd)/max(V(vcc,gnd),1),0)
+Brs reset gnd I=-0.4m+0.5m*V(reset,gnd)/max(V(vcc,gnd),1)
+* supply current with no load (p6), and the current the output sources
+Bcc vcc gnd I=(V(q,gnd)*2m+(1-V(q,gnd))*3m+0.7m*(V(vcc,gnd)-5))*min(max(V(vcc,gnd)/5,0),1)+V(q,gnd)*max(I(Vs),0)
+.ends NE555_TI
