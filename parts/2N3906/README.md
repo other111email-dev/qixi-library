@@ -68,5 +68,5 @@ PNP general-purpose transistor, 40 V, 200 mA, TO-92 (onsemi 2N3906BU)
 - The model's speed is a slow-side limit: the datasheet gives only a minimum transition frequency (250 MHz). Its fall time at 10 mA is about 23 ns, where Fig. 9 reads 36 ns; no check covers that.
 - At -40 and 125 °C the model's saturation voltages are off by up to 39 mV; not checked.
 - The model has no breakdown and no cut-off leakage from the datasheet, and its noise wasn't fitted.
-- The footprint is a name in KiCad's own library (`Package_TO_SOT_THT:TO-92_Inline`), not a file here. It fits the straight leads of the bulk part (BU), not the formed leads of the taped ones.
+- The footprint is a name in KiCad's own library (`Package_TO_SOT_THT:TO-92_Inline`), not a file here. It fits the straight leads of the bulk part (BU), not the formed leads of the taped ones. Its holes are 0.75 mm; a lead at its largest (0.56 x 0.52 mm, page 8) is 0.76 mm corner to corner, so the thickest leads may be tight.
 - No 3D model.
