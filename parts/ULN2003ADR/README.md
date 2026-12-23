@@ -20,11 +20,15 @@ sourcing:
   mpn: ULN2003ADR
   alternates: []
   distributors: {}
-revision: 1
+revision: 2
 revisions:
   - revision: 1
     at: 2026-12-23T16:44:05.025Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
+  - revision: 2
+    at: 2026-12-23T16:48:44.000Z
+    by: claude-opus-5-6 via anthropic (claude-opus-5-6)
+    note: off-state input current is at 70 °C
 provenance:
   origin: ai
   createdBy:
@@ -49,6 +53,6 @@ Seven Darlington low-side switches with clamp diodes, 50 V, 500 mA peak each, 2.
 ## Known gaps
 
 - Nobody has checked this part or measured one. An AI (claude-opus-5-6) read the numbers from TI's datasheet SLRS027T (March 2025).
-- "500 mA" is the peak for one output. With several outputs on, or on for long, the limit is much lower: see Figures 5-4 and 5-5 of the datasheet.
+- "500 mA" is the peak for one output. With several outputs on, or on for long, the limit is much lower: see Figure 5-4 of the datasheet (this package, at 70 °C).
 - The named footprint fits TI's package drawing (PDF p33: body 9.8 to 10 x 3.8 to 4 mm, 1.27 mm pitch). TI gives no recommended pads for this package.
-- The model's transistors are fitted to a few typical values at 25 °C. It switches faster than the real part, its off-state input current is higher (82 µA against 65 µA typical), and it leaves out what happens when a pin goes below E.
+- The model's transistors are fitted to a few typical values at 25 °C. It switches faster than the real part and leaves out what happens when a pin goes below E. Its off-state input current is 82 µA at 25 °C; the datasheet gives 50 µA minimum and 65 µA typical at 70 °C only, where the model gives 69 µA.

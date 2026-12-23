@@ -95,7 +95,7 @@
       "value": "2e-14",
       "unit": "A",
       "from": "FITTED",
-      "where": "fitted to VCE(sat), II and II(off) typical"
+      "where": "fitted to VCE(sat), II and II(off) typical (II(off) is given at 70 degC)"
     },
     {
       "name": "bf of the transistors",
@@ -321,7 +321,7 @@
     }
   ],
   "default": true,
-  "limits": "TA = 25 degC typical. No thermal limit and no breakdown above 50 V. Switching delays (0.25 us typical) are not modelled: the model switches faster. Above about 350 mA the fit wasn't checked. The off-state input current is 82 uA where the typical is 65 uA. The parasitic diodes from E to each input and output (Fig. 7-2) are left out, so nothing conducts when a pin goes below E.",
+  "limits": "TA = 25 degC typical. No thermal limit and no breakdown above 50 V. Switching delays (0.25 us typical) are not modelled: the model switches faster. Above about 350 mA the fit wasn't checked. The off-state input current is 82 uA at 25 degC; the datasheet gives it at 70 degC only (50 uA minimum, 65 uA typical), so the check against the minimum compares two temperatures. At 70 degC the model gives 69 uA. The parasitic diodes from E to each input and output (Fig. 7-2) are left out, so nothing conducts when a pin goes below E.",
   "aliases": [
     "ULN2003ADR"
   ],
