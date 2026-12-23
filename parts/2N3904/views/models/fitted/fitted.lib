@@ -1,0 +1,7 @@
+* 2N3904 NPN transistor, fitted to the typical curves of onsemi's 2N3904 / MMBT / PZT datasheet, Rev. 1.1.0, October 2014
+.subckt Q2N3904 c b e
+Q1 c b e qmod
+.model qmod npn(IS=4.24f NF=0.9935 BF=224.7 ISE=0.217f NE=1.399 IKF=0.2263 VAF=120
++ RB=10.24 RC=0.717 BR=1.64 EG=1.17 XTB=1.6
++ CJE=4.44p VJE=0.899 MJE=0.253 CJC=3.71p VJC=0.415 MJC=0.238 TF=0.252n TR=145n TNOM=25)
+.ends Q2N3904

@@ -1,0 +1,159 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "",
+      "Description": "NPN general-purpose transistor, 40 V, 200 mA, TO-92 (onsemi 2N3904BU)",
+      "Footprint": "",
+      "Reference": "Q",
+      "Value": "2N3904"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": 2.032
+          },
+          {
+            "x": 0,
+            "y": -2.032
+          }
+        ],
+        "unit": 1,
+        "width": 0.508
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": 1.016
+          },
+          {
+            "x": 2.54,
+            "y": 2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 0,
+            "y": -1.016
+          },
+          {
+            "x": 2.54,
+            "y": -2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "outline",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": 2.159,
+            "y": -2.311
+          },
+          {
+            "x": 1.182,
+            "y": -2.191
+          },
+          {
+            "x": 1.594,
+            "y": -1.505
+          },
+          {
+            "x": 2.159,
+            "y": -2.311
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "center": {
+          "x": 0.889,
+          "y": 0
+        },
+        "fill": "none",
+        "kind": "circle",
+        "radius": 3.048,
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:2N3904",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 90,
+        "at": {
+          "x": 2.54,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "E",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -5.08,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 5.08,
+        "name": "B",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 2.54,
+          "y": 5.08
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "C",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "passive",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

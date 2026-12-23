@@ -1,0 +1,8 @@
+collector_current [mA],output_admittance [umho]
+0.11,3.92
+0.2,4.25
+0.5,5.89
+1,8.66
+2,14.9
+5,35.1
+9.5,66.5
