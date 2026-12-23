@@ -37,7 +37,7 @@
     "QF",
     "QG",
     "QH",
-    "GND",
+    "VSS",
     "QHS",
     "SRCLRN",
     "SRCLK",
@@ -55,7 +55,7 @@
     "5": "QF",
     "6": "QG",
     "7": "QH",
-    "8": "GND",
+    "8": "VSS",
     "9": "QHS",
     "10": "SRCLRN",
     "11": "SRCLK",
@@ -535,20 +535,33 @@
           "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
         }
       ]
+    },
+    {
+      "id": "ground-2v",
+      "quantity": "The same pattern with the ground pin at 2 V and VCC 4.5 V above it, outputs measured from the ground pin",
+      "unit": "",
+      "bench": "VSS vss 0 2\nVCC vcc 0 6.5\nVSER ser vss PWL(0 4.5 1.5u 4.5 1.51u 0 2.5u 0 2.51u 4.5 3.5u 4.5 3.51u 4.5 4.5u 4.5 4.51u 0 5.5u 0 5.51u 0 6.5u 0 6.51u 4.5 7.5u 4.5 7.51u 0)\nVSCK sck vss PULSE(0 4.5 0.997u 6n 6n 0.4u 1u 8)\nVRCK rck vss PULSE(0 4.5 9.997u 6n 6n 0.4u 20u)\nVCLR clrn vss PWL(0 0 0.5u 0 0.51u 4.5)\nVOE oen vss 0\nXDUT qb qc qd qe qf qg qh vss qhs clrn sck rck oen ser qa vcc {model}",
+      "analysis": "tran 5n 12u",
+      "measure": {
+        "kind": "at",
+        "vector": "(v(qa)+2*v(qb)+4*v(qc)+8*v(qd)+16*v(qe)+32*v(qf)+64*v(qg)+128*v(qh)-255*v(vss))/4.5"
+      },
+      "points": [
+        {
+          "x": "11u",
+          "expect": 178,
+          "abs": 0.4,
+          "from": "datasheet",
+          "where": "p12 table 8-1, function table; the ground pin at 2 V is our test"
+        }
+      ]
     }
   ],
-  "default": true,
-  "limits": "25 C, typical values, 2 V to 6 V supply. Registers start at 0. No set-up, hold, pulse width or clock frequency limits. Inputs switch at half the supply (not from the datasheet). Outputs turn off as fast as they turn on (the datasheet's typical tdis is longer). No clamp diodes, no supply current of its own, no output current limit. The clear delay and transition times are not among the checks.",
-  "aliases": [
-    "SN74HC595DR",
-    "SN74HC595",
-    "74HC595"
-  ],
   "validation": {
-    "at": "2026-12-23T16:50:02.093Z",
+    "at": "2026-12-23T17:03:09.387Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-43 (shared library)",
-    "modelHash": "7a18ccef610c385a",
+    "modelHash": "779d7bb888dd0622",
     "pass": true,
     "checks": [
       {
@@ -767,9 +780,9 @@
         "points": [
           {
             "expect": 0.00001005,
-            "got": 0.000010051451131504926,
-            "error": 1.451131504925422e-9,
-            "relError": 0.00014439119451994248,
+            "got": 0.000010051450809776676,
+            "error": 1.450809776675505e-9,
+            "relError": 0.00014435918175875672,
             "allowed": 5e-9,
             "pass": true,
             "from": "datasheet",
@@ -785,9 +798,9 @@
         "points": [
           {
             "expect": 0.00000805,
-            "got": 0.000008051729358777775,
-            "error": 1.7293587777756194e-9,
-            "relError": 0.000214827177363431,
+            "got": 0.00000805172904900212,
+            "error": 1.7290490021211236e-9,
+            "relError": 0.00021478869591566756,
             "allowed": 5e-9,
             "pass": true,
             "from": "datasheet",
@@ -920,17 +933,42 @@
             "where": "p8 table 6.7, 25 C, typ, CL = 50 pF, ten OE to QA-QH"
           }
         ]
+      },
+      {
+        "id": "ground-2v",
+        "quantity": "The same pattern with the ground pin at 2 V and VCC 4.5 V above it, outputs measured from the ground pin",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.000011,
+            "expect": 178,
+            "got": 177.9991095123859,
+            "error": -0.000890487614100266,
+            "relError": -0.0000050027394050576746,
+            "allowed": 0.4,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p12 table 8-1, function table; the ground pin at 2 V is our test"
+          }
+        ]
       }
     ],
-    "log": "shift: ok\nshift-qg: ok\nstore-wait: ok\nclear: ok\ndisabled: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\nvoh-qhs-4p5v: ok\nvoh-qhs-6v: ok\ntpd-rclk-2v: ok\ntpd-srclk-2v: ok\nten-oe-2v: ok\ntpd-rclk-4p5v: ok\ntpd-srclk-4p5v: ok\nten-oe-4p5v: ok\ntpd-rclk-6v: ok\ntpd-srclk-6v: ok\nten-oe-6v: ok"
+    "log": "shift: ok\nshift-qg: ok\nstore-wait: ok\nclear: ok\ndisabled: ok\nvoh-4p5v: ok\nvol-4p5v: ok\nvoh-6v: ok\nvol-6v: ok\nvoh-qhs-4p5v: ok\nvoh-qhs-6v: ok\ntpd-rclk-2v: ok\ntpd-srclk-2v: ok\nten-oe-2v: ok\ntpd-rclk-4p5v: ok\ntpd-srclk-4p5v: ok\nten-oe-4p5v: ok\ntpd-rclk-6v: ok\ntpd-srclk-6v: ok\nten-oe-6v: ok\nground-2v: ok"
   },
+  "default": true,
+  "limits": "25 C, typical values, 2 V to 6 V supply. Registers start at 0. No set-up, hold, pulse width or clock frequency limits. Inputs switch at half the supply (not from the datasheet). Outputs turn off as fast as they turn on (the datasheet's typical tdis is longer). No clamp diodes, no supply current of its own, no output current limit. The clear delay and transition times are not among the checks.",
+  "aliases": [
+    "SN74HC595DR",
+    "SN74HC595",
+    "74HC595"
+  ],
   "provenance": {
     "origin": "ai",
     "by": "claude-opus-5-6",
     "model": "claude-opus-5-6",
     "provider": "anthropic",
     "on_behalf_of": "Ben",
-    "date": "2026-12-23T16:50:02.113Z",
+    "date": "2026-12-23T17:03:09.419Z",
     "verification": {
       "level": "unverified"
     }

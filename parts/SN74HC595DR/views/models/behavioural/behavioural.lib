@@ -1,5 +1,5 @@
 * SN74HC595 8-bit shift register with output register, 25 C, typical values at VCC = 2, 4.5 and 6 V, straight lines between. Our own model, not the maker's.
-.subckt SN74HC595 QB QC QD QE QF QG QH GND QHS SRCLRN SRCLK RCLK OEN SER QA VCC
+.subckt SN74HC595 QB QC QD QE QF QG QH VSS QHS SRCLRN SRCLK RCLK OEN SER QA VCC
 .subckt hc595_in a n v g
 CI a g 3p
 RI a g 1G
@@ -17,11 +17,11 @@ BU v y I = v(w)*v(h)*v(v,y)/pwl(v(v,g),2,{u2},4.5,{u4},6,{u6})
 BD y g I = v(w)*(1-v(h))*v(y,g)/pwl(v(v,g),2,{d2},4.5,{d4},6,{d6})
 RZ y g 1G
 .ends hc595_out
-XI1 SER n1 VCC GND hc595_in
-XI2 SRCLK n2 VCC GND hc595_in
-XI3 SRCLRN n3 VCC GND hc595_in
-XI4 RCLK n4 VCC GND hc595_in
-XI5 OEN n5 VCC GND hc595_in
+XI1 SER n1 VCC VSS hc595_in
+XI2 SRCLK n2 VCC VSS hc595_in
+XI3 SRCLRN n3 VCC VSS hc595_in
+XI4 RCLK n4 VCC VSS hc595_in
+XI5 OEN n5 VCC VSS hc595_in
 AIN [n1 n2 n3 n4 n5] [dser dsck dclrn drck doen] MADC
 ACL dclrn dclr MINV
 AEN doen den MINV
@@ -47,23 +47,23 @@ AOUT [rA rB rC rD rE rF rG rH sH den] [aA aB aC aD aE aF aG aH aS aen] MDAC
 .model MINV d_inverter(rise_delay=0.1n fall_delay=0.1n)
 .model MFF d_dff(clk_delay=0.5n set_delay=0.5n reset_delay=0.5n ic=0 rise_delay=0.1n fall_delay=0.1n)
 VON one 0 1
-XOE aen len VCC GND hc595_slow PARAMS: t2=5.3e-8 t4=2e-8 t6=1.74e-8
-XLS aS lS VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XBS lS one QHS VCC GND hc595_out PARAMS: u2=100 u4=50 u6=38.46 d2=100 d4=42.5 d6=28.85
-XDA aA lA VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOA lA len QA VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDB aB lB VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOB lB len QB VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDC aC lC VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOC lC len QC VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDD aD lD VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOD lD len QD VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDE aE lE VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOE lE len QE VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDF aF lF VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOF lF len QF VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDG aG lG VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOG lG len QG VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
-XDH aH lH VCC GND hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
-XOH lH len QH VCC GND hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XOE aen len VCC VSS hc595_slow PARAMS: t2=5.3e-8 t4=2e-8 t6=1.74e-8
+XLS aS lS VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XBS lS one QHS VCC VSS hc595_out PARAMS: u2=100 u4=50 u6=38.46 d2=100 d4=42.5 d6=28.85
+XDA aA lA VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOA lA len QA VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDB aB lB VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOB lB len QB VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDC aC lC VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOC lC len QC VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDD aD lD VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOD lD len QD VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDE aE lE VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOE lE len QE VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDF aF lF VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOF lF len QF VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDG aG lG VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOG lG len QG VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
+XDH aH lH VCC VSS hc595_slow PARAMS: t2=6.6e-8 t4=2e-8 t6=1.6e-8
+XOH lH len QH VCC VSS hc595_out PARAMS: u2=100 u4=33.33 u6=25.64 d2=100 d4=28.33 d6=19.23
 .ends SN74HC595

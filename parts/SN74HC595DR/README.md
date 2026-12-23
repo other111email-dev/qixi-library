@@ -28,7 +28,7 @@ sourcing:
   mpn: SN74HC595DR
   alternates: []
   distributors: {}
-revision: 2
+revision: 3
 revisions:
   - revision: 1
     at: 2026-12-23T16:47:51.139Z
@@ -37,6 +37,10 @@ revisions:
     at: 2026-12-23T16:47:51.259Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
     note: Symbol drawn for this part from the datasheet's pinout
+  - revision: 3
+    at: 2026-12-23T17:03:09.639Z
+    by: claude-opus-5-6 via anthropic (claude-opus-5-6)
+    note: "Model: ground port renamed VSS (ngspice ties a port called GND to node 0, wrong with a shifted ground); a check with the ground pin at 2 V added"
 provenance:
   origin: ai
   createdBy:
