@@ -15,7 +15,7 @@
     "GL5639",
     "GL5649"
   ],
-  "cell": "parts-gl55-gl56",
+  "cell": "shared-gl55-gl56",
   "checks": [
     {
       "analysis": "op",
@@ -884,7 +884,7 @@
   "entry": "fitted",
   "file": "fitted.lib",
   "form": "subckt",
-  "id": "model:parts-gl55-gl56:fitted",
+  "id": "model:shared-gl55-gl56:fitted",
   "kind": "sim-model",
   "language": "spice",
   "level": "electrical",

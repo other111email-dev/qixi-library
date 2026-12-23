@@ -3,7 +3,7 @@
     "TPS-24-360W",
     "TPS24360W"
   ],
-  "cell": "parts-tps-24-360w",
+  "cell": "shared-tps-24-360w",
   "checks": [
     {
       "analysis": "op",
@@ -380,7 +380,7 @@
   "entry": "fitted",
   "file": "fitted.lib",
   "form": "behavioural",
-  "id": "model:parts-tps-24-360w:fitted",
+  "id": "model:shared-tps-24-360w:fitted",
   "kind": "sim-model",
   "language": "spice",
   "level": "electrical",

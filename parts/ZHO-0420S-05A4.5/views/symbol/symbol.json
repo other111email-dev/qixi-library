@@ -104,7 +104,7 @@
         "width": 0.254
       }
     ],
-    "libId": "parts:ZHO-0420S-05A4.5",
+    "libId": "shared:ZHO-0420S-05A4.5",
     "pinNames": {
       "hidden": true,
       "offset": 1.016

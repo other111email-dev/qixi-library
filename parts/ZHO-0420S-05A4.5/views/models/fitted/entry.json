@@ -4,7 +4,7 @@
     "ROB-11015",
     "ZHO0420S"
   ],
-  "cell": "parts-zho-0420s-05a4.5",
+  "cell": "shared-zho-0420s-05a4.5",
   "checks": [
     {
       "analysis": "op",
@@ -95,7 +95,7 @@
   "entry": "fitted",
   "file": "fitted.lib",
   "form": "subckt",
-  "id": "model:parts-zho-0420s-05a4.5:fitted",
+  "id": "model:shared-zho-0420s-05a4.5:fitted",
   "kind": "sim-model",
   "language": "spice",
   "level": "electrical",

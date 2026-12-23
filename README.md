@@ -12,17 +12,16 @@ Parts for [Qixi](https://github.com/other111email-dev/qixi), the open-source sch
 
 ## Use a part
 
-Copy its folder into `libraries/parts/` of your Qixi folder. Getting parts from inside Qixi is planned.
+Make a folder `libraries/shared/` in your Qixi folder and copy the contents of [parts/](parts/) into it. Getting parts from inside Qixi is planned.
 
 ## Add or fix a part
 
-Open a pull request. Every part needs:
+Open a pull request; [CONTRIBUTING.md](CONTRIBUTING.md) says what a part needs. In short: every number has a source, nothing is guessed, no makers' PDFs or vendor models, nothing from KiCad's libraries, and it's yours to give away.
 
-- where each number came from (datasheet page, measurement), with estimates marked as estimates;
-- no makers' PDFs: link to them instead;
-- only work you may give away. Symbols and footprints copied from KiCad's libraries can't go here, because their licence (CC-BY-SA 4.0) isn't CC0;
-- nothing private: names, file paths, employer's work.
+Every pull request is checked automatically and then read by a person. The check runs each part's simulations; failing ones are allowed, but they must be shown.
 
 ## Licence
 
-[CC0 1.0](LICENSE): use the parts for anything, no conditions, no warranty. Product names belong to their makers.
+[CC0 1.0](LICENSE): use the parts and the checking tools for anything, no conditions, no warranty. Product names belong to their makers. Nothing here comes from a third party under another licence.
+
+The format is version 0.x and will change; the parts will be converted with it.

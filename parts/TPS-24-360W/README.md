@@ -1,9 +1,9 @@
 ---
-id: parts-tps-24-360w
+id: shared-tps-24-360w
 kind: cell
 schemaVersion: 3
 title: TPS-24-360W
-library: parts
+library: shared
 name: TPS-24-360W
 partKind: power
 role: family
@@ -20,7 +20,7 @@ sourcing:
 board: off
 plugsInto:
   connector: MC-4 solar connectors on 1.1 m cables
-revision: 4
+revision: 5
 revisions:
   - revision: 1
     at: 2026-12-11T20:27:03.119Z
@@ -37,6 +37,10 @@ revisions:
     at: 2026-12-23T04:49:43.000Z
     by: claude-opus-5-6
     note: "Cleaned copy for the shared library: work notes and session ids removed, maker's PDF left out (its address and checksum stay), symbol redrawn so that it is not KiCad's"
+  - revision: 5
+    at: 2026-12-23T05:52:06.000Z
+    by: claude-opus-5-6
+    note: "Library named shared (ids shared-…)"
 provenance:
   origin: ai
   createdBy:
@@ -53,7 +57,7 @@ provenance:
     model: claude-opus-5-6
     provider: anthropic
     onBehalfOf: Ben
-  modifiedAt: 2026-12-23T04:49:43.000Z
+  modifiedAt: 2026-12-23T05:52:06.000Z
   why: "Not a PCB part: no PCB footprint; its mounting is mechanical (Niulang 3D view)."
   verification:
     level: unverified

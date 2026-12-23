@@ -1,9 +1,9 @@
 ---
-id: parts-zho-0420s-05a4.5
+id: shared-zho-0420s-05a4.5
 kind: cell
 schemaVersion: 3
 title: ZHO-0420S-05A4.5
-library: parts
+library: shared
 name: ZHO-0420S-05A4.5
 partKind: inductor
 role: family
@@ -20,7 +20,7 @@ sourcing:
 board: off
 plugsInto:
   connector: JST PH 2-pin housing (PHR-2, supplied on its 50 mm leads)
-revision: 4
+revision: 5
 revisions:
   - revision: 1
     at: 2026-12-11T21:46:40.934Z
@@ -37,6 +37,10 @@ revisions:
     at: 2026-12-23T04:49:43.000Z
     by: claude-opus-5-6
     note: "Cleaned copy for the shared library: work notes and session ids removed, maker's PDF left out (its address and checksum stay), symbol redrawn so that it is not KiCad's, plug and leads removed from the assembly"
+  - revision: 5
+    at: 2026-12-23T05:52:06.000Z
+    by: claude-opus-5-6
+    note: "Library named shared (ids shared-…)"
 provenance:
   origin: ai
   createdBy:
@@ -53,7 +57,7 @@ provenance:
     model: claude-opus-5-6
     provider: anthropic
     onBehalfOf: Ben
-  modifiedAt: 2026-12-23T04:49:43.000Z
+  modifiedAt: 2026-12-23T05:52:06.000Z
   verification:
     level: unverified
     stale: false

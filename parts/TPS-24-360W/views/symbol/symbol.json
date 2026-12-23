@@ -187,7 +187,7 @@
         "width": 0.254
       }
     ],
-    "libId": "parts:TPS-24-360W",
+    "libId": "shared:TPS-24-360W",
     "pinNames": {
       "hidden": true,
       "offset": 0
