@@ -1,0 +1,398 @@
+{
+  "id": "model:shared-ams1117-3.3:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: AMS1117-3.3",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-ams1117-3.3",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+    "revision": "none printed (PDF dated 2009-08-27)"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "AMS1117-3.3",
+    "manufacturer": "Advanced Monolithic Systems",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "AMS1117_3V3",
+  "ports": [
+    "gnd",
+    "out",
+    "in"
+  ],
+  "pins": {
+    "1": "gnd",
+    "2": "out",
+    "3": "in"
+  },
+  "datasheet": {
+    "source": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+    "revision": "none printed (PDF dated 2009-08-27)",
+    "pages": "1, 2, 3, 6"
+  },
+  "method": "Behavioural: the output follows the lower of two straight lines (regulation and dropout) and a current limit. The numbers are the typical values of the tables on pages 2 and 3; the split of the dropout into a constant and a resistance is fitted.",
+  "numbers": [
+    {
+      "name": "vset",
+      "value": "3.3",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p2, Electrical characteristics: output voltage typical at VIN = 4.8 V, no load"
+    },
+    {
+      "name": "kline",
+      "value": "0.0476",
+      "unit": "mV/V",
+      "from": "datasheet",
+      "where": "p2, Electrical characteristics: line regulation 0.5 mV typical over 10.5 V"
+    },
+    {
+      "name": "rout",
+      "value": "3.75",
+      "unit": "mOhm",
+      "from": "datasheet",
+      "where": "p3, Electrical characteristics: load regulation 3 mV typical over 0.8 A"
+    },
+    {
+      "name": "vd0",
+      "value": "1.0",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "p1 says it operates down to 1 V input-to-output; no typical value at light load is given"
+    },
+    {
+      "name": "rdo",
+      "value": "0.125",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "so that vd0 + 0.8 A x rdo is the 1.1 V typical dropout of p3"
+    },
+    {
+      "name": "ilim",
+      "value": "1.1",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p3, Electrical characteristics: current limit typical; p6, Short-Circuit Current, shows it flat up to 15 V"
+    },
+    {
+      "name": "iq",
+      "value": "5",
+      "unit": "mA",
+      "from": "datasheet",
+      "where": "p3, Electrical characteristics: quiescent current typical"
+    },
+    {
+      "name": "1 kOhm past the current limit and for reverse current",
+      "value": "1",
+      "unit": "kOhm",
+      "from": "FITTED",
+      "where": "chosen large enough to act as a limit and small enough to solve; not a datasheet value"
+    },
+    {
+      "name": "quiescent current's fall at low input",
+      "value": "tanh(VIN/1.5)",
+      "from": "FITTED",
+      "where": "chosen so the current reaches zero at zero input; not a datasheet curve"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vout",
+      "quantity": "Output voltage at VIN = 4.8 V, no load",
+      "unit": "V",
+      "bench": "V1 in 0 4.8\nXDUT 0 out in {model}\nI1 out 0 0",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 3.3,
+          "rel": 0.002,
+          "from": "datasheet",
+          "where": "p2, Electrical characteristics, typical"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "quantity": "Line regulation, VIN - VOUT = 1.5 to 12 V",
+      "unit": "V",
+      "bench": "V1 a 0 15.3\nV2 b 0 4.8\nXDUT 0 oa a {model}\nX2 0 ob b {model}\nI1 oa 0 10m\nI2 ob 0 10m",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(oa)-v(ob)"
+      },
+      "points": [
+        {
+          "expect": 0.0005,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p2, Electrical characteristics, line regulation typical"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "quantity": "Load regulation, 0 to 0.8 A at VIN = 4.75 V",
+      "unit": "V",
+      "bench": "V1 in 0 4.75\nXDUT 0 oa in {model}\nX2 0 ob in {model}\nI1 oa 0 0\nI2 ob 0 0.8",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(oa)-v(ob)"
+      },
+      "points": [
+        {
+          "expect": 0.003,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p3, Electrical characteristics, load regulation typical"
+        }
+      ]
+    },
+    {
+      "id": "dropout",
+      "quantity": "Input voltage at which VOUT has fallen 1 % at 0.8 A",
+      "unit": "V",
+      "bench": "V1 in 0 4\nXDUT 0 out in {model}\nI1 out 0 0.8",
+      "analysis": "dc V1 4 5 0.002",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 3.267
+      },
+      "points": [
+        {
+          "expect": 4.367,
+          "abs": 0.03,
+          "from": "datasheet",
+          "where": "p3, Electrical characteristics, dropout voltage 1.1 V typical"
+        }
+      ]
+    },
+    {
+      "id": "ilim",
+      "quantity": "Current limit at VIN - VOUT = 1.5 V",
+      "unit": "A",
+      "bench": "V1 in 0 4.7\nXDUT 0 out in {model}\nV2 out 0 3.2",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v2)"
+      },
+      "points": [
+        {
+          "expect": 1.1,
+          "rel": 0.02,
+          "from": "datasheet",
+          "where": "p3, Electrical characteristics, current limit typical"
+        }
+      ]
+    },
+    {
+      "id": "iq",
+      "quantity": "Quiescent current at VIN - VOUT = 1.5 V",
+      "unit": "A",
+      "bench": "V1 in 0 4.8\nXDUT 0 out in {model}\nI1 out 0 0",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.005,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p3, Electrical characteristics, quiescent current typical"
+        }
+      ]
+    },
+    {
+      "id": "ripple",
+      "quantity": "Ripple rejection at 120 Hz, 1 A",
+      "unit": "dB",
+      "bench": "V1 in 0 DC 4.75 AC 1\nXDUT 0 out in {model}\nI1 out 0 1",
+      "analysis": "ac lin 1 120 120",
+      "measure": {
+        "kind": "at",
+        "vector": "-db(v(out))"
+      },
+      "points": [
+        {
+          "expect": 60,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p3, Electrical characteristics, ripple rejection minimum"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "TJ = 25 degC only: no temperature drift, no thermal shutdown or heating. No dynamics: transients, stability with the output capacitor, noise, and ripple rejection's fall with frequency are left out. At 120 Hz it rejects more ripple (86 dB) than the typical 72 dB. The minimum load current and current into the output from outside are not modelled.",
+  "aliases": [
+    "AMS1117-3.3"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:37:16.318Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "58ed6d6236467f00",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vout",
+        "quantity": "Output voltage at VIN = 4.8 V, no load",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3.3,
+            "got": 3.3,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.0066,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2, Electrical characteristics, typical"
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "quantity": "Line regulation, VIN - VOUT = 1.5 to 12 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0005,
+            "got": 0.0004998000000000502,
+            "error": -1.999999999498063e-7,
+            "relError": -0.0003999999998996126,
+            "allowed": 0.00005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p2, Electrical characteristics, line regulation typical"
+          }
+        ]
+      },
+      {
+        "id": "load",
+        "quantity": "Load regulation, 0 to 0.8 A at VIN = 4.75 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.003,
+            "got": 0.003000000000000114,
+            "error": 1.1405806854547507e-16,
+            "relError": 3.8019356181825024e-14,
+            "allowed": 0.00030000000000000003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, Electrical characteristics, load regulation typical"
+          }
+        ]
+      },
+      {
+        "id": "dropout",
+        "quantity": "Input voltage at which VOUT has fallen 1 % at 0.8 A",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 4.367,
+            "got": 4.366999999999999,
+            "error": -8.881784197001252e-16,
+            "relError": -2.033841125944871e-16,
+            "allowed": 0.03,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, Electrical characteristics, dropout voltage 1.1 V typical"
+          }
+        ]
+      },
+      {
+        "id": "ilim",
+        "quantity": "Current limit at VIN - VOUT = 1.5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.1,
+            "got": 1.100095869880488,
+            "error": 0.00009586988048781997,
+            "relError": 0.00008715443680710905,
+            "allowed": 0.022000000000000002,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, Electrical characteristics, current limit typical"
+          }
+        ]
+      },
+      {
+        "id": "iq",
+        "quantity": "Quiescent current at VIN - VOUT = 1.5 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.005,
+            "got": 0.004983411989198256,
+            "error": -0.00001658801080174372,
+            "relError": -0.003317602160348744,
+            "allowed": 0.00015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, Electrical characteristics, quiescent current typical"
+          }
+        ]
+      },
+      {
+        "id": "ripple",
+        "quantity": "Ripple rejection at 120 Hz, 1 A",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "expect": 60,
+            "got": 86.44786094559012,
+            "error": 26.447860945590122,
+            "relError": 0.440797682426502,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p3, Electrical characteristics, ripple rejection minimum"
+          }
+        ]
+      }
+    ],
+    "log": "vout: ok\nline: ok\nload: ok\ndropout: ok\nilim: ok\niq: ok\nripple: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:37:16.320Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

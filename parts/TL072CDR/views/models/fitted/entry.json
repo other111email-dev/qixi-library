@@ -1,0 +1,463 @@
+{
+  "id": "model:shared-tl072cdr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: TL072CDR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-tl072cdr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tl072.pdf",
+    "revision": "SLOS080W"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "TL072CDR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "TL072C",
+  "ports": [
+    "out1",
+    "inn1",
+    "inp1",
+    "vn",
+    "inp2",
+    "inn2",
+    "out2",
+    "vp"
+  ],
+  "pins": {
+    "1": "out1",
+    "2": "inn1",
+    "3": "inp1",
+    "4": "vn",
+    "5": "inp2",
+    "6": "inn2",
+    "7": "out2",
+    "8": "vp"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/tl072.pdf",
+    "revision": "SLOS080W",
+    "pages": "15, 16"
+  },
+  "method": "Behavioural, two equal amplifiers. Gain, bandwidth, slew rate, swing, output resistance, input and supply current are the typical values for the TL07xC on pages 15 and 16; the second pole was fitted to the phase margin.",
+  "numbers": [
+    {
+      "name": "open-loop gain",
+      "value": "200",
+      "unit": "V/mV",
+      "from": "datasheet",
+      "where": "p15, Table 5.8 (TL07xC): AOL typical"
+    },
+    {
+      "name": "gain-bandwidth product",
+      "value": "5.25",
+      "unit": "MHz",
+      "from": "datasheet",
+      "where": "p15, Table 5.8 (TL07xC): GBW typical, all packages but NS and PS"
+    },
+    {
+      "name": "isl/cc",
+      "value": "21.25",
+      "unit": "V/us",
+      "from": "datasheet",
+      "where": "p16, Table 5.9 (TL07xC): slew rate 20 V/us typical with 2 kOhm, allowing for ro"
+    },
+    {
+      "name": "cc",
+      "value": "100",
+      "unit": "pF",
+      "from": "FITTED",
+      "where": "a free choice: gm, rg and isl follow from it, and the pins never see it"
+    },
+    {
+      "name": "f2",
+      "value": "7.1",
+      "unit": "MHz",
+      "from": "FITTED",
+      "where": "so that the phase margin is about 56 degrees (p16, Table 5.9 (TL07xC))"
+    },
+    {
+      "name": "hr",
+      "value": "1.331",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p15, Table 5.8 (TL07xC): VOM +/-13.5 V typical with 10 kOhm at +/-15 V, allowing for ro; at other supplies the same distance is assumed"
+    },
+    {
+      "name": "ro",
+      "value": "125",
+      "unit": "Ohm",
+      "from": "datasheet",
+      "where": "p16, Table 5.9 (TL07xC): ZO typical at 1 MHz; used at every frequency"
+    },
+    {
+      "name": "supply current",
+      "value": "1.4",
+      "unit": "mA per amplifier",
+      "from": "datasheet",
+      "where": "p16, Table 5.8 (TL07xC): IQ typical"
+    },
+    {
+      "name": "input bias current",
+      "value": "65",
+      "unit": "pA",
+      "from": "datasheet",
+      "where": "p15, Table 5.8 (TL07xC): IB typical; its direction (into the pin) isn't in the table and is assumed"
+    },
+    {
+      "name": "input resistance",
+      "value": "1",
+      "unit": "TOhm",
+      "from": "datasheet",
+      "where": "p15, Table 5.8 (TL07xC): RID typical"
+    },
+    {
+      "name": "anti-windup slope and margin",
+      "value": "0.1 A/V, 0.05 V",
+      "from": "FITTED",
+      "where": "chosen so the gain stage stops just past the output swing; not datasheet values"
+    }
+  ],
+  "checks": [
+    {
+      "id": "aol",
+      "quantity": "Open-loop gain at 1 Hz",
+      "unit": "dB",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 AC 1\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg\nL1 out inn 1G\nC1 inn 0 1G",
+      "analysis": "ac dec 20 1 100Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "db(v(out))"
+      },
+      "points": [
+        {
+          "x": 1,
+          "expect": 106.02,
+          "abs": 0.5,
+          "from": "datasheet",
+          "where": "p15, Table 5.8 (TL07xC): 200 V/mV typical"
+        }
+      ]
+    },
+    {
+      "id": "gbw",
+      "quantity": "Gain at 100 kHz, from the gain-bandwidth product",
+      "unit": "dB",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 AC 1\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg\nL1 out inn 1G\nC1 inn 0 1G",
+      "analysis": "ac dec 20 1 100Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "db(v(out))"
+      },
+      "points": [
+        {
+          "x": 100000,
+          "expect": 34.4,
+          "abs": 0.5,
+          "from": "datasheet",
+          "where": "p15, Table 5.8 (TL07xC): GBW 5.25 MHz typical, so 52.5 at 100 kHz"
+        }
+      ]
+    },
+    {
+      "id": "slew",
+      "quantity": "Slope of the output during a 10 V step, follower, 2 kOhm and 100 pF",
+      "unit": "V/s",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 PULSE(0 10 1u 1n 1n 5u 20u)\nRL out 0 2k\nCL out 0 100p\nXDUT out out inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "tran 2n 3u",
+      "measure": {
+        "kind": "at",
+        "vector": "deriv(v(out))"
+      },
+      "points": [
+        {
+          "x": "1.3u",
+          "expect": 20000000,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p16, Table 5.9 (TL07xC): slew rate 20 V/us typical"
+        }
+      ]
+    },
+    {
+      "id": "swing-high",
+      "quantity": "Highest output with 10 kOhm at +/-15 V",
+      "unit": "V",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVp inp 0 1\nVn inn 0 0\nRL out 0 10k\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 13.5,
+          "rel": 0.01,
+          "from": "datasheet",
+          "where": "p15, Table 5.8 (TL07xC): VOM typical"
+        }
+      ]
+    },
+    {
+      "id": "swing-low",
+      "quantity": "Lowest output with 10 kOhm at +/-15 V",
+      "unit": "V",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVp inp 0 -1\nVn inn 0 0\nRL out 0 10k\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": -13.5,
+          "rel": 0.01,
+          "from": "datasheet",
+          "where": "p15, Table 5.8 (TL07xC): VOM typical"
+        }
+      ]
+    },
+    {
+      "id": "iq",
+      "quantity": "Supply current of both amplifiers, no load",
+      "unit": "A",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 0\nXDUT inn inn inp vn 0 o2 o2 vp {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.0028,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p16, Table 5.8 (TL07xC): 2 x 1.4 mA typical"
+        }
+      ]
+    },
+    {
+      "id": "ib",
+      "quantity": "Input bias current",
+      "unit": "A",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 0\nXDUT inn inn inp vn 0 o2 o2 vp {model}",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(vin)"
+      },
+      "points": [
+        {
+          "expect": 6.5e-11,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p15, Table 5.8 (TL07xC): IB typical"
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "quantity": "Phase left before 180 degrees at the frequency where the gain is 1 (4.3 MHz in the model), 10 kOhm and 20 pF",
+      "unit": "deg",
+      "bench": "V1 vp 0 15\nV2 vn 0 -15\nVin inp 0 AC 1\nRL out 0 10k\nCL out 0 20p\nXDUT out inn inp vn m o2 o2 vp {model}\nRm1 vp m 1Meg\nRm2 m vn 1Meg\nL1 out inn 1G\nC1 inn 0 1G",
+      "analysis": "ac lin 1 4.3Meg 4.3Meg",
+      "measure": {
+        "kind": "at",
+        "vector": "180+57.29578*ph(v(out))"
+      },
+      "points": [
+        {
+          "expect": 56,
+          "abs": 5,
+          "from": "datasheet",
+          "where": "p16, Table 5.9 (TL07xC): phase margin typical at G = +1"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "Typical values at VS = +/-15 V and TA = 25 degC. Offset voltage is zero (the real part: 3 mV typical, 10 mV maximum). No common-mode range, so it keeps working where the real part doesn't. No output current limit. No noise, CMRR, PSRR or drift. The supply current doesn't fall at low supply voltage.",
+  "aliases": [
+    "TL072CDR"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:43:32.996Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "a99ec4a06686bc2c",
+    "pass": true,
+    "checks": [
+      {
+        "id": "aol",
+        "quantity": "Open-loop gain at 1 Hz",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "x": 1,
+            "expect": 106.02,
+            "got": 106.0143017952634,
+            "error": -0.0056982047365892186,
+            "relError": -0.0000537465076078968,
+            "allowed": 0.5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Table 5.8 (TL07xC): 200 V/mV typical"
+          }
+        ]
+      },
+      {
+        "id": "gbw",
+        "quantity": "Gain at 100 kHz, from the gain-bandwidth product",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "x": 100000,
+            "expect": 34.4,
+            "got": 34.402323905110386,
+            "error": 0.002323905110387159,
+            "relError": 0.00006755538111590579,
+            "allowed": 0.5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Table 5.8 (TL07xC): GBW 5.25 MHz typical, so 52.5 at 100 kHz"
+          }
+        ]
+      },
+      {
+        "id": "slew",
+        "quantity": "Slope of the output during a 10 V step, follower, 2 kOhm and 100 pF",
+        "unit": "V/s",
+        "pass": true,
+        "points": [
+          {
+            "x": 0.0000013,
+            "expect": 20000000,
+            "got": 19999054.094362356,
+            "error": -945.9056376442313,
+            "relError": -0.00004729528188221156,
+            "allowed": 1000000,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p16, Table 5.9 (TL07xC): slew rate 20 V/us typical"
+          }
+        ]
+      },
+      {
+        "id": "swing-high",
+        "quantity": "Highest output with 10 kOhm at +/-15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 13.5,
+            "got": 13.50024691358025,
+            "error": 0.0002469135802503075,
+            "relError": 0.000018289894833356112,
+            "allowed": 0.135,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Table 5.8 (TL07xC): VOM typical"
+          }
+        ]
+      },
+      {
+        "id": "swing-low",
+        "quantity": "Lowest output with 10 kOhm at +/-15 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": -13.5,
+            "got": -13.50024691358025,
+            "error": -0.0002469135802503075,
+            "relError": -0.000018289894833356112,
+            "allowed": 0.135,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Table 5.8 (TL07xC): VOM typical"
+          }
+        ]
+      },
+      {
+        "id": "iq",
+        "quantity": "Supply current of both amplifiers, no load",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0028,
+            "got": 0.00280000013,
+            "error": 1.299999999142265e-10,
+            "relError": 4.6428571397938035e-8,
+            "allowed": 0.000084,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p16, Table 5.8 (TL07xC): 2 x 1.4 mA typical"
+          }
+        ]
+      },
+      {
+        "id": "ib",
+        "quantity": "Input bias current",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 6.5e-11,
+            "got": 6.5e-11,
+            "error": 0,
+            "relError": 0,
+            "allowed": 3.25e-12,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p15, Table 5.8 (TL07xC): IB typical"
+          }
+        ]
+      },
+      {
+        "id": "phase",
+        "quantity": "Phase left before 180 degrees at the frequency where the gain is 1 (4.3 MHz in the model), 10 kOhm and 20 pF",
+        "unit": "deg",
+        "pass": true,
+        "points": [
+          {
+            "expect": 56,
+            "got": 54.9832655258613,
+            "error": -1.0167344741387012,
+            "relError": -0.018155972752476806,
+            "allowed": 5,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p16, Table 5.9 (TL07xC): phase margin typical at G = +1"
+          }
+        ]
+      }
+    ],
+    "log": "aol: ok\ngbw: ok\nslew: ok\nswing-high: ok\nswing-low: ok\niq: ok\nib: ok\nphase: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:43:32.998Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

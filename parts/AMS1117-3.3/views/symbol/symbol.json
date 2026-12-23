@@ -1,0 +1,86 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
+      "Description": "3.3 V low-dropout linear regulator, 1 A, SOT-223",
+      "Footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "Reference": "U",
+      "Value": "AMS1117-3.3"
+    },
+    "graphics": [
+      {
+        "a": {
+          "x": -10.16,
+          "y": 7.62
+        },
+        "b": {
+          "x": 10.16,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:AMS1117-3.3",
+    "pinNames": {
+      "hidden": false,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -10.16
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 12.7,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VOUT",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "power_out",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VIN",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

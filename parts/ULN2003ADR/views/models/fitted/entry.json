@@ -1,0 +1,534 @@
+{
+  "id": "model:shared-uln2003adr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: ULN2003ADR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-uln2003adr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf",
+    "revision": "SLRS027T"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "ULN2003ADR",
+    "manufacturer": "Texas Instruments",
+    "aliases": []
+  },
+  "form": "subckt",
+  "file": "fitted.lib",
+  "name": "ULN2003A",
+  "ports": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "e",
+    "com",
+    "c7",
+    "c6",
+    "c5",
+    "c4",
+    "c3",
+    "c2",
+    "c1"
+  ],
+  "pins": {
+    "1": "b1",
+    "2": "b2",
+    "3": "b3",
+    "4": "b4",
+    "5": "b5",
+    "6": "b6",
+    "7": "b7",
+    "8": "e",
+    "9": "com",
+    "10": "c7",
+    "11": "c6",
+    "12": "c5",
+    "13": "c4",
+    "14": "c3",
+    "15": "c2",
+    "16": "c1"
+  },
+  "datasheet": {
+    "source": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf",
+    "revision": "SLRS027T",
+    "pages": "5, 6, 14, 15"
+  },
+  "method": "The datasheet's own circuit of one channel (p14, Fig. 7-2, and p15), seven times. The three resistors are the datasheet's. The transistors' and the diode's parameters were fitted to the typical values in Table 5.6.",
+  "numbers": [
+    {
+      "name": "R1",
+      "value": "2.7",
+      "unit": "kOhm",
+      "from": "datasheet",
+      "where": "p15, section 7.3: resistor between the input and the predriver's base"
+    },
+    {
+      "name": "R2, R3",
+      "value": "7.2, 3",
+      "unit": "kOhm",
+      "from": "datasheet",
+      "where": "p15, section 7.3: resistors between base and emitter"
+    },
+    {
+      "name": "C1",
+      "value": "15",
+      "unit": "pF",
+      "from": "datasheet",
+      "where": "p6, Table 5.6 (ULN2003A): input capacitance typical"
+    },
+    {
+      "name": "is of the transistors",
+      "value": "2e-14",
+      "unit": "A",
+      "from": "FITTED",
+      "where": "fitted to VCE(sat), II and II(off) typical (II(off) is given at 70 degC)"
+    },
+    {
+      "name": "bf of the transistors",
+      "value": "200",
+      "from": "FITTED",
+      "where": "chosen between values that suit Fig. 5-3 (p10); the datasheet gives no gain"
+    },
+    {
+      "name": "R4",
+      "value": "5",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "with R5, fitted to VCE(sat)"
+    },
+    {
+      "name": "R5",
+      "value": "0.95",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "fitted to VCE(sat) at 100, 200 and 350 mA"
+    },
+    {
+      "name": "clamp diode is, rs",
+      "value": "1e-14 A, 2.55 Ohm",
+      "from": "FITTED",
+      "where": "rs so that VF is 1.7 V at 350 mA (p6, Table 5.6 (ULN2003A)); is is ngspice's default"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vcesat-100ma",
+      "quantity": "VCE(sat) at II = 250 uA, IC = 100 mA",
+      "unit": "V",
+      "bench": "I1 0 b 250u\nI2 0 c 100m\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 0.9,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), typical"
+        }
+      ]
+    },
+    {
+      "id": "vcesat-200ma",
+      "quantity": "VCE(sat) at II = 350 uA, IC = 200 mA",
+      "unit": "V",
+      "bench": "I1 0 b 350u\nI2 0 c 200m\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 1,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), typical"
+        }
+      ]
+    },
+    {
+      "id": "vcesat-350ma",
+      "quantity": "VCE(sat) at II = 500 uA, IC = 350 mA",
+      "unit": "V",
+      "bench": "I1 0 b 500u\nI2 0 c 350m\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 1.2,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), typical"
+        }
+      ]
+    },
+    {
+      "id": "vion-200ma",
+      "quantity": "Input voltage for IC = 200 mA at VCE = 2 V",
+      "unit": "V",
+      "bench": "V1 b 0 0\nV2 c 0 2\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "dc V1 0 4 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v2)",
+        "level": 0.2
+      },
+      "points": [
+        {
+          "expect": 2.4,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), maximum"
+        }
+      ]
+    },
+    {
+      "id": "vion-250ma",
+      "quantity": "Input voltage for IC = 250 mA at VCE = 2 V",
+      "unit": "V",
+      "bench": "V1 b 0 0\nV2 c 0 2\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "dc V1 0 4 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v2)",
+        "level": 0.25
+      },
+      "points": [
+        {
+          "expect": 2.7,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), maximum"
+        }
+      ]
+    },
+    {
+      "id": "vion-300ma",
+      "quantity": "Input voltage for IC = 300 mA at VCE = 2 V",
+      "unit": "V",
+      "bench": "V1 b 0 0\nV2 c 0 2\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "dc V1 0 4 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v2)",
+        "level": 0.3
+      },
+      "points": [
+        {
+          "expect": 3,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), maximum"
+        }
+      ]
+    },
+    {
+      "id": "ii",
+      "quantity": "Input current at VI = 3.85 V, output open",
+      "unit": "A",
+      "bench": "V1 b 0 3.85\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRC c 0 1G\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)"
+      },
+      "points": [
+        {
+          "expect": 0.00093,
+          "rel": 0.05,
+          "from": "datasheet",
+          "where": "p6, Table 5.6 (ULN2003A), typical; output open as in p12, Fig. 6-4"
+        }
+      ]
+    },
+    {
+      "id": "iioff-min",
+      "quantity": "Input current when IC has reached 500 uA at VCE = 50 V",
+      "unit": "A",
+      "bench": "I1 0 b 0\nV2 c 0 50\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "dc I1 0 150u 0.1u",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "-i(v2)",
+        "level": 0.0005
+      },
+      "points": [
+        {
+          "expect": 0.00005,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p6, Table 5.6 (ULN2003A), II(off) minimum"
+        }
+      ]
+    },
+    {
+      "id": "vf",
+      "quantity": "Clamp diode's forward voltage at 350 mA",
+      "unit": "V",
+      "bench": "V1 com 0 0\nI1 0 c 350m\nXDUT 0 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(c)"
+      },
+      "points": [
+        {
+          "expect": 1.7,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p6, Table 5.6 (ULN2003A), typical"
+        }
+      ]
+    },
+    {
+      "id": "icex",
+      "quantity": "Collector cutoff current at 50 V, input open",
+      "unit": "A",
+      "bench": "V2 c 0 50\nR1 b 0 1T\nXDUT b 0 0 0 0 0 0 0 com o o o o o o c {model}\nRO o 0 1k\nRCM com 0 1G",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v2)"
+      },
+      "points": [
+        {
+          "expect": 0.00005,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p5, Table 5.6 (ULN2003A), maximum"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "TA = 25 degC typical. No thermal limit and no breakdown above 50 V. Switching delays (0.25 us typical) are not modelled: the model switches faster. Above about 350 mA the fit wasn't checked. The off-state input current is 82 uA at 25 degC; the datasheet gives it at 70 degC only (50 uA minimum, 65 uA typical), so the check against the minimum compares two temperatures. At 70 degC the model gives 69 uA. The parasitic diodes from E to each input and output (Fig. 7-2) are left out, so nothing conducts when a pin goes below E.",
+  "aliases": [
+    "ULN2003ADR"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:44:05.791Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "94e1519528f8fda2",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vcesat-100ma",
+        "quantity": "VCE(sat) at II = 250 uA, IC = 100 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.9,
+            "got": 0.897233067029063,
+            "error": -0.002766932970936997,
+            "relError": -0.0030743699677077746,
+            "allowed": 0.045000000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), typical"
+          }
+        ]
+      },
+      {
+        "id": "vcesat-200ma",
+        "quantity": "VCE(sat) at II = 350 uA, IC = 200 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1,
+            "got": 1.014538865585762,
+            "error": 0.014538865585761895,
+            "relError": 0.014538865585761895,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), typical"
+          }
+        ]
+      },
+      {
+        "id": "vcesat-350ma",
+        "quantity": "VCE(sat) at II = 500 uA, IC = 350 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.2,
+            "got": 1.175955999560336,
+            "error": -0.024044000439664037,
+            "relError": -0.020036667033053367,
+            "allowed": 0.06,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), typical"
+          }
+        ]
+      },
+      {
+        "id": "vion-200ma",
+        "quantity": "Input voltage for IC = 200 mA at VCE = 2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.4,
+            "got": 1.8635210034726875,
+            "error": -0.5364789965273125,
+            "relError": -0.22353291521971352,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), maximum"
+          }
+        ]
+      },
+      {
+        "id": "vion-250ma",
+        "quantity": "Input voltage for IC = 250 mA at VCE = 2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 2.7,
+            "got": 1.9273317257624702,
+            "error": -0.7726682742375299,
+            "relError": -0.28617343490278885,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), maximum"
+          }
+        ]
+      },
+      {
+        "id": "vion-300ma",
+        "quantity": "Input voltage for IC = 300 mA at VCE = 2 V",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 3,
+            "got": 1.98893078150429,
+            "error": -1.01106921849571,
+            "relError": -0.3370230728319033,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), maximum"
+          }
+        ]
+      },
+      {
+        "id": "ii",
+        "quantity": "Input current at VI = 3.85 V, output open",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00093,
+            "got": 0.0009566750134336966,
+            "error": 0.000026675013433696522,
+            "relError": 0.028682810143759698,
+            "allowed": 0.000046500000000000005,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6, Table 5.6 (ULN2003A), typical; output open as in p12, Fig. 6-4"
+          }
+        ]
+      },
+      {
+        "id": "iioff-min",
+        "quantity": "Input current when IC has reached 500 uA at VCE = 50 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00005,
+            "got": 0.00008162796839009897,
+            "error": 0.000031627968390098966,
+            "relError": 0.6325593678019793,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6, Table 5.6 (ULN2003A), II(off) minimum"
+          }
+        ]
+      },
+      {
+        "id": "vf",
+        "quantity": "Clamp diode's forward voltage at 350 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.7,
+            "got": 1.699132850510387,
+            "error": -0.0008671494896128618,
+            "relError": -0.0005100879350663893,
+            "allowed": 0.051,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p6, Table 5.6 (ULN2003A), typical"
+          }
+        ]
+      },
+      {
+        "id": "icex",
+        "quantity": "Collector cutoff current at 50 V, input open",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.00005,
+            "got": 4.992164726040771e-8,
+            "error": -0.000049950078352739594,
+            "relError": -0.9990015670547918,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p5, Table 5.6 (ULN2003A), maximum"
+          }
+        ]
+      }
+    ],
+    "log": "vcesat-100ma: ok\nvcesat-200ma: ok\nvcesat-350ma: ok\nvion-200ma: ok\nvion-250ma: ok\nvion-300ma: ok\nii: ok\niioff-min: ok\nvf: ok\nicex: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:44:05.795Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

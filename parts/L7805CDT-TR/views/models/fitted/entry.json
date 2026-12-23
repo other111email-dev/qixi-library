@@ -1,0 +1,488 @@
+{
+  "id": "model:shared-l7805cdt-tr:fitted",
+  "kind": "sim-model",
+  "title": "Simulation model: L7805CDT-TR",
+  "simModelSchemaVersion": 2,
+  "entry": "fitted",
+  "cell": "shared-l7805cdt-tr",
+  "level": "electrical",
+  "language": "spice",
+  "source": {
+    "kind": "fitted",
+    "datasheet": "https://www.st.com/resource/en/datasheet/l78.pdf",
+    "revision": "DS0422 Rev 38"
+  },
+  "corners": [
+    "typ"
+  ],
+  "sims": [
+    "ngspice"
+  ],
+  "part": {
+    "mpn": "L7805CDT-TR",
+    "manufacturer": "STMicroelectronics",
+    "aliases": []
+  },
+  "form": "behavioural",
+  "file": "fitted.lib",
+  "name": "L7805C",
+  "ports": [
+    "in",
+    "gnd",
+    "out"
+  ],
+  "pins": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+  },
+  "datasheet": {
+    "source": "https://www.st.com/resource/en/datasheet/l78.pdf",
+    "revision": "DS0422 Rev 38",
+    "pages": "13, 30, 31"
+  },
+  "method": "Behavioural: the output follows the lower of two straight lines (regulation and dropout) and a current limit. Table 10 (p13) gives most numbers; the two dropout constants, the quiescent current and the fall of the current limit were read off Figures 28, 33 and 29.",
+  "numbers": [
+    {
+      "name": "vset",
+      "value": "5.0085",
+      "unit": "V",
+      "from": "datasheet",
+      "where": "p13, Table 10: VO 5 V typical at IO = 500 mA, plus 500 mA x rout"
+    },
+    {
+      "name": "kline",
+      "value": "0.1667",
+      "unit": "mV/V",
+      "from": "datasheet",
+      "where": "p13, Table 10: line regulation 3 mV typical over VI = 7 to 25 V"
+    },
+    {
+      "name": "rout",
+      "value": "17",
+      "unit": "mOhm",
+      "from": "datasheet",
+      "where": "p13, Table 10: output resistance, typical at 1 kHz; used at DC too"
+    },
+    {
+      "name": "vd0",
+      "value": "1.48",
+      "unit": "V",
+      "from": "FITTED",
+      "where": "fitted to p30, Fig. 28 at 25 degC, 20 mA to 1 A, and Table 10's 2 V at 1 A"
+    },
+    {
+      "name": "rdo",
+      "value": "0.52",
+      "unit": "Ohm",
+      "from": "FITTED",
+      "where": "fitted with vd0"
+    },
+    {
+      "name": "ipk",
+      "value": "2.2",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p13, Table 10: short circuit peak current"
+    },
+    {
+      "name": "isc",
+      "value": "0.75",
+      "unit": "A",
+      "from": "datasheet",
+      "where": "p13, Table 10: short circuit current at VI = 35 V"
+    },
+    {
+      "name": "kfold",
+      "value": "0.058",
+      "unit": "A/V",
+      "from": "FITTED",
+      "where": "slope read off p30, Fig. 29, 25 degC curve"
+    },
+    {
+      "name": "iq",
+      "value": "4.2",
+      "unit": "mA",
+      "from": "datasheet",
+      "where": "p31, Fig. 33 at 25 degC, VI = 10 V, IO = 500 mA; Table 10 gives only 8 mA maximum"
+    },
+    {
+      "name": "1 kOhm past the current limit and for reverse current",
+      "value": "1",
+      "unit": "kOhm",
+      "from": "FITTED",
+      "where": "chosen large enough to act as a limit and small enough to solve; not a datasheet value"
+    },
+    {
+      "name": "quiescent current's fall below about 5 V input",
+      "value": "tanh(VI/3)",
+      "from": "FITTED",
+      "where": "chosen so the current reaches zero at zero input; not a datasheet curve"
+    }
+  ],
+  "checks": [
+    {
+      "id": "vout",
+      "quantity": "Output voltage at VI = 10 V, IO = 500 mA",
+      "unit": "V",
+      "bench": "V1 in 0 10\nXDUT in 0 out {model}\nI1 out 0 0.5",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(out)"
+      },
+      "points": [
+        {
+          "expect": 5,
+          "rel": 0.002,
+          "from": "datasheet",
+          "where": "p13, Table 10, VO typical"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "quantity": "Line regulation, VI = 7 to 25 V, 500 mA",
+      "unit": "V",
+      "bench": "V1 a 0 25\nV2 b 0 7\nXDUT a 0 oa {model}\nX2 b 0 ob {model}\nI1 oa 0 0.5\nI2 ob 0 0.5",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(oa)-v(ob)"
+      },
+      "points": [
+        {
+          "expect": 0.003,
+          "rel": 0.1,
+          "from": "datasheet",
+          "where": "p13, Table 10, line regulation typical"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "quantity": "Load regulation, IO = 5 mA to 1.5 A",
+      "unit": "V",
+      "bench": "V1 in 0 10\nXDUT in 0 oa {model}\nX2 in 0 ob {model}\nI1 oa 0 5m\nI2 ob 0 1.5",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "v(oa)-v(ob)"
+      },
+      "points": [
+        {
+          "expect": 0.1,
+          "bound": "max",
+          "from": "datasheet",
+          "where": "p13, Table 10, load regulation maximum"
+        }
+      ]
+    },
+    {
+      "id": "dropout-1a",
+      "quantity": "Input voltage at which VO has fallen 5 % at 1 A",
+      "unit": "V",
+      "bench": "V1 in 0 5\nXDUT in 0 out {model}\nI1 out 0 1",
+      "analysis": "dc V1 5 10 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 4.75
+      },
+      "points": [
+        {
+          "expect": 6.75,
+          "abs": 0.05,
+          "from": "datasheet",
+          "where": "p13, Table 10, Vd 2 V typical; 5 % as defined in p30, Fig. 28"
+        }
+      ]
+    },
+    {
+      "id": "dropout-200ma",
+      "quantity": "Input voltage at which VO has fallen 5 % at 200 mA",
+      "unit": "V",
+      "bench": "V1 in 0 5\nXDUT in 0 out {model}\nI1 out 0 0.2",
+      "analysis": "dc V1 5 10 0.01",
+      "measure": {
+        "kind": "x_at_level",
+        "vector": "v(out)",
+        "level": 4.75
+      },
+      "points": [
+        {
+          "expect": 6.33,
+          "abs": 0.1,
+          "from": "datasheet",
+          "where": "p30, Fig. 28, 25 degC: about 1.58 V, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "isc",
+      "quantity": "Short circuit current at VI = 35 V",
+      "unit": "A",
+      "bench": "V1 in 0 35\nXDUT in 0 out {model}\nV2 out 0 0",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v2)"
+      },
+      "points": [
+        {
+          "expect": 0.75,
+          "rel": 0.02,
+          "from": "datasheet",
+          "where": "p13, Table 10, Isc typical"
+        }
+      ]
+    },
+    {
+      "id": "ipeak-15v",
+      "quantity": "Output current limit at VI - VO = 15 V",
+      "unit": "A",
+      "bench": "V1 in 0 19\nXDUT in 0 out {model}\nV2 out 0 4",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "i(v2)"
+      },
+      "points": [
+        {
+          "expect": 1.6,
+          "abs": 0.1,
+          "from": "datasheet",
+          "where": "p30, Fig. 29, 25 degC curve, read by eye"
+        }
+      ]
+    },
+    {
+      "id": "iq",
+      "quantity": "Quiescent current at VI = 10 V",
+      "unit": "A",
+      "bench": "V1 in 0 10\nXDUT in 0 out {model}\nI1 out 0 0.5",
+      "analysis": "op",
+      "measure": {
+        "kind": "at",
+        "vector": "-i(v1)-0.5"
+      },
+      "points": [
+        {
+          "expect": 0.0042,
+          "rel": 0.03,
+          "from": "datasheet",
+          "where": "p31, Fig. 33 at 25 degC"
+        }
+      ]
+    },
+    {
+      "id": "svr",
+      "quantity": "Supply voltage rejection at 120 Hz",
+      "unit": "dB",
+      "bench": "V1 in 0 DC 13 AC 1\nXDUT in 0 out {model}\nI1 out 0 0.5",
+      "analysis": "ac lin 1 120 120",
+      "measure": {
+        "kind": "at",
+        "vector": "-db(v(out))"
+      },
+      "points": [
+        {
+          "expect": 62,
+          "bound": "min",
+          "from": "datasheet",
+          "where": "p13, Table 10, SVR minimum"
+        }
+      ]
+    }
+  ],
+  "default": true,
+  "limits": "TJ = 25 degC only: no temperature drift, no thermal shutdown or heating. No dynamics: load and line transients, output impedance above about 1 kHz, supply rejection's fall with frequency and noise are left out. The minimum load current, the current limit below 5 V across the part, and current into the output from outside are not modelled.",
+  "aliases": [
+    "L7805CDT-TR"
+  ],
+  "validation": {
+    "at": "2026-12-23T16:38:08.035Z",
+    "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
+    "simulator": "ngspice-43 (shared library)",
+    "modelHash": "ac2825ddf38624d9",
+    "pass": true,
+    "checks": [
+      {
+        "id": "vout",
+        "quantity": "Output voltage at VI = 10 V, IO = 500 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 5,
+            "got": 5.000000000000001,
+            "error": 8.881784197001252e-16,
+            "relError": 1.7763568394002506e-16,
+            "allowed": 0.01,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, VO typical"
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "quantity": "Line regulation, VI = 7 to 25 V, 500 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.003,
+            "got": 0.00300060000000002,
+            "error": 6.000000000198555e-7,
+            "relError": 0.0002000000000066185,
+            "allowed": 0.00030000000000000003,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, line regulation typical"
+          }
+        ]
+      },
+      {
+        "id": "load",
+        "quantity": "Load regulation, IO = 5 mA to 1.5 A",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.1,
+            "got": 0.02541499999999974,
+            "error": -0.07458500000000026,
+            "relError": -0.7458500000000026,
+            "allowed": 0,
+            "bound": "max",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, load regulation maximum"
+          }
+        ]
+      },
+      {
+        "id": "dropout-1a",
+        "quantity": "Input voltage at which VO has fallen 5 % at 1 A",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 6.75,
+            "got": 6.75,
+            "error": 0,
+            "relError": 0,
+            "allowed": 0.05,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, Vd 2 V typical; 5 % as defined in p30, Fig. 28"
+          }
+        ]
+      },
+      {
+        "id": "dropout-200ma",
+        "quantity": "Input voltage at which VO has fallen 5 % at 200 mA",
+        "unit": "V",
+        "pass": true,
+        "points": [
+          {
+            "expect": 6.33,
+            "got": 6.3340000000000005,
+            "error": 0.004000000000000448,
+            "relError": 0.0006319115323855368,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p30, Fig. 28, 25 degC: about 1.58 V, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "isc",
+        "quantity": "Short circuit current at VI = 35 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.75,
+            "got": 0.7549998325028474,
+            "error": 0.004999832502847412,
+            "relError": 0.006666443337129883,
+            "allowed": 0.015,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, Isc typical"
+          }
+        ]
+      },
+      {
+        "id": "ipeak-15v",
+        "quantity": "Output current limit at VI - VO = 15 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 1.6,
+            "got": 1.620982443598459,
+            "error": 0.02098244359845891,
+            "relError": 0.01311402724903682,
+            "allowed": 0.1,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p30, Fig. 29, 25 degC curve, read by eye"
+          }
+        ]
+      },
+      {
+        "id": "iq",
+        "quantity": "Quiescent current at VI = 10 V",
+        "unit": "A",
+        "pass": true,
+        "points": [
+          {
+            "expect": 0.0042,
+            "got": 0.004189323463390071,
+            "error": -0.000010676536609928629,
+            "relError": -0.0025420325261734833,
+            "allowed": 0.000126,
+            "pass": true,
+            "from": "datasheet",
+            "where": "p31, Fig. 33 at 25 degC"
+          }
+        ]
+      },
+      {
+        "id": "svr",
+        "quantity": "Supply voltage rejection at 120 Hz",
+        "unit": "dB",
+        "pass": true,
+        "points": [
+          {
+            "expect": 62,
+            "got": 75.5612880034399,
+            "error": 13.561288003439898,
+            "relError": 0.21873045166838545,
+            "allowed": 0,
+            "bound": "min",
+            "pass": true,
+            "from": "datasheet",
+            "where": "p13, Table 10, SVR minimum"
+          }
+        ]
+      }
+    ],
+    "log": "vout: ok\nline: ok\nload: ok\ndropout-1a: ok\ndropout-200ma: ok\nisc: ok\nipeak-15v: ok\niq: ok\nsvr: ok"
+  },
+  "provenance": {
+    "origin": "ai",
+    "by": "claude-opus-5-6",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "on_behalf_of": "Ben",
+    "date": "2026-12-23T16:38:08.042Z",
+    "verification": {
+      "level": "unverified"
+    }
+  }
+}

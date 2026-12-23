@@ -1,0 +1,27 @@
+* TL072C dual op amp at VS = +/-15 V and TA = 25 degC, behavioural, from TI's datasheet SLOS080W
+* Each amplifier: a slew-limited transconductance into 100 pF (gain, bandwidth, slew rate), a second pole (phase margin),
+* the output swing, and the open-loop output resistance.
+.subckt TL072C out1 inn1 inp1 vn inp2 inn2 out2 vp
+.subckt tl072c_amp inp inn vp vn out
+.param cc=100p gm={6.283185*5.25Meg*100p} rg={2e5/(6.283185*5.25Meg*100p)} isl={21.25Meg*100p} f2=7.1Meg hr=1.331 ro=125
+B1 mid 0 V = (V(vp)+V(vn))/2
+B2 mid x I = isl*tanh(gm*V(inp,inn)/isl) - 0.1*max(V(x)-V(vp)+hr-0.05, 0) - 0.1*min(V(x)-V(vn)-hr+0.05, 0)
+R1 x mid {rg}
+C1 x mid {cc}
+E2 y0 mid x mid 1
+R2 y0 y 1k
+C2 y mid {1/(6.283185*f2*1k)}
+B3 o 0 V = min(max(V(y), V(vn)+hr), V(vp)-hr)
+V3 o o1 0
+R3 o1 out {ro}
+B4 vp 0 I = max(I(V3), 0)
+B5 vn 0 I = min(I(V3), 0)
+I1 vp vn 1.4m
+I2 inp vn 65p
+I3 inn vn 65p
+R4 inp mid 1T
+R5 inn mid 1T
+.ends tl072c_amp
+X1 inp1 inn1 vp vn out1 tl072c_amp
+X2 inp2 inn2 vp vn out2 tl072c_amp
+.ends TL072C

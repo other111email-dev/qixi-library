@@ -1,0 +1,86 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://www.st.com/resource/en/datasheet/l78.pdf",
+      "Description": "5 V positive linear regulator, up to 1.5 A, DPAK (TO-252)",
+      "Footprint": "Package_TO_SOT_SMD:TO-252-2",
+      "Reference": "U",
+      "Value": "L7805CDT-TR"
+    },
+    "graphics": [
+      {
+        "a": {
+          "x": -10.16,
+          "y": 7.62
+        },
+        "b": {
+          "x": 10.16,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 1,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:L7805CDT-TR",
+    "pinNames": {
+      "hidden": false,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 0,
+        "at": {
+          "x": -12.7,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "INPUT",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -10.16
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "GND",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 1
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 12.7,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "OUTPUT",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "power_out",
+        "unit": 1
+      }
+    ],
+    "power": "none",
+    "unitCount": 1
+  }
+}

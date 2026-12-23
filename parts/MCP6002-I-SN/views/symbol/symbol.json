@@ -1,0 +1,360 @@
+{
+  "symbol": {
+    "fields": {
+      "Datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf",
+      "Description": "Dual low-power rail-to-rail op amp, 1 MHz, 1.8 to 6 V supply, -40 to 85 °C, SOIC-8",
+      "Footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "Reference": "U",
+      "Value": "MCP6002-I/SN"
+    },
+    "graphics": [
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -5.08,
+            "y": 6.35
+          },
+          {
+            "x": 6.35,
+            "y": 0
+          },
+          {
+            "x": -5.08,
+            "y": -6.35
+          },
+          {
+            "x": -5.08,
+            "y": 6.35
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -4.318,
+            "y": 2.54
+          },
+          {
+            "x": -2.794,
+            "y": 2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.556,
+            "y": 3.302
+          },
+          {
+            "x": -3.556,
+            "y": 1.778
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -4.318,
+            "y": -2.54
+          },
+          {
+            "x": -2.794,
+            "y": -2.54
+          }
+        ],
+        "unit": 1,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -5.08,
+            "y": 6.35
+          },
+          {
+            "x": 6.35,
+            "y": 0
+          },
+          {
+            "x": -5.08,
+            "y": -6.35
+          },
+          {
+            "x": -5.08,
+            "y": 6.35
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -4.318,
+            "y": 2.54
+          },
+          {
+            "x": -2.794,
+            "y": 2.54
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -3.556,
+            "y": 3.302
+          },
+          {
+            "x": -3.556,
+            "y": 1.778
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "polyline",
+        "pts": [
+          {
+            "x": -4.318,
+            "y": -2.54
+          },
+          {
+            "x": -2.794,
+            "y": -2.54
+          }
+        ],
+        "unit": 2,
+        "width": 0.254
+      },
+      {
+        "a": {
+          "x": -3.81,
+          "y": 5.08
+        },
+        "b": {
+          "x": 3.81,
+          "y": -5.08
+        },
+        "bodyStyle": 1,
+        "fill": "background",
+        "kind": "rect",
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "at": {
+          "x": 0,
+          "y": 3.81
+        },
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "text",
+        "style": {
+          "angle": 0,
+          "bold": false,
+          "h": "center",
+          "hidden": false,
+          "italic": false,
+          "size": 1.27,
+          "v": "center"
+        },
+        "text": "VDD",
+        "unit": 3,
+        "width": 0.254
+      },
+      {
+        "at": {
+          "x": 0,
+          "y": -3.81
+        },
+        "bodyStyle": 1,
+        "fill": "none",
+        "kind": "text",
+        "style": {
+          "angle": 0,
+          "bold": false,
+          "h": "center",
+          "hidden": false,
+          "italic": false,
+          "size": 1.27,
+          "v": "center"
+        },
+        "text": "VSS",
+        "unit": 3,
+        "width": 0.254
+      }
+    ],
+    "libId": "shared:MCP6002-I-SN",
+    "pinNames": {
+      "hidden": true,
+      "offset": 0.508
+    },
+    "pinNumbersHidden": false,
+    "pins": [
+      {
+        "angle": 180,
+        "at": {
+          "x": 10.16,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "VOUTA",
+        "nameSize": 1.27,
+        "number": "1",
+        "numberSize": 1.27,
+        "type": "output",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VINA-",
+        "nameSize": 1.27,
+        "number": "2",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VINA+",
+        "nameSize": 1.27,
+        "number": "3",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 1
+      },
+      {
+        "angle": 90,
+        "at": {
+          "x": 0,
+          "y": -7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VSS",
+        "nameSize": 1.27,
+        "number": "4",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 3
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": 2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VINB+",
+        "nameSize": 1.27,
+        "number": "5",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 2
+      },
+      {
+        "angle": 0,
+        "at": {
+          "x": -7.62,
+          "y": -2.54
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VINB-",
+        "nameSize": 1.27,
+        "number": "6",
+        "numberSize": 1.27,
+        "type": "input",
+        "unit": 2
+      },
+      {
+        "angle": 180,
+        "at": {
+          "x": 10.16,
+          "y": 0
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 3.81,
+        "name": "VOUTB",
+        "nameSize": 1.27,
+        "number": "7",
+        "numberSize": 1.27,
+        "type": "output",
+        "unit": 2
+      },
+      {
+        "angle": 270,
+        "at": {
+          "x": 0,
+          "y": 7.62
+        },
+        "bodyStyle": 1,
+        "hidden": false,
+        "length": 2.54,
+        "name": "VDD",
+        "nameSize": 1.27,
+        "number": "8",
+        "numberSize": 1.27,
+        "type": "power_in",
+        "unit": 3
+      }
+    ],
+    "power": "none",
+    "unitCount": 3
+  }
+}
