@@ -7,9 +7,9 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { BAD_SAMPLES } from "./bad-samples.mjs";
-import { checkFolder, readFolder } from "./check.mjs";
+import { checkFolder, plain, readFolder } from "./check.mjs";
 import { kicadDrawings } from "./make-kicad-fingerprints.mjs";
-import { checkLibrary, frontMatter, modelHash, readFingerprints, spiceProblem, stepFingerprint, symbolDrawings, symbolFingerprint } from "./rules.mjs";
+import { checkLibrary, frontMatter, LIMITS, modelHash, readFingerprints, spiceProblem, stepFingerprint, symbolDrawings, symbolFingerprint } from "./rules.mjs";
 import { findNgspice, judge, parseRaw } from "./simulate.mjs";
 
 const parts = fileURLToPath(new URL("../parts", import.meta.url));
@@ -113,6 +113,18 @@ test("a check is judged as Qixi does", () => {
   assert.ok(Math.abs(run({ kind: "x_at_max" }, { expect: 1.2 }, [0, 1, 2].map(parabola)).got - 1.2) < 1e-9);
 });
 
+test("megabytes of one letter don't hang the check", () => {
+  // Each took minutes to hours at its size limit before: a pattern began again at every character.
+  const page = (body) => [{ path: "README.md", type: "file", size: 0, read: () => new TextEncoder().encode(`---\nname: shared\n---\n${body}`) }];
+  const t0 = Date.now();
+  for (const body of ["a".repeat(LIMITS.records), "<a".repeat(LIMITS.small / 2), "](".repeat(LIMITS.small / 2), "[a](https://a/".repeat(LIMITS.small / 14), "BEGIN ".repeat(LIMITS.records / 6)]) checkLibrary(page(body));
+  assert.ok(Date.now() - t0 < 20_000, `${Date.now() - t0} ms`); // about 0.2 s here; far below the old times, far above a busy computer's
+});
+
+test("a contributor's text can't be a command to GitHub's runner", () => {
+  for (const t of ["::stop-commands::x", "a ##[add-path]x", "a\n::error::x"]) assert.doesNotMatch(plain(t), /::|##\[|\n/);
+});
+
 const ngspice = findNgspice();
 test("simulations: recorded results hold, and better or worse ones are refused", { skip: ngspice ? false : "ngspice isn't installed" }, () => inTemp((dir) => {
   const good = checkFolder(dir, { ngspice });
@@ -125,6 +137,13 @@ test("simulations: recorded results hold, and better or worse ones are refused",
   writeFileSync(path, JSON.stringify(doc, null, 2));
   const r = checkFolder(dir, { ngspice });
   assert.ok(r.problems.length && r.problems.every((p) => p.rule === "results"), show(r));
+}));
+
+test("a recorded value that ngspice doesn't give is refused", { skip: ngspice ? false : "ngspice isn't installed" }, () => inTemp((dir) => {
+  const path = join(dir, "ZHO-0420S-05A4.5/views/models/fitted/entry.json"), doc = JSON.parse(readFileSync(path, "utf8"));
+  doc.validation.checks[0].points[0].got *= 1.01;
+  writeFileSync(path, JSON.stringify(doc, null, 2));
+  assert.match(show(checkFolder(dir, { ngspice })), /the recorded value is/);
 }));
 
 test("without ngspice the check fails rather than passing unrun", () => {

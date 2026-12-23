@@ -28,7 +28,7 @@ Make the part in Qixi, in a library called `shared`, then copy its folder into `
 
 Anything else is refused, and so are links to files, programs, archives and very large files. The limits are at the top of [tools/rules.mjs](tools/rules.mjs).
 
-A simulation model may use ordinary SPICE elements and ngspice's built-in models. It can't have `.control` blocks, `.include` or `.lib`, comments starting `*#`, or anything that reads a file: ngspice would run commands or open files on the computer of whoever uses the part.
+A simulation model may use ordinary SPICE elements and ngspice's built-in models. All of it goes inside one `.subckt`, helpers too, without `.options`, so it can't change anything else in the circuit of whoever uses it. It can't have `.control` blocks, `.include` or `.lib`, comments starting `*#`, or anything that reads a file: ngspice would run commands or open files on the computer of whoever uses the part.
 
 ## Check it yourself
 

@@ -32,6 +32,9 @@ const header = (fn) => edit(DS, (t) => {
   return [JSON.stringify(o), ...rest].join("\n");
 });
 const model = (line) => edit(LIB, (t) => t.replace(".ends GL55XX", `${line}\n.ends GL55XX`));
+const all = (from, to) => (l) => l.map((e) => (e.type === "file" && !e.path.endsWith(".step") ? file(e.path, dec.decode(e.read()).replaceAll(from, to)) : e));
+const front = (line) => edit(R, (t) => t.replace("\nprovenance:", `\n${line}\nprovenance:`));
+const deep = (n) => "[".repeat(n) + "]".repeat(n);
 const check0 = (fn) => json(ENTRY, (o) => fn(o.checks[0]));
 
 /** [name, rule, change] */
@@ -57,6 +60,11 @@ export const BAD_SAMPLES = [
   ["a second line in a check's analysis", "simulation", check0((c) => (c.analysis = "tran 1n 10u\nshell ls"))],
   ["a second line in a check's vector", "simulation", check0((c) => (c.measure.vector = "v(a)\nshell ls"))],
   ["a redirect in a check's vector", "simulation", check0((c) => (c.measure.vector = "v(a) > out"))],
+  ["a model type hidden behind a comma", "simulation", model(".model t,d_process d(clk_delay=1n)")],
+  ["a part of someone else's circuit", "simulation", edit(LIB, (t) => `${t}R999 0 vdd 1m\n`)],
+  ["a variable for someone else's circuit", "simulation", edit(LIB, (t) => `.param vcc=1\n${t}`)],
+  ["settings for the whole simulation", "simulation", model(".options reltol=1")],
+  ["a second .subckt that could replace another model", "simulation", edit(LIB, (t) => `${t}.subckt NE555 a b\nR1 a b 1\n.ends\n`)],
   // Paths, links, programs, sizes
   ["a path that leaves the folder", "path", add("../evil.json")],
   ["an absolute path", "path", add("/tmp/evil.json")],
@@ -73,6 +81,12 @@ export const BAD_SAMPLES = [
   ["a hidden file", "name", add(`${P}/.gitattributes`)],
   ["a Windows device name", "name", add(`${P}/views/datasheet/data/con.csv`)],
   ["two names that differ in capitals", "name", add(`${P}/readme.md`)],
+  ["a part's file where a folder is", "name", (l) => [...l, file("README.md/README.md", "x")]],
+  ["a spreadsheet formula after a space", "program", add(`${P}/views/datasheet/data/x.csv`, 'a,b\n" =1+1",2\n')],
+  ["a spreadsheet formula with a plus", "program", add(`${P}/views/datasheet/data/x.csv`, "a,b\n+cmd|' /C calc'!A0,2\n")],
+  ["JSON nested without end", "size", edit(`${P}/views/3d/3d.jsonl`, (t) => `${t}{"a":${deep(100_000)}}\n`)],
+  ["a 3D record reading another file", "outside", edit(`${P}/views/3d/3d.jsonl`, (t) => `${t}{"kind":"feature","feature":"imported","step":"projects/secret/case.step"}\n`)],
+  ["a STEP file that names another file", "outside", edit(STEP, (t) => t.replace("DATA;", "DATA;\n#999999=DOCUMENT_FILE/**/('x','','',#1,'','');"))],
   ["an oversized model", "size", edit(LIB, (t) => t + "* x\n".repeat(20_000))],
   ["an oversized 3D model", "size", (l) => l.map((e) => (e.path === STEP ? { ...e, size: 50_000_000 } : e))],
   ["too many files", "size", (l) => [...l, ...Array.from({ length: 80 }, (_, i) => file(`${P}/views/datasheet/data/t${i}.csv`, "a\n1\n"))]],
@@ -91,6 +105,8 @@ export const BAD_SAMPLES = [
   ["a KiCad symbol library file", "kicad-file", add(`${P}/views/symbol/x.kicad_sym`)],
   ["a KiCad symbol by name", "kicad-symbol", json(SYM, (o) => (o.symbol.libId = "Device:R_Photo"))],
   ["a KiCad 3D model by its header", "kicad-model", edit(STEP, (t) => t.replace("Niulang (D0212)", "kicad StepUp"))],
+  ["a graphic whose size isn't a number", "format", json(SYM, (o) => o.symbol.graphics.push({ kind: "circle", center: { x: 0, y: 0 }, radius: "1" }))],
+  ["a graphic of an unknown kind", "format", json(SYM, (o) => o.symbol.graphics.push({ kind: "image", data: "x" }))],
   // Private things
   ["a home folder path", "private", edit(R, (t) => `${t}\nSee /home/someone/parts\n`)],
   ["a Windows user path", "private", edit(R, (t) => `${t}\nSee C:\\Users\\someone\\parts\n`)],
@@ -103,7 +119,15 @@ export const BAD_SAMPLES = [
   ["HTML in the README", "link", edit(R, (t) => `${t}\n<script>x</script>\n`)],
   ["a link that runs something", "link", edit(R, (t) => `${t}\n[x](javascript:alert(1))\n`)],
   ["a datasheet address that isn't one", "link", header((o) => (o.sources[0].url = "javascript:alert(1)"))],
+  ["a link by reference", "link", edit(R, (t) => `${t}\n[x][y]\n\n[y]: javascript:alert(1)\n`)],
+  ["a script address in the front matter", "link", edit(R, (t) => t.replace("  distributors: {}", '  distributors:\n    lcsc: "javascript:alert(1)"'))],
+  ["HTML in the library's own page", "link", edit("README.md", (t) => `${t}\n<script>x</script>\n`)],
   // Labels, sources and results
+  ["claims a person's check of one number", "label", edit(DS, (t) => `${t}{"kind":"issue","id":"x","verification":{"level":"verified"}}\n`)],
+  ["claims a person's check in a 3D record", "label", edit(`${P}/views/3d/3d.jsonl`, (t) => `${t}{"kind":"feature","prov":{"ver":{"level":"verified","history":[{"by":"Ben"}]}}}\n`)],
+  ["a check that expects infinity", "format", edit(ENTRY, (t) => t.replace(/"expect": [\d.]+/, '"expect": 1e999'))],
+  ["a tolerance that isn't a number", "simulation", check0((c) => (c.points[0].rel = "1e9"))],
+  ["results for other expected values", "results", json(ENTRY, (o) => (o.validation.checks[0].points[0].expect = 1))],
   ["claims a person's check", "label", edit(R, (t) => t.replace("level: unverified", "level: verified"))],
   ["carries a review", "label", json(ENTRY, (o) => (o.review = { level: "verified", by: "someone" }))],
   ["says failing checks pass", "label", json(ENTRY, (o) => (o.validation.pass = true))],
@@ -120,6 +144,14 @@ export const BAD_SAMPLES = [
   ["a changed model with old results", "results", edit(LIB, (t) => t.replace("pr10=15k", "pr10=16k"))],
   ["no results", "results", json(ENTRY, (o) => delete o.validation)],
   // Format
+  ["a library with another name", "id", all("shared", "parts")],
+  ["the library's page with an outside source", "format", edit("README.md", (t) => t.replace("title:", "pin:\n  name: x\n  version: y\ntitle:"))],
+  ["a model in the README", "format", front("model:\n  fields:\n    Sim.Library: other.lib")],
+  ["an old id of someone else's model", "format", json(ENTRY, (o) => (o.formerIds = ["model:parts-ne555:fitted"]))],
+  ["a number YAML readers disagree about", "format", front("board: 1e3")],
+  ["no kind of part", "format", edit(R, (t) => t.replace(/partKind: .*\n/, ""))],
+  ["a list where a field is", "format", header((o) => o.sources.unshift(null))],
+  ["results that aren't there", "format", json(ENTRY, (o) => (o.validation.checks[0] = null))],
   ["another part's id", "id", edit(R, (t) => t.replace("id: shared-gl55-gl56", "id: shared-tps-24-360w"))],
   ["points at a cell that isn't here", "outside", edit(`${P}/views/3d/3d.jsonl`, (t) => t.replace('"cell:shared-gl55-gl56"', '"cell:my-project-board"'))],
   ["broken JSON", "format", edit(SYM, (t) => t.slice(0, -5))],

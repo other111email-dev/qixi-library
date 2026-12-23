@@ -7,6 +7,8 @@
 
 /** The library folder's format: Qixi's library format (`parts/README.md`, schemaVersion). */
 export const LIBRARY_FORMAT = 9;
+/** The library's name, in every id. Fixed: another name could give a shared part the id of a part someone already has. */
+export const LIBRARY_NAME = "shared";
 
 /**
  * Size limits in bytes. Chosen, not derived: each is about twice (STEP, 3D records) or five times (the small files)
@@ -21,6 +23,8 @@ export const LIMITS = {
   part: 16_000_000,
   filesPerPart: 60,
   checksPerModel: 200,
+  /** Objects and lists inside each other; the deepest in the first three parts is 6. */
+  depth: 40,
 };
 
 const SEG = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,79}$/;
@@ -55,7 +59,7 @@ function whyNotAllowed(path) {
 // ---------- Text ----------
 
 // Direction overrides and invisible characters can make text read differently from what it is.
-const HIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u0085\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u2069\uFEFF]/;
+const HIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u061C\u115F\u1160\u180E\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\u3164\uFEFF\uFFA0\uFFF9-\uFFFB\u{E0000}-\u{E0FFF}]/u;
 
 function decode(bytes) {
   let text;
@@ -69,17 +73,20 @@ function decode(bytes) {
   return { text };
 }
 
-/** Paths, keys and addresses that must not be in a shared file. */
+/**
+ * Paths, keys and addresses that must not be in a shared file. A file can be megabytes of one letter, so none of these
+ * (nor any pattern here) may start a long run again at every character.
+ */
 const PRIVATE = [
-  [/(^|[^A-Za-z0-9_.])\/(home|Users|root|mnt|media|tmp|etc|usr|var|opt)\/[^\s"']/, "a path on someone's computer"],
+  [/(^|[^A-Za-z0-9_.])\/(home|Users|Volumes|private|root|mnt|media|tmp|etc|usr|var|opt|srv|proc)\/[^\s"']/, "a path on someone's computer"],
   [/(^|[^A-Za-z0-9])[A-Za-z]:[\\/]{1,2}[^\s/\\]/, "a path on someone's computer"],
   [/(^|[\s"'(=])(~\/|\\\\[A-Za-z0-9])/, "a path on someone's computer"],
   [/\bfile:/i, "a file: address"],
   [/\$\{|\$ENV|%[A-Z]+%/, "a path with a variable in it"],
   [/(^|[\s"'/\\(=])\.\.[/\\]/, "a path that leaves the folder"],
-  [/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/, "an email address"],
+  [/[A-Za-z0-9._%+-]@[A-Za-z0-9-]{1,63}\.[A-Za-z]{2,}/, "an email address"],
   [/\b(sk-ant-|ghp_|github_pa[t]_|xox[baprs]-|AKIA[0-9A-Z]{12}|AIza[0-9A-Za-z_-]{30})/, "an access key"],
-  [/BEGIN ([A-Z]+ )*PRIVATE KEY/, "a private key"],
+  [/BEGIN ([A-Z]{1,20} ){0,4}PRIVATE KEY/, "a private key"],
   [/\b(session|local)_[0-9a-f]{8}-[0-9a-f]{4}-/i, "a chat session's id"],
 ];
 const privateIn = (text) => PRIVATE.find(([re]) => re.test(text))?.[1];
@@ -108,6 +115,8 @@ function scalar(s, line) {
   if (s === "false") return false;
   if (s === "null" || s === "~") return null;
   if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  // YAML reads these as numbers or nothing too; Qixi's reader and this one must never see two different values.
+  if (/^([-+]?(\.?\d[\d_]*\.?\d*(e[-+]?\d+)?|0x[\da-f]+|0o[0-7]+|\.inf)|\.nan|null|true|false)$/i.test(s)) throw new FrontMatterError(`line ${line}: write "${s}" in quotes`);
   return s;
 }
 
@@ -184,8 +193,11 @@ const MODEL_TYPES = new Set((
   "slew hyst ilimit sine triangle square oneshot aswitch zener core lcouple capacitor inductor memristor potentiometer sidiode pswitch"
 ).split(" "));
 
-/** Why SPICE text (a model, or a check's bench) is refused; undefined when it isn't. */
-export function spiceProblem(text) {
+/**
+ * Why SPICE text is refused; undefined when it isn't. `model`: it is a part's model, which ngspice reads into the circuit of
+ * whoever uses it, so everything in it must be inside one .subckt; a check's bench is a circuit of its own.
+ */
+export function spiceProblem(text, { model = false } = {}) {
   const logical = [];
   for (const [i, raw] of text.split(/\r\n|\r|\n/).entries()) {
     const at = `line ${i + 1}`;
@@ -205,7 +217,14 @@ export function spiceProblem(text) {
       logical[logical.length - 1].text += ` ${l.slice(1).trim()}`;
     } else logical.push({ text: l, at });
   }
+  let depth = 0, subckts = 0;
   for (const { text: l, at } of logical) {
+    if (/^\.subckt\b/i.test(l)) {
+      if (!depth && ++subckts > 1 && model) return `${at}: a second .subckt; put a helper inside the model's own, so it can't replace someone else's`;
+      depth++;
+    } else if (model && !depth) return `${at}: "${l.slice(0, 40)}" is outside the .subckt, so it would change the circuit of whoever uses the model`;
+    else if (model && /^\.options?\b/i.test(l)) return `${at}: no .options in a model: they change the whole simulation of whoever uses it`;
+    else if (/^\.ends\b/i.test(l)) depth = Math.max(0, depth - 1);
     if (l.startsWith(".")) {
       if (!CARDS.test(l) && !OPTION.test(l)) {
         const card = l.split(/\s/)[0];
@@ -214,11 +233,13 @@ export function spiceProblem(text) {
         return `${at}: ${card} isn't allowed here (allowed: .subckt .ends .param .func .model .if .elseif .else .endif .ic .options)`;
       }
       if (/^\.model\b/i.test(l)) {
-        const type = /^\.model\s+\S+\s+([A-Za-z_]\w*)/i.exec(l)?.[1]?.toLowerCase();
+        // The name is a plain one: ngspice also ends a name at , = and ), so "x,type" would hide the type.
+        const type = /^\.model\s+[\w.+-]+\s+([A-Za-z_]\w*)\s*(\(|$|\w+\s*=)/i.exec(l)?.[1]?.toLowerCase();
         if (!type || !MODEL_TYPES.has(type)) return `${at}: model type ${type ?? "?"} isn't on the list of built-in types that read no files and start no programs`;
       }
     } else if (!ELEMENT.test(l)) return `${at}: "${l.slice(0, 40)}" isn't a circuit element`;
   }
+  if (depth) return "a .subckt without its .ends";
   return undefined;
 }
 
@@ -356,14 +377,62 @@ export function readFingerprints(text) {
 
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const SYMBOL_KEYS = new Set(["libId", "fields", "power", "unitCount", "pins", "graphics", "pinNames", "pinNumbersHidden"]);
-const ENTRY_KEYS = new Set("aliases cell checks corners datasheet default entry file form id kind language level limits method name numbers part pins ports provenance simModelSchemaVersion sims source title validation whyThisForm formerIds".split(" "));
+const ENTRY_KEYS = new Set("aliases cell checks corners datasheet default entry file form id kind language level limits method name numbers part pins ports provenance simModelSchemaVersion sims source title validation whyThisForm".split(" "));
 const GENERATORS = new Set(["zhinu.ipc7351b", "zhinu.nport", "zhinu.connector-1xn", "zhinu.generic-symbol", "qixi.fasteners", "qixi.connectors", "niulang.feature-tree"]);
 
+/** What a part's README may say about it. The rest of a part is in its own files, where it is checked. */
+const README_KEYS = new Set("id kind schemaVersion title library name partKind role implements source keywords datasheet sourcing board plugsInto proposal revision revisions provenance".split(" "));
+const LIBRARY_KEYS = new Set(["format", "schemaVersion", "id", "kind", "name", "title"]);
+const GRAPHICS = { polyline: (g) => g.pts, bezier: (g) => g.pts, rect: (g) => [g.a, g.b], circle: (g) => [g.center, { x: g.radius, y: 0 }], arc: (g) => [g.start, g.mid, g.end], text: (g) => [g.at] };
+
 /** Every text in a JSON value, with the key it is under. */
-function* texts(v, key = "") {
-  if (typeof v === "string") yield [key, v];
-  else if (Array.isArray(v)) for (const x of v) yield* texts(x, key);
-  else if (isObj(v)) for (const [k, x] of Object.entries(v)) (yield ["", k], yield* texts(x, k));
+function texts(v) {
+  const out = [], todo = [["", v]];
+  while (todo.length) {
+    const [key, x] = todo.pop();
+    if (typeof x === "string") out.push([key, x]);
+    else if (Array.isArray(x)) for (const y of x) todo.push([key, y]);
+    else if (isObj(x)) for (const [k, y] of Object.entries(x)) (out.push(["", k]), todo.push([k, y]));
+  }
+  return out;
+}
+
+/** What is wrong with any JSON or front matter, whatever file it is in: [rule, message]s. */
+function* valueProblems(v) {
+  const todo = [[v, 0]];
+  while (todo.length) {
+    const [x, depth] = todo.pop();
+    if (typeof x === "number" && !Number.isFinite(x)) yield ["format", "a number too big to be one"];
+    if (x === null || typeof x !== "object") continue;
+    if (depth > LIMITS.depth) return void (yield ["size", `lists or objects more than ${LIMITS.depth} deep`]);
+    // Wherever provenance is (`verification`, or `ver` in 3D records): nobody's check can be shown here.
+    for (const k of ["verification", "ver"]) {
+      const c = Array.isArray(x) ? undefined : x[k];
+      if (isObj(c) && (!["unverified", "disputed", undefined].includes(c.level) || (c.history !== undefined && !(Array.isArray(c.history) && !c.history.length)))) yield ["label", "carries someone's check: a shared part is \"unverified\" until the library's owner records one"];
+    }
+    for (const y of Array.isArray(x) ? x : Object.values(x)) todo.push([y, depth + 1]);
+  }
+  for (const [key, t] of texts(v)) {
+    if (key === "" && /^(__proto__|constructor|prototype)$/.test(t)) yield ["format", `a field named ${t}`];
+    if (/^(url|href)$/i.test(key) && !webAddress(t)) yield ["link", `${t.slice(0, 60)} isn't an http(s) address`];
+    else if (/\b(javascript|data|vbscript):/i.test(t)) yield ["link", "an address that could run or hide something"];
+  }
+}
+
+/** Links, pictures and HTML in a README's text. */
+function* bodyProblems(body) {
+  const tag = /<[a-z!/?]/i.exec(body);
+  if (tag && body.indexOf(">", tag.index) > 0) yield "no HTML in a README";
+  if (/!\[/.test(body)) yield "no pictures in a README";
+  if (/\]:/.test(body)) yield "write a link as [text](address), not as a reference";
+  if (/\b(javascript|vbscript):/i.test(body)) yield "an address that could run something";
+  for (let i = body.indexOf("]("); i >= 0; ) {
+    const end = body.indexOf(")", i);
+    if (end < 0) break;
+    const to = body.slice(i + 2, end);
+    if (!webAddress(to)) return void (yield `a link must be an http(s) address: ${to.slice(0, 60)}`);
+    i = body.indexOf("](", end);
+  }
 }
 
 /**
@@ -421,13 +490,19 @@ export function checkLibrary(entries, opts = {}) {
     }
     files.set(e.path, { ...e, kind: rule[2], part, inside });
   }
+  for (const path of files.keys()) for (let i = path.indexOf("/"); i > 0; i = path.indexOf("/", i + 1)) {
+    const over = lower.get(path.slice(0, i).toLowerCase());
+    if (over !== undefined && files.has(over)) bad(path, "name", `${over} is a file, not a folder`);
+  }
   for (const p of parts.values()) {
     if (p.bytes > LIMITS.part) bad(p.name, "size", `${p.bytes} bytes in all; the limit for a part is ${LIMITS.part}`);
     if (p.files > LIMITS.filesPerPart) bad(p.name, "size", `${p.files} files; the limit for a part is ${LIMITS.filesPerPart}`);
   }
 
   // 2. Text, privacy, JSON.
+  const clash = new Set(problems.map((p) => p.path));
   for (const [path, f] of files) {
+    if (clash.has(path)) continue;
     const d = decode(f.read());
     if (d.why) {
       bad(path, "text", d.why);
@@ -451,12 +526,11 @@ export function checkLibrary(entries, opts = {}) {
         f.json = undefined;
         continue;
       }
-      for (const [key, t] of texts(f.json)) {
-        if (/^(__proto__|constructor|prototype)$/.test(t) && key === "") bad(path, "format", `a field named ${t}`);
-        if (/^(url|href)$/i.test(key) && !webAddress(t)) bad(path, "link", `${t.slice(0, 60)} isn't an http(s) address`);
-        else if (/\b(javascript|data|vbscript):/i.test(t)) bad(path, "link", "an address that could run or hide something");
-      }
     }
+    const wrong = [...valueProblems(f.json ?? f.fm)];
+    for (const [rule, message] of wrong.slice(0, 20)) bad(path, rule, message);
+    if (wrong.some(([rule]) => rule === "size" || rule === "format")) f.json = f.fm = undefined;
+    if (f.body !== undefined) for (const message of bodyProblems(f.body)) bad(path, "link", message);
   }
 
   // 3. The library's own README.
@@ -464,6 +538,8 @@ export function checkLibrary(entries, opts = {}) {
   const library = typeof lib?.fm?.name === "string" ? lib.fm.name : undefined;
   if (!lib) bad("README.md", "format", "the library's README is missing");
   else if (lib.fm && (lib.fm.format !== "zhinu-library" || lib.fm.kind !== "library" || !library)) bad("README.md", "format", "isn't a Qixi library's README (format: zhinu-library, kind: library, name)");
+  else if (lib.fm && library !== LIBRARY_NAME) bad("README.md", "id", `the library's name is ${LIBRARY_NAME}, not ${String(library).slice(0, 60)}`);
+  else if (lib.fm && Object.keys(lib.fm).some((k) => !LIBRARY_KEYS.has(k))) bad("README.md", "format", `unknown fields: ${Object.keys(lib.fm).filter((k) => !LIBRARY_KEYS.has(k)).join(", ")}`);
   else if (lib.fm && lib.fm.schemaVersion !== LIBRARY_FORMAT) bad("README.md", "format", `library format ${lib.fm.schemaVersion}; this check knows ${LIBRARY_FORMAT}`);
 
   // 4. Each part.
@@ -477,8 +553,16 @@ export function checkLibrary(entries, opts = {}) {
     if (!readme) bad(at("README.md"), "format", "a part has a README.md");
     if (!get("views/symbol/symbol.json")) bad(at("views/symbol/symbol.json"), "format", "a part has a symbol");
     if (!get("views/datasheet/datasheet.jsonl")) bad(at("views/datasheet/datasheet.jsonl"), "source", "a part says where its numbers come from (datasheet.jsonl)");
-    if (readme?.fm) checkReadme(p, readme.fm, readme.body, at("README.md"));
-    for (const f of files.values()) if (f.part === p.name) checkFile(p, f, get);
+    // A field of another kind than expected (null, a number, a list) must not stop the check of the other parts.
+    const safely = (path, check) => {
+      try {
+        check();
+      } catch {
+        bad(path, "format", "a field isn't what the format says it is");
+      }
+    };
+    if (readme?.fm) safely(readme.path, () => checkReadme(p, readme.fm, readme.body, at("README.md")));
+    for (const f of files.values()) if (f.part === p.name) safely(f.path, () => checkFile(p, f, get));
     const failed = p.models.flatMap((m) => (m.doc.validation?.checks ?? []).filter((c) => c.pass === false));
     if (failed.length && readme?.body && !/\bfail/i.test(/## Known gaps\n([\s\S]*)/.exec(readme.body)?.[1] ?? "")) bad(at("README.md"), "gaps", `${failed.length} of the model's checks fail; "Known gaps" must say so`);
     if (failed.length) notes.push({ path: p.name, message: `${failed.length} checks fail and are recorded as failing` });
@@ -499,18 +583,18 @@ export function checkLibrary(entries, opts = {}) {
   }
 
   function checkReadme(p, fm, body, path) {
+    const odd = Object.keys(fm).filter((k) => !README_KEYS.has(k));
+    if (odd.length) bad(path, "format", `unknown fields: ${odd.join(", ")} (a part's symbol, footprint, numbers and models are in their own files)`);
     if (fm.kind !== "cell" || fm.schemaVersion !== 3) bad(path, "format", "a part's README has kind: cell and schemaVersion: 3");
     if (fm.id !== p.id) bad(path, "id", `id is ${fm.id}; it must be ${p.id} (library and folder name)`);
     else claim(path, fm.id);
     if (fm.library !== library || fm.name !== p.name) bad(path, "id", `library and name must be ${library} and ${p.name}`);
     checkProvenance(path, fm.provenance);
+    if (typeof fm.partKind !== "string" || !fm.partKind) bad(path, "format", "says what kind of part it is (partKind)");
     if (!isObj(fm.sourcing) || !fm.sourcing.manufacturer) bad(path, "source", "names the maker (sourcing: manufacturer)");
     if (fm.datasheet !== undefined && !webAddress(fm.datasheet)) bad(path, "link", "datasheet is an http(s) address");
     if (fm.datasheetFile !== undefined) bad(path, "maker-pdf", "names a kept PDF; give its address instead");
     if (!/^## Known gaps\n\s*\S/m.test(body)) bad(path, "gaps", 'has a "## Known gaps" section saying what is missing or unsure');
-    if (/<[a-z!/][^>]*>/i.test(body)) bad(path, "link", "no HTML in a README");
-    if (/!\[/.test(body)) bad(path, "link", "no pictures in a README");
-    for (const m of body.matchAll(/\]\(([^)]*)\)/g)) if (!webAddress(m[1])) bad(path, "link", `a link must be an http(s) address: ${m[1].slice(0, 60)}`);
     const known = new Set(["generic", library]);
     for (const x of Array.isArray(fm.implements) ? fm.implements : []) if (!isObj(x) || !known.has(x.library)) bad(path, "outside", `implements a cell of ${x?.library}, which isn't shared here`);
     if (isObj(fm.plugsInto?.mate) && fm.plugsInto.mate.library !== library) bad(path, "outside", `plugs into a cell of ${fm.plugsInto.mate.library}, which isn't shared here`);
@@ -520,7 +604,8 @@ export function checkLibrary(entries, opts = {}) {
     if (f.kind === "csv" && f.text !== undefined) {
       const rows = f.text.trim().split(/\r?\n/);
       if (rows.length < 2) bad(f.path, "format", "a table has a header and rows");
-      if (rows.some((r) => r.split(",").some((c) => /^"?[=@]/.test(c.trim())))) bad(f.path, "program", "a cell starts with = or @, which a spreadsheet runs as a formula");
+      // + and - start numbers and words like "+/-5" too: refused only with what a formula needs to call something.
+      if (rows.some((r) => r.split(/[,;\t]/).some((c) => /^["'\s]*([=@]|[+-].*[|!(])/.test(c)))) bad(f.path, "program", "a cell starts like a formula (=, @, or + and - with a call), which a spreadsheet runs");
     }
     if (f.kind === "step" && f.text !== undefined) checkStep(f);
     if (!f.json) return;
@@ -534,7 +619,8 @@ export function checkLibrary(entries, opts = {}) {
     if (f.kind === "records") for (const row of f.json) for (const [key, t] of texts(row)) {
       const other = key === "cell" || (key === "item" && t.startsWith(`${library}-`)) ? t : /^cell:(.+)$/.exec(t)?.[1];
       if (other !== undefined && !partIds.has(other.toLowerCase())) bad(f.path, "outside", `points at ${other}, which isn't shared here`);
-      if (/^(file|path|src)$/.test(key) && !files.has(t)) bad(f.path, "outside", `reads ${t.slice(0, 60)}, which isn't one of the library's files`);
+      // `path` is also a sweep's path: a sketch's id, which has no folder or ending.
+      if (/^(file|path|src|step|mesh|image)$/i.test(key) && !files.has(t.replace(`libraries/${LIBRARY_NAME}/`, "")) && (!/^(path|step)$/i.test(key) || /[/\\]|\.[a-z]/i.test(t))) bad(f.path, "outside", `reads ${t.slice(0, 60)}, which isn't one of the library's files`);
     }
     if (f.kind === "datasheet") checkDatasheet(f, get);
     if (f.kind === "entry") checkEntry(p, f, get);
@@ -549,15 +635,13 @@ export function checkLibrary(entries, opts = {}) {
     if (rest.generator !== undefined && !GENERATORS.has(rest.generator?.id)) bad(f.path, "program", `generator ${rest.generator?.id} isn't one of Qixi's`);
     for (const k of Object.keys(symbol.fields ?? {})) if (/^sim\./i.test(k)) bad(f.path, "format", `the field ${k}: a simulation model goes in views/models/`);
     if (symbol.libId !== `${library}:${f.part}`) bad(f.path, "id", `libId must be ${library}:${f.part}`);
+    const drawn = [...symbol.graphics, ...Object.values(rest.styles ?? {}).flatMap((s) => s.graphics)];
+    const point = (p) => typeof p?.x === "number" && typeof p.y === "number";
+    if (!drawn.every((g) => Object.hasOwn(GRAPHICS, g.kind) && GRAPHICS[g.kind](g).every(point)) || !symbol.pins.every((p) => point(p.at) && typeof p.length === "number")) return bad(f.path, "format", "a graphic or pin of an unknown kind, or without its points");
     if (!opts.kicad) return;
     const nick = symbol.libId.split(":")[0];
     if (opts.kicad.libraries.has(nick)) bad(f.path, "kicad-symbol", `libId names KiCad's library ${nick}`);
-    let drawings;
-    try {
-      drawings = symbolDrawings(f.json).map((d) => ({ ...d, hash: symbolFingerprint(d.graphics, d.pins) }));
-    } catch {
-      return bad(f.path, "format", "a graphic or pin without its points");
-    }
+    const drawings = symbolDrawings(f.json).map((d) => ({ ...d, hash: symbolFingerprint(d.graphics, d.pins) }));
     for (const d of drawings) {
       const same = d.hash && opts.kicad.symbols.get(d.hash);
       if (same) bad(f.path, "kicad-symbol", `${d.style ? `the ${d.style} drawing` : "the drawing"} is the same as KiCad's ${same}, which is CC-BY-SA 4.0 and can't be given under CC0: draw your own`);
@@ -580,7 +664,7 @@ export function checkLibrary(entries, opts = {}) {
     const head = f.text.slice(0, 6000);
     if (/kicad|ksu mcad|packages3d/i.test(head)) return bad(f.path, "kicad-model", "its header says it comes from KiCad's 3D models, which are CC-BY-SA 4.0 and can't be given under CC0");
     if (/copyright|all rights reserved|licen[sc]e/i.test(head)) bad(f.path, "vendor", "its header carries someone's copyright or licence");
-    if (/\b(DOCUMENT_FILE|EXTERNAL_SOURCE|EXTERNALLY_DEFINED_\w+|APPLIED_EXTERNAL_IDENTIFICATION_ASSIGNMENT)\s*\(/.test(f.text)) bad(f.path, "outside", "refers to another file");
+    if (/\b(DOCUMENT_FILE|EXTERNAL_SOURCE|EXTERNALLY_DEFINED_\w+|APPLIED_EXTERNAL_IDENTIFICATION_ASSIGNMENT)\b/i.test(f.text)) bad(f.path, "outside", "refers to another file");
     const hash = opts.kicad && stepFingerprint(f.text);
     const same = hash && opts.kicad.models.get(hash);
     if (same) bad(f.path, "kicad-model", `has the same points as KiCad's ${same}, which is CC-BY-SA 4.0 and can't be given under CC0`);
@@ -623,7 +707,7 @@ export function checkLibrary(entries, opts = {}) {
     checkProvenance(f.path, d.provenance);
     const model = typeof d.file === "string" ? get(`views/models/${entry}/${d.file}`) : undefined;
     if (d.file !== `${entry}.lib` || !model?.text) return bad(f.path, "outside", `the model file is ${entry}.lib, beside it`);
-    const why = spiceProblem(model.text);
+    const why = spiceProblem(model.text, { model: true });
     if (why) bad(model.path, "simulation", why);
     if (!/^[A-Za-z_][\w.$-]{0,60}$/.test(d.name ?? "") || !Array.isArray(d.ports) || !d.ports.length || !d.ports.every((x) => /^[\w.+-]{1,30}$/.test(x))) return bad(f.path, "format", "name and ports are plain names");
     const sub = model.text.split(/\r?\n/).map((l) => l.trim().split(/\s+/)).find((l) => /^\.subckt$/i.test(l[0]) && l[1]?.toLowerCase() === d.name.toLowerCase());
@@ -643,16 +727,20 @@ export function checkLibrary(entries, opts = {}) {
         : typeof c.bench !== "string" || !c.bench.includes("{model}") ? "its bench doesn't use the model (XDUT <nodes> {model})"
         : spiceProblem(c.bench.replaceAll("{model}", d.name)) ?? analysisProblem(c.analysis) ?? vectorProblem(c.measure?.vector)
         ?? (["at", "max", "min", "x_at_max", "x_at_min", "x_at_level"].includes(c.measure.kind) ? undefined : `unknown measure ${c.measure.kind}`)
-        ?? (Array.isArray(c.points) && c.points.length && c.points.every((q) => typeof q?.expect === "number") ? undefined : "has no points with a number to expect");
+        ?? (Array.isArray(c.points) && c.points.length && c.points.every((q) => typeof q?.expect === "number" && [q.rel, q.abs].every((t) => t === undefined || (typeof t === "number" && t >= 0))) ? undefined : "has no points with a number to expect, or a tolerance that isn't one");
       seen.add(c?.id);
       if (w) (bad(f.path, "simulation", `${name}: ${w}`), (fine = false));
       else for (const q of c.points) if ((q.from !== undefined && !["datasheet", "FITTED"].includes(q.from)) || !q.where) bad(f.path, "source", `${name}: each point says where it comes from (from, where)`);
     }
     if (!fine) return;
+    // A tolerance as large as the value itself also passes a model that gives nothing.
+    const loose = d.checks.filter((c) => c.points.some((q) => !q.bound && q.expect !== 0 && Math.max((q.rel ?? 0) * Math.abs(q.expect), q.abs ?? 0) >= Math.abs(q.expect)));
+    if (loose.length) notes.push({ path: p.name, message: `${loose.length} checks allow an error as large as the value itself (${loose.slice(0, 5).map((c) => c.id).join(", ")})` });
     const v = d.validation;
     if (!isObj(v) || !Array.isArray(v.checks)) return bad(f.path, "results", "the checks haven't been run (no validation)");
     if (v.modelHash !== modelHash(d, model.text)) bad(f.path, "results", "the recorded results are for another version of the model or its checks: run them again");
     if (v.checks.map((c) => c.id).join() !== d.checks.map((c) => c.id).join()) bad(f.path, "results", "the recorded results aren't for these checks");
+    else if (v.checks.some((c, i) => !Array.isArray(c.points) || c.points.length !== d.checks[i].points.length || c.points.some((q, j) => q.expect !== d.checks[i].points[j].expect))) bad(f.path, "results", "the recorded results aren't for these checks' points");
     if (v.pass !== v.checks.every((c) => c.pass === true)) bad(f.path, "label", "says the checks pass, but some don't");
     if (d.default === true && v.pass !== true) bad(f.path, "label", "is the part's default model although its checks don't all pass");
     p.models.push({ path: f.path, file: model.path, doc: d, text: model.text });

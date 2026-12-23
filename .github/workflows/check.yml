@@ -37,7 +37,9 @@ jobs:
       - name: Say what changes outside parts/
         if: always() && github.event_name == 'pull_request'
         run: |
-          if ! diff -rq --no-dereference --exclude=parts --exclude=.git trusted proposed > outside.txt; then
+          # By their full path: diff's --exclude=parts would also hide a folder of that name anywhere else.
+          rm -rf trusted/parts proposed/parts trusted/.git proposed/.git
+          if ! diff -rq --no-dereference trusted proposed > outside.txt; then
             echo "::warning::This pull request changes files outside parts/ (the checker, the workflow or the texts). Read them before trusting this check."
             { echo; echo "Files changed outside \`parts/\`:"; echo '````text'; LC_ALL=C tr -cd '[:print:]\n' < outside.txt | tr -d '`' | head -50; echo '````'; } >> "$GITHUB_STEP_SUMMARY"
           fi

@@ -25,6 +25,12 @@ export function readFolder(dir) {
   return out;
 }
 
+/**
+ * A contributor's file name or text for the log and the summary: one line, no control characters, and nothing GitHub's
+ * runner reads as a command in a log (`::name::`, `##[name]`).
+ */
+export const plain = (s) => String(s).slice(0, 400).replace(/[^\x20-\x7E\u00A0-\u024F\u0370-\u03FF\u2000-\u200A\u2010-\u2027]/g, "?").replace(/::/g, ": :").replace(/##\[/g, "## [");
+
 export function checkFolder(dir, { simulation = true, ngspice } = {}) {
   // A pull request could make parts/ itself a link to parts that pass.
   if (lstatSync(resolve(dir)).isSymbolicLink()) return { problems: [{ path: "(the library folder)", rule: "link", message: "it is a link, not a folder" }], notes: [], parts: [], lines: [] };
@@ -37,6 +43,12 @@ export function checkFolder(dir, { simulation = true, ngspice } = {}) {
       lines.push(`Simulated with ${ng.version}.`);
       for (const m of r.parts.flatMap((p) => p.models)) {
         const got = simulate(ng, m), said = new Map(m.doc.validation.checks.map((c) => [c.id, c.pass]));
+        // The recorded values are what people see. ngspice's own relative tolerance is 1e-3 (its RELTOL default); 43 and 47 agreed to 1e-14 here.
+        got.forEach((c, i) => c.points.forEach((p, j) => {
+          const was = m.doc.validation.checks[i].points[j].got ?? undefined;
+          if (was === p.got || (typeof was === "number" && Math.abs(was - p.got) <= 1e-3 * Math.max(Math.abs(was), Math.abs(p.got), Math.abs(p.expect)))) return;
+          r.problems.push({ path: m.path, rule: "results", message: `check ${c.id}: the recorded value is ${was ?? "nothing"}, but ngspice gives ${p.got ?? "nothing"} here` });
+        }));
         for (const c of got) {
           if (c.pass === said.get(c.id)) continue;
           if (c.edge) {
@@ -56,12 +68,15 @@ export function checkFolder(dir, { simulation = true, ngspice } = {}) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
   const dir = args.find((a) => !a.startsWith("--")) ?? join(here, "..", "parts");
-  const r = checkFolder(dir, { simulation: !args.includes("--no-simulation") });
-  // File names and texts are a contributor's: no line breaks or control characters reach the log or the summary.
-  const plain = (s) => String(s).replace(/[^\x20-\x7E\u00A0-\u024F\u0370-\u03FF\u2000-\u200A\u2010-\u2027]/g, "?").slice(0, 400);
+  let r;
+  try {
+    r = checkFolder(dir, { simulation: !args.includes("--no-simulation") });
+  } catch (e) {
+    r = { problems: [{ path: "(the check itself)", rule: "format", message: `stopped: ${e.message}` }], notes: [], parts: [], lines: [] };
+  }
   const out = [
     ...r.lines.map(plain),
-    ...r.notes.map((n) => `Note: ${plain(n.path)}: ${plain(n.message)}`),
+    ...r.notes.slice(0, 200).map((n) => `Note: ${plain(n.path)}: ${plain(n.message)}`),
     ...r.problems.slice(0, 200).map((p) => `REFUSED [${p.rule}] ${plain(p.path)}: ${plain(p.message)}`),
     r.problems.length ? `${r.problems.length} problem(s) in ${r.parts.length} part(s).` : `${r.parts.length} part(s): no problems found by the rules${args.includes("--no-simulation") ? " (simulations not run)" : ""}. This doesn't check that the numbers are right; a person does.`,
   ];
