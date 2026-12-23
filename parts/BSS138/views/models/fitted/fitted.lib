@@ -1,0 +1,7 @@
+* BSS138 N-channel MOSFET, 25 C, typical values only. Our own model from the datasheet's table, not the maker's.
+.subckt BSS138 D G S
+M1 D G S MOD
+.model MOD vdmosn (vto=1.334 kp=0.6978 rd=0.3388 rs=0.1947 rg=9
++ cgs=2.1e-11 cgdmin=4.136e-12 cgdmax=1.24e-10 a=1
++ cjo=4.102e-11 vj=0.75 m=0.5 is=1.626e-14 n=1)
+.ends BSS138
