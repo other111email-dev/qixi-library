@@ -23,7 +23,7 @@ sourcing:
 revision: 1
 revisions:
   - revision: 1
-    at: 2026-12-23T16:36:48.281Z
+    at: 2026-12-23T16:54:14.331Z
     by: claude-opus-5-6 via anthropic (claude-opus-5-6)
 provenance:
   origin: ai
@@ -34,7 +34,7 @@ provenance:
     provider: anthropic
     onBehalfOf: Ben
     role: engineer
-  createdAt: 2026-12-23T16:36:48.279Z
+  createdAt: 2026-12-23T16:54:14.328Z
   why: The common 555 timer, read from TI's datasheet SLFS022K
   verification:
     level: unverified

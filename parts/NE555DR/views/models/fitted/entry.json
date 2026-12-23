@@ -27,7 +27,7 @@
   "file": "fitted.lib",
   "name": "NE555_TI",
   "ports": [
-    "gnd",
+    "vss",
     "trig",
     "out",
     "reset",
@@ -37,7 +37,7 @@
     "vcc"
   ],
   "pins": {
-    "1": "gnd",
+    "1": "vss",
     "2": "trig",
     "3": "out",
     "4": "reset",
@@ -531,10 +531,10 @@
     "NE555DR"
   ],
   "validation": {
-    "at": "2026-12-23T16:36:50.135Z",
+    "at": "2026-12-23T16:54:17.111Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-47 (program)",
-    "modelHash": "88483e0df5d28da6",
+    "modelHash": "5957dafde2e829b2",
     "pass": true,
     "checks": [
       {
@@ -909,9 +909,9 @@
         "points": [
           {
             "expect": 190000000,
-            "got": 184934650.8353252,
-            "error": -5065349.164674789,
-            "relError": -0.026659732445656784,
+            "got": 184934650.8353257,
+            "error": -5065349.164674312,
+            "relError": -0.026659732445654272,
             "allowed": 19000000,
             "pass": true,
             "from": "FITTED",
@@ -928,7 +928,7 @@
     "model": "claude-opus-5-6",
     "provider": "anthropic",
     "on_behalf_of": "Ben",
-    "date": "2026-12-23T16:36:50.137Z",
+    "date": "2026-12-23T16:54:17.115Z",
     "verification": {
       "level": "unverified"
     }
