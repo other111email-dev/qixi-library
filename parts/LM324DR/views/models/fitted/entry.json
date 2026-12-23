@@ -352,15 +352,15 @@
     }
   ],
   "default": true,
-  "limits": "Typical part at 25 °C: no temperature or spread. Offset voltage and offset current are left out because their sign varies from part to part (worst case: add a source in series with an input). Not modelled: the common-mode input range (the real part misbehaves above V+ - 1.5 V, the model doesn't), common-mode and supply rejection, noise, crosstalk, phase margin with a capacitive load (the model is a single pole, so it looks more stable than the real part), and input protection. The 10 Ω, the 1 nF and the limiter's gain inside are free choices for the simulator, not datasheet numbers.",
+  "limits": "Typical part at 25 °C: no temperature or spread. Offset voltage and offset current are left out because their sign varies from part to part (worst case: add a source in series with an input). Not modelled: the common-mode input range (the real part misbehaves above V+ - 1.5 V, the model doesn't), common-mode and supply rejection, noise, crosstalk, phase margin with a capacitive load (the model is a single pole, so it looks more stable than the real part), and input protection. The 10 Ω, the 1 nF, the 1 GΩ and the limiter's gain inside are free choices for the simulator, not datasheet numbers.",
   "aliases": [
     "LM324DR"
   ],
   "validation": {
-    "at": "2026-12-23T16:47:24.655Z",
+    "at": "2026-12-23T17:13:56.479Z",
     "by": "claude-opus-5-6 via anthropic (claude-opus-5-6)",
     "simulator": "ngspice-47 (program)",
-    "modelHash": "b3aa0cf647b9894d",
+    "modelHash": "46b74de9cf81ed8d",
     "pass": true,
     "checks": [
       {
@@ -372,9 +372,9 @@
           {
             "x": 0.01,
             "expect": 100000,
-            "got": 99505.24427843923,
-            "error": -494.7557215607667,
-            "relError": -0.004947557215607667,
+            "got": 99498.67868039157,
+            "error": -501.32131960842526,
+            "relError": -0.005013213196084253,
             "allowed": 5000,
             "pass": true,
             "from": "datasheet",
@@ -390,9 +390,9 @@
         "points": [
           {
             "expect": 1200000,
-            "got": 1200093.4812025507,
-            "error": 93.48120255069807,
-            "relError": 0.00007790100212558173,
+            "got": 1200093.481202551,
+            "error": 93.4812025509309,
+            "relError": 0.00007790100212577575,
             "allowed": 60000,
             "pass": true,
             "from": "datasheet",
@@ -408,9 +408,9 @@
         "points": [
           {
             "expect": 500000,
-            "got": 499924.5527888731,
-            "error": -75.44721112691332,
-            "relError": -0.00015089442225382663,
+            "got": 499924.5527893912,
+            "error": -75.44721060880693,
+            "relError": -0.00015089442121761384,
             "allowed": 25000,
             "pass": true,
             "from": "datasheet",
@@ -444,9 +444,9 @@
         "points": [
           {
             "expect": 28,
-            "got": 28.0249334845406,
-            "error": 0.024933484540600404,
-            "relError": 0.0008904815907357287,
+            "got": 28.02493348547736,
+            "error": 0.02493348547735863,
+            "relError": 0.0008904816241913796,
             "allowed": 1.4000000000000001,
             "pass": true,
             "from": "datasheet",
@@ -462,9 +462,9 @@
         "points": [
           {
             "expect": 3.5,
-            "got": 3.672147531860404,
-            "error": 0.172147531860404,
-            "relError": 0.04918500910297257,
+            "got": 3.672147532461853,
+            "error": 0.1721475324618531,
+            "relError": 0.04918500927481517,
             "allowed": 0,
             "bound": "min",
             "pass": true,
@@ -481,9 +481,9 @@
         "points": [
           {
             "expect": 0.02,
-            "got": -0.001666666247371123,
-            "error": -0.021666666247371125,
-            "relError": -1.0833333123685562,
+            "got": -0.001666666252921464,
+            "error": -0.021666666252921463,
+            "relError": -1.0833333126460731,
             "allowed": 0,
             "bound": "max",
             "pass": true,
@@ -500,9 +500,9 @@
         "points": [
           {
             "expect": 0.03,
-            "got": 0.03000049997738031,
-            "error": 4.999773803096574e-7,
-            "relError": 0.00001666591267698858,
+            "got": 0.03000050027708531,
+            "error": 5.00277085310058e-7,
+            "relError": 0.0000166759028436686,
             "allowed": 0.0015,
             "pass": true,
             "from": "datasheet",
@@ -518,9 +518,9 @@
         "points": [
           {
             "expect": 0.02,
-            "got": 0.02000050111588614,
-            "error": 5.011158861409348e-7,
-            "relError": 0.00002505579430704674,
+            "got": 0.02000050131569076,
+            "error": 5.013156907582306e-7,
+            "relError": 0.00002506578453791153,
             "allowed": 0.001,
             "pass": true,
             "from": "datasheet",
@@ -536,9 +536,9 @@
         "points": [
           {
             "expect": 0.00003,
-            "got": 0.00003050001505654903,
-            "error": 5.000150565490305e-7,
-            "relError": 0.01666716855163435,
+            "got": 0.00003050001536124627,
+            "error": 5.000153612462702e-7,
+            "relError": 0.016667178708209007,
             "allowed": 0.0000015,
             "pass": true,
             "from": "datasheet",
@@ -554,9 +554,9 @@
         "points": [
           {
             "expect": 0.0007,
-            "got": 0.0007001599999999998,
-            "error": 1.5999999999980873e-7,
-            "relError": 0.00022857142857115535,
+            "got": 0.00070016,
+            "error": 1.6000000000002557e-7,
+            "relError": 0.0002285714285714651,
             "allowed": 0.000035000000000000004,
             "pass": true,
             "from": "datasheet",
