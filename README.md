@@ -36,7 +36,9 @@ Parts for [Qixi](https://github.com/other111email-dev/qixi), the open-source sch
 
 ## Use a part
 
-Make a folder `libraries/shared/` in your Qixi folder and copy the contents of [parts/](parts/) into it. Getting parts from inside Qixi is planned.
+In Qixi 0.2.0-beta.2 or newer, open the Library view in Zhinü and click **Get shared parts**. It shows what's there, downloads only when you say so, and never overwrites a part you edited.
+
+Or by hand: make a folder `libraries/shared/` in your Qixi folder and copy the contents of [parts/](parts/) into it.
 
 ## Add or fix a part
 
