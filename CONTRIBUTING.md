@@ -38,7 +38,7 @@ You need [Node](https://nodejs.org) 20 or newer, and [ngspice](https://ngspice.s
 node tools/check.mjs
 ```
 
-The check looks at the format, sizes, sources, licences and private data, and compares symbols and 3D models with KiCad's. Then it runs each part's simulations and compares them with the recorded results. It can't tell whether a number is right, and it only finds KiCad drawings that were copied, moved, turned or renamed, not ones that were changed.
+The check looks at the format, sizes, sources, licences and private data, and compares symbols and 3D models with KiCad's. Then it runs each part's simulations and compares them with the recorded results: each value within 0.1 %, or 1 % on another version of ngspice than the recorded one, and the same checks passing. It can't tell whether a number is right, and it only finds KiCad drawings that were copied, moved, turned or renamed, not ones that were changed.
 
 ## The format will change
 

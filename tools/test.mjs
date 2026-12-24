@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { BAD_SAMPLES } from "./bad-samples.mjs";
-import { checkFolder, plain, readFolder } from "./check.mjs";
+import { agrees, checkFolder, plain, readFolder } from "./check.mjs";
 import { kicadDrawings } from "./make-kicad-fingerprints.mjs";
 import { checkLibrary, frontMatter, LIMITS, modelHash, readFingerprints, spiceProblem, stepFingerprint, symbolDrawings, symbolFingerprint } from "./rules.mjs";
 import { findNgspice, judge, parseRaw } from "./simulate.mjs";
@@ -141,10 +141,21 @@ test("simulations: recorded results hold, and better or worse ones are refused",
 
 test("a recorded value that ngspice doesn't give is refused", { skip: ngspice ? false : "ngspice isn't installed" }, () => inTemp((dir) => {
   const path = join(dir, "ZHO-0420S-05A4.5/views/models/fitted/entry.json"), doc = JSON.parse(readFileSync(path, "utf8"));
-  doc.validation.checks[0].points[0].got *= 1.01;
+  doc.validation.checks[0].points[0].got *= 1.02; // past what another version of ngspice may differ by
   writeFileSync(path, JSON.stringify(doc, null, 2));
   assert.match(show(checkFolder(dir, { ngspice })), /the recorded value is/);
 }));
+
+test("another version of ngspice may differ by 1 %, the same one by 0.1 %", () => {
+  // NE555DR's astable-starts, recorded with ngspice 47 and as 42 gives it.
+  const was = 1.667330568370728, got = 1.675169461579204;
+  assert.equal(agrees(was, got, was, false), true);
+  assert.equal(agrees(was, got, was, true), false);
+  assert.equal(agrees(1, 1.0005, 1, true), true);
+  assert.equal(agrees(1, 1.02, 1, false), false);
+  assert.equal(agrees(undefined, undefined, 1, true), true);
+  for (const [a, b] of [[1, undefined], [undefined, 1], [1, NaN]]) assert.equal(agrees(a, b, 1, false), false);
+});
 
 test("without ngspice the check fails rather than passing unrun", () => {
   const was = process.env.NGSPICE;

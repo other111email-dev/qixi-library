@@ -31,6 +31,18 @@ export function readFolder(dir) {
  */
 export const plain = (s) => String(s).slice(0, 400).replace(/[^\x20-\x7E\u00A0-\u024F\u0370-\u03FF\u2000-\u200A\u2010-\u2027]/g, "?").replace(/::/g, ": :").replace(/##\[/g, "## [");
 
+const version = (s) => /ngspice-([\w.]+)/.exec(s ?? "")?.[1];
+
+/**
+ * Whether a recorded value (what people see) is what ngspice gives here. 1e-3 on the version it was recorded with:
+ * ngspice's own relative tolerance (its RELTOL default). Another version can take other time steps, so 1 % there (chosen:
+ * 42 gave switching times up to 0.47 % from 47's). Whether a check passes is compared apart from this, with no slack.
+ */
+export function agrees(was, got, expect, sameVersion) {
+  if (was === got) return true;
+  return typeof was === "number" && typeof got === "number" && Math.abs(was - got) <= (sameVersion ? 1e-3 : 1e-2) * Math.max(Math.abs(was), Math.abs(got), Math.abs(expect));
+}
+
 export function checkFolder(dir, { simulation = true, ngspice } = {}) {
   // A pull request could make parts/ itself a link to parts that pass.
   if (lstatSync(resolve(dir)).isSymbolicLink()) return { problems: [{ path: "(the library folder)", rule: "link", message: "it is a link, not a folder" }], notes: [], parts: [], lines: [] };
@@ -43,10 +55,10 @@ export function checkFolder(dir, { simulation = true, ngspice } = {}) {
       lines.push(`Simulated with ${ng.version}.`);
       for (const m of r.parts.flatMap((p) => p.models)) {
         const got = simulate(ng, m), said = new Map(m.doc.validation.checks.map((c) => [c.id, c.pass]));
-        // The recorded values are what people see. ngspice's own relative tolerance is 1e-3 (its RELTOL default); 43 and 47 agreed to 1e-14 here.
+        const same = version(m.doc.validation.simulator) === version(ng.version);
         got.forEach((c, i) => c.points.forEach((p, j) => {
           const was = m.doc.validation.checks[i].points[j].got ?? undefined;
-          if (was === p.got || (typeof was === "number" && Math.abs(was - p.got) <= 1e-3 * Math.max(Math.abs(was), Math.abs(p.got), Math.abs(p.expect)))) return;
+          if (agrees(was, p.got, p.expect, same)) return;
           r.problems.push({ path: m.path, rule: "results", message: `check ${c.id}: the recorded value is ${was ?? "nothing"}, but ngspice gives ${p.got ?? "nothing"} here` });
         }));
         for (const c of got) {
